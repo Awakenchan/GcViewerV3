@@ -23,52 +23,43 @@ SAFE_CAPTURE_DIR='GcView@awakenkn/GcViewSafeCapture',SAFE_SOURCE_URL=
 [[https://raw.githubusercontent.com/Awakenchan/GcViewerV3/refs/heads/main/GcViewV4/bundled.luau]]
 }end function __DARKLUA_BUNDLE_MODULES.b()local v=__DARKLUA_BUNDLE_MODULES.cache
 .b if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.b=v end return
-v.c end end do local __modImpl=function()local cloneref=(function()local Native=
-cloneref if not Native then return function(Object)return Object end end local
-Cache=setmetatable({},{__mode='v'})return function(Object)if not Object then
-return nil end local Id=Object:GetDebugId()local Cached=Cache[Id]if Cached then
-return Cached end local Cloned=Native(Object)Cache[Id]=Cloned return Cloned end
+v.c end end do local __modImpl=function()local cloneref=(function()local native=
+cloneref if not native then return function(object)return object end end local
+cache=(setmetatable({},{__mode='v'}))return function(object)if not object then
+return nil end local id=object:GetDebugId()local cached=cache[id]if cached then
+return cached end local cloned=native(object)cache[id]=cloned return cloned end
 end)()local Services={Players=cloneref(game:GetService('Players')),Workspace=
 cloneref(game:GetService('Workspace')),RunService=cloneref(game:GetService(
-'RunService')),ReplicatedStorage=cloneref(game:GetService('ReplicatedStorage')),
-VirtualInputManager=cloneref(Instance.new('VirtualInputManager')),
-UserInputService=cloneref(game:GetService('UserInputService')),HttpService=
-cloneref(game:GetService('HttpService')),GuiService=cloneref(game:GetService(
-'GuiService')),CoreGui=cloneref(game:GetService('CoreGui')),SerializationService
-=cloneref(game:GetService('SerializationService')),TweenService=cloneref(game:
-GetService('TweenService')),LogService=cloneref(game:GetService('LogService')),
-ContentProvider=cloneref(game:GetService('ContentProvider')),InsertService=
-cloneref(game:GetService('InsertService')),CollectionService=cloneref(game:
-GetService('CollectionService')),Debris=cloneref(game:GetService('Debris'))}
-setmetatable(Services,{__index=function(self,name)local service if rawget(self,
-name)then return rawget(self,name)end xpcall(function()service=cloneref(game:
-GetService(name))end,function(rr)print(rr)error(rr,2)end)if service then rawset(
-self,name,service)return service end return nil end})return Services end
-function __DARKLUA_BUNDLE_MODULES.c()local v=__DARKLUA_BUNDLE_MODULES.cache.c if
-not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c=v end return v.c
-end end do local __modImpl=function()local Fs={}local hasReadWrite=type(
-writefile)=='function'local hasFolders=type(isfolder)=='function'and type(
-makefolder)=='function'local hasAppend=type(appendfile)=='function'local
-hasIsFile=type(isfile)=='function'and type(readfile)=='function'local hasDelete=
-type(delfile)=='function'Fs.CanWrite=hasReadWrite Fs.CanAppend=hasAppend
-function Fs.Folder(path)if not hasFolders then return false end local ok,exists=
-pcall(isfolder,path)if ok and exists==true then return true end return(pcall(
-makefolder,path))end function Fs.IsFile(path)if not hasIsFile then return false
-end local ok,exists=pcall(isfile,path)return ok and exists==true end function Fs
-.Read(path)if not hasIsFile or not Fs.IsFile(path)then return nil end local ok,
-body=pcall(readfile,path)if ok and type(body)=='string'then return body end
-return nil end function Fs.Write(path,text)if not hasReadWrite then return false
-end return(pcall(writefile,path,text))end function Fs.Append(path,text)if
-hasAppend then return(pcall(appendfile,path,text))end return Fs.Write(path,text)
-end function Fs.Delete(path)if hasDelete then pcall(delfile,path)end end
-function Fs.Sanitize(name,maxLength)local clean=tostring(name or'unnamed'):gsub(
-'[\\/:*?"<>|\r\n]','_')maxLength=maxLength or 90 if#clean>maxLength then clean=
-clean:sub(1,maxLength)end if clean==''then clean='unnamed'end return clean end
-return Fs end function __DARKLUA_BUNDLE_MODULES.d()local v=
-__DARKLUA_BUNDLE_MODULES.cache.d if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.d=v end return v.c end end do local __modImpl=
-function()local Constants=__DARKLUA_BUNDLE_MODULES.b()local Services=
-__DARKLUA_BUNDLE_MODULES.c()local Fs=__DARKLUA_BUNDLE_MODULES.d()local
+'RunService')),UserInputService=cloneref(game:GetService('UserInputService')),
+HttpService=cloneref(game:GetService('HttpService'))}setmetatable(Services,{
+__index=function(self,name)local existing=rawget(self,name)if existing then
+return existing end local ok,service=pcall(function()return cloneref(game:
+GetService(name))end)if ok and service then rawset(self,name,service)return
+service end return nil end})return Services end function
+__DARKLUA_BUNDLE_MODULES.c()local v=__DARKLUA_BUNDLE_MODULES.cache.c if not v
+then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.c=v end return v.c end end
+do local __modImpl=function()local Fs={}local hasReadWrite=type(writefile)==
+'function'local hasFolders=type(isfolder)=='function'and type(makefolder)==
+'function'local hasAppend=type(appendfile)=='function'local hasIsFile=type(
+isfile)=='function'and type(readfile)=='function'local hasDelete=type(delfile)==
+'function'Fs.CanWrite=hasReadWrite Fs.CanAppend=hasAppend function Fs.Folder(
+path)if not hasFolders then return false end local ok,exists=pcall(isfolder,path
+)if ok and exists==true then return true end return(pcall(makefolder,path))end
+function Fs.IsFile(path)if not hasIsFile then return false end local ok,exists=
+pcall(isfile,path)return ok and exists==true end function Fs.Read(path)if not
+hasIsFile or not Fs.IsFile(path)then return nil end local ok,body=pcall(readfile
+,path)if ok and type(body)=='string'then return body end return nil end function
+Fs.Write(path,text)if not hasReadWrite then return false end return(pcall(
+writefile,path,text))end function Fs.Append(path,text)if hasAppend then return(
+pcall(appendfile,path,text))end return Fs.Write(path,text)end function Fs.Delete
+(path)if hasDelete then pcall(delfile,path)end end function Fs.Sanitize(name,
+maxLength)local clean=tostring(name or'unnamed'):gsub('[\\/:*?"<>|\r\n]','_')
+maxLength=maxLength or 90 if#clean>maxLength then clean=clean:sub(1,maxLength)
+end if clean==''then clean='unnamed'end return clean end return Fs end function
+__DARKLUA_BUNDLE_MODULES.d()local v=__DARKLUA_BUNDLE_MODULES.cache.d if not v
+then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.d=v end return v.c end end
+do local __modImpl=function()local Constants=__DARKLUA_BUNDLE_MODULES.b()local
+Services=__DARKLUA_BUNDLE_MODULES.c()local Fs=__DARKLUA_BUNDLE_MODULES.d()local
 HttpService=Services.HttpService local Config={}local CONFIG_FILE=Constants.
 CONFIG_DIR..'/gcview.json'local Defaults={WebOnly=false,AutoConnect=false,
 RelayUrl='ws://127.0.0.1:8765',SafeMode=false,AutoSafeMode=false,ScriptTools=
@@ -100,13 +91,13 @@ __DARKLUA_BUNDLE_MODULES.cache.e if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.e=v end return v.c end end do local __modImpl=
 function()local Services=__DARKLUA_BUNDLE_MODULES.c()local PlayerRefs={
 LocalPlayer=Services.Players.LocalPlayer}setmetatable(PlayerRefs,{__index=
-function(self,v)if v=='Character'then return self.LocalPlayer.Character elseif v
-=='Head'then local char=self.Character if not char then return end return char:
-FindFirstChild('Head')elseif v=='Humanoid'then local char=self.Character if not
-char then return end return char.Humanoid elseif v=='Camera'then return
-workspace.CurrentCamera elseif v=='MouseLocation'then return Services.
-UserInputService.GetMouseLocation(Services.UserInputService)end return rawget(
-self,v)end})return PlayerRefs end function __DARKLUA_BUNDLE_MODULES.f()local v=
+function(self,key)if key=='Character'then return self.LocalPlayer.Character
+elseif key=='Head'then local char=self.Character return char and char:
+FindFirstChild('Head')elseif key=='Humanoid'then local char=self.Character
+return char and char:FindFirstChildOfClass('Humanoid')elseif key=='Camera'then
+return Services.Workspace.CurrentCamera elseif key=='MouseLocation'then return
+Services.UserInputService:GetMouseLocation()end return rawget(self,key)end})
+return PlayerRefs end function __DARKLUA_BUNDLE_MODULES.f()local v=
 __DARKLUA_BUNDLE_MODULES.cache.f if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.f=v end return v.c end end do local __modImpl=
 function()local Strings={}function Strings.SafeString(object)local kind=typeof(
@@ -117,66 +108,69 @@ local hook=rawget(meta,'__tostring')if hook==nil then return tostring(object)end
 if table.isfrozen(meta)then return'<'..kind..'>'end local ok,result=pcall(
 function()rawset(meta,'__tostring',nil)return tostring(object)end)pcall(rawset,
 meta,'__tostring',hook)return ok and result or'<'..kind..'>'end function Strings
-.FunctionInfo(func)local source,line,name,numparams,vargs=debug.info(func,'slna'
-)return{source=source,line=line,name=name,numparams=numparams,vargs=vargs}end
-return Strings end function __DARKLUA_BUNDLE_MODULES.g()local v=
+.OneLine(text,max)local s=Strings.SafeString(text)s=s:gsub('[%z\1-\31\127]',' ')
+:gsub('%s+',' '):gsub('^%s+',''):gsub('%s+$','')local limit=max or 120 if#s>
+limit then s=s:sub(1,limit-1)..'\u{2026}'end if s==''then s='?'end return s end
+function Strings.FunctionInfo(func)local source,line,name,numparams,vargs=debug.
+info(func,'slna')return{source=source,line=line,name=name,numparams=numparams,
+vargs=vargs}end return Strings end function __DARKLUA_BUNDLE_MODULES.g()local v=
 __DARKLUA_BUNDLE_MODULES.cache.g if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.g=v end return v.c end end do local __modImpl=
 function()local Strings=__DARKLUA_BUNDLE_MODULES.g()local Classify={}function
 Classify.ScriptKey(inst)local ok,id=pcall(function()return inst:GetDebugId()end)
 if ok and id and id~=''then return id end local ok2,full=pcall(function()return
 inst:GetFullName()end)return(ok2 and full)or Strings.SafeString(inst)end local
-EXECUTOR_NAME_FRAGS={'GcView','awakenkn','Dear-ReGui','ReGui'}function Classify.
-IsExecutorScript(scriptRef,knownPath)if typeof(scriptRef)~='Instance'then return
-false end local name=knownPath if type(name)~='string'then local okN,n=pcall(
-function()return scriptRef.Name end)name=okN and n or nil end if type(name)==
-'string'then for _,frag in EXECUTOR_NAME_FRAGS do if string.find(name,frag,1,
-true)then return true end end end return false end local CORE_SCRIPT_NAMES={
-Animate=true,Health=true,Sound=true,PlayerModule=true,PlayerScriptsLoader=true,
-CameraModule=true,ControlModule=true,CameraScript=true,ControlScript=true,
-RbxCharacterSounds=true,BubbleChat=true,ChatScript=true,PlayerScripts=true,
-ClickToMove=true,TouchJump=true,VehicleController=true,MouseLockController=true,
-ClickToMoveDisplay=true,BaseCamera=true,ClassicCamera=true,OrbitalCamera=true,
-FollowCamera=true,PopperCamera=true,ZoomController=true,TransparencyController=
-true,CameraUtils=true,CameraInput=true,Gamepad=true,Keyboard=true,
-TouchThumbstick=true,DynamicThumbstick=true,VehicleCamera=true}local
-CORE_SCRIPT_PATH_FRAGS={'PlayerModule','CameraModule','ControlModule',
-'PlayerScriptsLoader','CoreGui','CorePackages','RobloxGui','RobloxLocalization'}
-local STARTER_PLAYER_FRAGS={'StarterPlayer.StarterPlayerScripts',
-'StarterPlayer.StarterCharacterScripts','StarterPlayerScripts',
-'StarterCharacterScripts'}local isCoreScript=function(inst,knownPath,knownName)
-local okCls,cls=pcall(function()return inst.ClassName end)if okCls and cls==
-'CoreScript'then return true end if knownName and CORE_SCRIPT_NAMES[knownName]
-then return true end if type(knownPath)=='string'then for _,frag in
-CORE_SCRIPT_PATH_FRAGS do if string.find(knownPath,frag,1,true)then return true
-end end end return false end function Classify.IsCoreScript(inst,knownPath,
-knownName)local name=knownName if name==nil then local ok,value=pcall(function()
-return inst.Name end)name=ok and value or nil end local path=knownPath if type(
-path)~='string'then local ok,value=pcall(function()return inst:GetFullName()end)
-path=ok and value or nil end return isCoreScript(inst,path,name)end function
-Classify.IsStarterPlayerScript(inst,knownPath)if type(knownPath)=='string'then
-for _,frag in STARTER_PLAYER_FRAGS do if string.find(knownPath,frag,1,true)then
-return true end end end local okAnc,anc=pcall(function()return inst:
-FindFirstAncestorOfClass('StarterPlayerScripts')or inst:
+EXECUTOR_NAME_FRAGS={'GcView','awakenkn','Dear-ReGui','ReGui'}Classify.
+ExecutorNameFrags=EXECUTOR_NAME_FRAGS function Classify.IsExecutorScript(
+scriptRef,knownPath)if typeof(scriptRef)~='Instance'then return false end local
+name=knownPath if type(name)~='string'then local okN,n=pcall(function()return
+scriptRef.Name end)name=okN and n or nil end if type(name)=='string'then for _,
+frag in EXECUTOR_NAME_FRAGS do if string.find(name,frag,1,true)then return true
+end end end return false end local CORE_SCRIPT_NAMES={Animate=true,Health=true,
+Sound=true,PlayerModule=true,PlayerScriptsLoader=true,CameraModule=true,
+ControlModule=true,CameraScript=true,ControlScript=true,RbxCharacterSounds=true,
+BubbleChat=true,ChatScript=true,PlayerScripts=true,ClickToMove=true,TouchJump=
+true,VehicleController=true,MouseLockController=true,ClickToMoveDisplay=true,
+BaseCamera=true,ClassicCamera=true,OrbitalCamera=true,FollowCamera=true,
+PopperCamera=true,ZoomController=true,TransparencyController=true,CameraUtils=
+true,CameraInput=true,Gamepad=true,Keyboard=true,TouchThumbstick=true,
+DynamicThumbstick=true,VehicleCamera=true}local CORE_SCRIPT_PATH_FRAGS={
+'PlayerModule','CameraModule','ControlModule','PlayerScriptsLoader','CoreGui',
+'CorePackages','RobloxGui','RobloxLocalization'}local STARTER_PLAYER_FRAGS={
+'StarterPlayer.StarterPlayerScripts','StarterPlayer.StarterCharacterScripts',
+'StarterPlayerScripts','StarterCharacterScripts'}local isCoreScript=function(
+inst,knownPath,knownName)local okCls,cls=pcall(function()return inst.ClassName
+end)if okCls and cls=='CoreScript'then return true end if knownName and
+CORE_SCRIPT_NAMES[knownName]then return true end if type(knownPath)=='string'
+then for _,frag in CORE_SCRIPT_PATH_FRAGS do if string.find(knownPath,frag,1,
+true)then return true end end end return false end function Classify.
+IsCoreScript(inst,knownPath,knownName)local name=knownName if name==nil then
+local ok,value=pcall(function()return inst.Name end)name=ok and value or nil end
+local path=knownPath if type(path)~='string'then local ok,value=pcall(function()
+return inst:GetFullName()end)path=ok and value or nil end return isCoreScript(
+inst,path,name)end function Classify.IsStarterPlayerScript(inst,knownPath)if
+type(knownPath)=='string'then for _,frag in STARTER_PLAYER_FRAGS do if string.
+find(knownPath,frag,1,true)then return true end end end local okAnc,anc=pcall(
+function()return inst:FindFirstAncestorOfClass('StarterPlayerScripts')or inst:
 FindFirstAncestorOfClass('StarterCharacterScripts')end)return okAnc and anc~=nil
 end function Classify.Filters()return{showNil=true,showUnknown=true,showLocal=
 true,showModule=true,showServer=true,showActor=true,showCamera=true,showCommand=
 true,showChat=true,showPlugin=true,showBuilder=true,showCorePackage=true,
 showAntiCheat=true,searchQuery='',tagQuery=''}end local FILTER_KEY={LocalScript=
 'showLocal',ModuleScript='showModule',ServerScript='showServer',Actor=
-'showActor',CameraScript='showCamera',CommandScript='showCommand',ChatScript=
-'showChat',PluginScript='showPlugin',ScriptBuilder='showBuilder',CorePackage=
-'showCorePackage',AntiCheat='showAntiCheat',Unknown='showUnknown',['nil']=
-'showNil',ActorScript='showActorScript'}function Classify.UpdateLabelVisibility(
-filters,scriptLabels)local q=string.lower(filters.searchQuery or'')local tq=
-string.lower(filters.tagQuery or'')for _,e in next,scriptLabels do local text=
-string.lower(e.label and e.label.Text or'')local scriptType=e.type or'Unknown'
-local filterKey=FILTER_KEY[scriptType]or'showUnknown'local enabled=filters[
-filterKey]~=false local match=(q=='')or string.find(text,q,1,true)~=nil local
-tagMatch=true if tq~=''and e.valueIndex then tagMatch=string.find(e.valueIndex,
-tq,1,true)~=nil end local visible=enabled and match and tagMatch if e.label then
-e.label.Visible=visible end if e.separator then e.separator.Visible=visible end
-end end return Classify end function __DARKLUA_BUNDLE_MODULES.h()local v=
+'showActor',ActorScript='showActor',CameraScript='showCamera',CommandScript=
+'showCommand',ChatScript='showChat',PluginScript='showPlugin',ScriptBuilder=
+'showBuilder',CorePackage='showCorePackage',AntiCheat='showAntiCheat',Unknown=
+'showUnknown',['nil']='showNil'}function Classify.UpdateLabelVisibility(filters,
+scriptLabels)local q=string.lower(filters.searchQuery or'')local tq=string.
+lower(filters.tagQuery or'')for _,e in next,scriptLabels do local text=string.
+lower(e.label and e.label.Text or'')local scriptType=e.type or'Unknown'local
+filterKey=FILTER_KEY[scriptType]or'showUnknown'local enabled=filters[filterKey]
+~=false local match=(q=='')or string.find(text,q,1,true)~=nil local tagMatch=
+true if tq~=''and e.valueIndex then tagMatch=string.find(e.valueIndex,tq,1,true)
+~=nil end local visible=enabled and match and tagMatch if e.label then e.label.
+Visible=visible end if e.separator then e.separator.Visible=visible end end end
+return Classify end function __DARKLUA_BUNDLE_MODULES.h()local v=
 __DARKLUA_BUNDLE_MODULES.cache.h if not v then v={c=__modImpl()}
 __DARKLUA_BUNDLE_MODULES.cache.h=v end return v.c end end do local __modImpl=
 function()local Executor={}local HasFunction=function(Value)return type(Value)==
@@ -215,57 +209,61 @@ Body end return nil end function Executor.Get(Url,Headers)local Request=Executor
 ,Method='GET',Headers=Headers})end return Executor end function
 __DARKLUA_BUNDLE_MODULES.i()local v=__DARKLUA_BUNDLE_MODULES.cache.i if not v
 then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.i=v end return v.c end end
-do local __modImpl=function()local Services=__DARKLUA_BUNDLE_MODULES.c()local
-GcShared={}local Globals=type(getgenv)=='function'and getgenv()or{}local _=
-Services.RunService.Heartbeat os.clock()local HAS_GETGC=type(getgc)=='function'
-local HAS_ISEXEC=type(isexecutorclosure)=='function'local HAS_HASH=type(
+do local __modImpl=function()local GcShared={}local Globals=type(getgenv)==
+'function'and getgenv()or{}local HAS_GETGC=type(getgc)=='function'local
+HAS_ISEXEC=type(isexecutorclosure)=='function'local HAS_HASH=type(
 getfunctionhash)=='function'and Globals.gcview_no_hash~=true local HAS_FENV=
-Globals.gcview_no_fenv~=true local snapshot local snapshotOk=false local
-snapshotVersion=0 local execCache=setmetatable({},{__mode='k'})local fenvCache=
-setmetatable({},{__mode='k'})local hashCache=setmetatable({},{__mode='k'})local
-ownedTables=setmetatable({},{__mode='k'})function GcShared.Own(value)if type(
-value)=='table'then ownedTables[value]=true end return value end function
-GcShared.IsOwn(value)return ownedTables[value]==true end local weakBox=function(
-value)return setmetatable({value},{__mode='v'})end function GcShared.WeakBox(
-value)return weakBox(value)end local HandleMeta={__index=function(self,key)local
-boxes=rawget(self,'__gcHandles')local box=boxes and boxes[key]if box then return
-box[1]end return nil end}function GcShared.Entry(fields,handleKeys)if type(
-fields)~='table'then return fields end local boxes if type(handleKeys)=='table'
-then for _,key in handleKeys do local value=rawget(fields,key)if value~=nil then
-boxes=boxes or{}boxes[key]=weakBox(value)rawset(fields,key,nil)end end end if
-boxes then rawset(fields,'__gcHandles',boxes)ownedTables[boxes]=true
-setmetatable(fields,HandleMeta)end ownedTables[fields]=true return fields end
-function GcShared.Snapshot()if snapshot~=nil then return snapshot,snapshotOk end
-if not HAS_GETGC then snapshot,snapshotOk={},false return snapshot,snapshotOk
-end local ok,gc=pcall(getgc,true)if ok and type(gc)=='table'then snapshot,
-snapshotOk=gc,true else snapshot,snapshotOk={},false end return snapshot,
-snapshotOk end function GcShared.IsExec(fn)if type(fn)~='function'or not
-HAS_ISEXEC then return false end local cached=execCache[fn]if cached~=nil then
-return cached end local ok,r=pcall(isexecutorclosure,fn)r=ok and r==true
-execCache[fn]=r return r end function GcShared.Fenv(fn)if not HAS_FENV then
-return nil end local cached=fenvCache[fn]if cached~=nil then if cached==false
-then return nil end return cached end local ok,env=pcall(getfenv,fn)if ok and
-type(env)=='table'then fenvCache[fn]=env return env end fenvCache[fn]=false
-return nil end function GcShared.Hash(fn)if type(fn)~='function'or not HAS_HASH
-then return nil end local cached=hashCache[fn]if cached~=nil then if cached==
-false then return nil end return cached end local ok,h=pcall(getfunctionhash,fn)
-if ok and type(h)=='string'and h~=''then hashCache[fn]=h return h end hashCache[
-fn]=false return nil end function GcShared.Step()end function GcShared.Version()
-return snapshotVersion end function GcShared.Reset()snapshot=nil snapshotOk=
-false snapshotVersion=snapshotVersion+1 execCache=setmetatable({},{__mode='k'})
-fenvCache=setmetatable({},{__mode='k'})hashCache=setmetatable({},{__mode='k'})
-end function GcShared.Release()snapshot=nil snapshotOk=false end return GcShared
-end function __DARKLUA_BUNDLE_MODULES.j()local v=__DARKLUA_BUNDLE_MODULES.cache.
-j if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.j=v end return v
-.c end end do local __modImpl=function()local Services=__DARKLUA_BUNDLE_MODULES.
-c()local Executor=__DARKLUA_BUNDLE_MODULES.i()local GcShared=
-__DARKLUA_BUNDLE_MODULES.j()local HttpService=Services.HttpService local Source=
-{}local DECOMPILE_API='https://api.lua.expert/decompile'local KONSTANT_API=
-'http://api.plusgiant5.com'local DECOMPILE_COOLDOWN=0.12 local KONSTANT_COOLDOWN
-=0.5 local NativeDecompile=Executor.Decompile()local LastDecompile=0 local
-LastKonstant=0 local CACHE_BUDGET=50331648 local CACHE_MAX_ENTRY=4194304 local
-BytecodeCache=GcShared.Own({})local SourceCache=GcShared.Own({})local
-CachedBytes=0 local B64_CHARS={}do local Alphabet=
+Globals.gcview_no_fenv~=true local snapshot=nil local snapshotOk=false local
+snapshotVersion=0 local snapshotDepth=0 local execCache=(setmetatable({},{__mode
+='k'}))local fenvCache=(setmetatable({},{__mode='k'}))local hashCache=(
+setmetatable({},{__mode='k'}))local ownedTables=(setmetatable({},{__mode='k'}))
+function GcShared.Own(value)if type(value)=='table'then ownedTables[value]=true
+end return value end function GcShared.IsOwn(value)return ownedTables[value]==
+true end local weakBox=function(value)return(setmetatable({value},{__mode='v'}))
+end function GcShared.WeakBox(value)return weakBox(value)end local HandleMeta={
+__index=function(self,key)local boxes=rawget(self,'__gcHandles')local box=boxes
+and boxes[key]if box then return box[1]end return nil end}function GcShared.
+Entry(fields,handleKeys)if type(fields)~='table'then return fields end local
+boxes if type(handleKeys)=='table'then for _,key in handleKeys do local value=
+rawget(fields,key)if value~=nil then boxes=boxes or{}boxes[key]=weakBox(value)
+rawset(fields,key,nil)end end end if boxes then rawset(fields,'__gcHandles',
+boxes)ownedTables[boxes]=true setmetatable(fields,HandleMeta)end ownedTables[
+fields]=true return fields end function GcShared.Snapshot()if snapshot~=nil then
+return snapshot,snapshotOk end if not HAS_GETGC then snapshot,snapshotOk={},
+false return snapshot,snapshotOk end local ok,gc=pcall(getgc,true)if ok and
+type(gc)=='table'then snapshot,snapshotOk=gc,true else snapshot,snapshotOk={},
+false end return snapshot,snapshotOk end function GcShared.WithSnapshot(fn)
+snapshotDepth=snapshotDepth+1 local gc,ok=GcShared.Snapshot()local results=table
+.pack(pcall(fn,gc,ok))snapshotDepth=snapshotDepth-1 if snapshotDepth<=0 then
+snapshotDepth=0 GcShared.Release()end if not results[1]then error(results[2],0)
+end return table.unpack(results,2,results.n)end function GcShared.IsExec(fn)if
+type(fn)~='function'or not HAS_ISEXEC then return false end local cached=
+execCache[fn]if cached~=nil then return cached end local ok,r=pcall(
+isexecutorclosure,fn)local result=ok and r==true execCache[fn]=result return
+result end function GcShared.Fenv(fn)if not HAS_FENV then return nil end local
+cached=fenvCache[fn]if cached~=nil then return(cached==false and{nil}or{cached})
+[1]end local ok,env=pcall(getfenv,fn)if ok and type(env)=='table'then fenvCache[
+fn]=env return env end fenvCache[fn]=false return nil end function GcShared.Hash
+(fn)if type(fn)~='function'or not HAS_HASH then return nil end local cached=
+hashCache[fn]if cached~=nil then return(cached==false and{nil}or{cached})[1]end
+local ok,h=pcall(getfunctionhash,fn)if ok and type(h)=='string'and h~=''then
+hashCache[fn]=h return h end hashCache[fn]=false return nil end function
+GcShared.Version()return snapshotVersion end function GcShared.Reset()snapshot=
+nil snapshotOk=false snapshotVersion=snapshotVersion+1 execCache=(setmetatable({
+},{__mode='k'}))fenvCache=(setmetatable({},{__mode='k'}))hashCache=(
+setmetatable({},{__mode='k'}))end function GcShared.Release()snapshot=nil
+snapshotOk=false end return GcShared end function __DARKLUA_BUNDLE_MODULES.j()
+local v=__DARKLUA_BUNDLE_MODULES.cache.j if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.j=v end return v.c end end do local __modImpl=
+function()local Services=__DARKLUA_BUNDLE_MODULES.c()local Executor=
+__DARKLUA_BUNDLE_MODULES.i()local GcShared=__DARKLUA_BUNDLE_MODULES.j()local
+HttpService=Services.HttpService local Source={}local DECOMPILE_API=
+'https://api.lua.expert/decompile'local KONSTANT_API='http://api.plusgiant5.com'
+local DECOMPILE_COOLDOWN=0.12 local KONSTANT_COOLDOWN=0.5 local NativeDecompile=
+Executor.Decompile()local LastDecompile=0 local LastKonstant=0 local
+CACHE_BUDGET=50331648 local CACHE_MAX_ENTRY=4194304 local BytecodeCache=GcShared
+.Own({})local SourceCache=GcShared.Own({})local CachedBytes=0 local B64_CHARS={}
+do local Alphabet=
 [[ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/]]for Index=1,
 64 do B64_CHARS[Index-1]=string.sub(Alphabet,Index,Index)end end local
 FallbackEncode=function(Data)local Length=#Data local Out={}local OutLength=0
@@ -361,21 +359,22 @@ if Body:sub(1,1)=='{'then local DecodeOk,Decoded=pcall(function()return
 HttpService:JSONDecode(Body)end)if DecodeOk and type(Decoded)=='table'then local
 Text=Decoded.decompiled or Decoded.result or Decoded.source or Decoded.output if
 type(Text)=='string'and Text~=''then return Text end end end return Body end
-function Source.Decompile(ScriptRef)if typeof(ScriptRef)~='Instance'then return
-nil,'no live script reference'end local Key=Source.CacheKey(ScriptRef)if Key and
-SourceCache[Key]then return SourceCache[Key]end if NativeDecompile then local Ok
-,Result=pcall(NativeDecompile,ScriptRef)if Ok and type(Result)=='string'and
-Result~=''then Source.RememberSource(ScriptRef,Result)return Result end end
-local Bytecode,Reason=Source.Bytecode(ScriptRef)if not Bytecode then return nil,
-Reason end local Text,ApiReason=Source.DecompileBytecode(Bytecode)if Text then
-Source.RememberSource(ScriptRef,Text)return Text end return nil,ApiReason end
-function Source.Disassemble(ScriptRef)local Bytecode,Reason=Source.Bytecode(
-ScriptRef)if not Bytecode then return nil,Reason end local Request=Executor.
-Request()if not Request then return nil,
-'no HTTP request function on this executor'end local Elapsed=os.clock()-
-LastKonstant if Elapsed<KONSTANT_COOLDOWN then task.wait(KONSTANT_COOLDOWN-
-Elapsed)end local Ok,Response=pcall(Request,{Url=KONSTANT_API..
-'/konstant/disassemble',Method='POST',Headers={['Content-Type']='text/plain'},
+function Source.ClearCached(ScriptRef)local Key=Source.CacheKey(ScriptRef)if Key
+then SourceCache[Key]=nil end end function Source.Decompile(ScriptRef,Force)if
+typeof(ScriptRef)~='Instance'then return nil,'no live script reference'end local
+Key=Source.CacheKey(ScriptRef)if not Force and Key and SourceCache[Key]then
+return SourceCache[Key]end if NativeDecompile then local Ok,Result=pcall(
+NativeDecompile,ScriptRef)if Ok and type(Result)=='string'and Result~=''then if
+Key then SourceCache[Key]=Result end return Result end end local Bytecode,Reason
+=Source.Bytecode(ScriptRef)if not Bytecode then return nil,Reason end local Text
+,ApiReason=Source.DecompileBytecode(Bytecode)if Text then if Key then
+SourceCache[Key]=Text end return Text end return nil,ApiReason end function
+Source.Disassemble(ScriptRef)local Bytecode,Reason=Source.Bytecode(ScriptRef)if
+not Bytecode then return nil,Reason end local Request=Executor.Request()if not
+Request then return nil,'no HTTP request function on this executor'end local
+Elapsed=os.clock()-LastKonstant if Elapsed<KONSTANT_COOLDOWN then task.wait(
+KONSTANT_COOLDOWN-Elapsed)end local Ok,Response=pcall(Request,{Url=KONSTANT_API
+..'/konstant/disassemble',Method='POST',Headers={['Content-Type']='text/plain'},
 Body=Bytecode})LastKonstant=os.clock()if not Ok then return nil,
 'request failed: '..tostring(Response)end local Body=Executor.ResponseBody(
 Response)if not Executor.ResponseOk(Response)then return nil,'api error: '..
@@ -444,53 +443,53 @@ __DARKLUA_BUNDLE_MODULES.cache.l=v end return v.c end end do local __modImpl=
 function()local Constants=__DARKLUA_BUNDLE_MODULES.b()local Services=
 __DARKLUA_BUNDLE_MODULES.c()local PlayerRefs=__DARKLUA_BUNDLE_MODULES.f()local
 Classify=__DARKLUA_BUNDLE_MODULES.h()local Executor=__DARKLUA_BUNDLE_MODULES.i()
-__DARKLUA_BUNDLE_MODULES.k()local PlaceSave=__DARKLUA_BUNDLE_MODULES.l()local _=
-Services.RunService local SourceFile=Constants.SAFE_SOURCE_FILE local SourceUrl=
-Constants.SAFE_SOURCE_URL local SourceGlobal=Constants.SAFE_SOURCE_GLOBAL local
-CaptureMarker=Constants.SAFE_CAPTURE_MARKER local CaptureDir=Constants.
-SAFE_CAPTURE_DIR local _=CaptureDir..'/'local MaxNameLength=90 local
-SettleSeconds=2 local SafeMode={}local SandboxConnection=nil local HasFunction=
-function(Value)return type(Value)=='function'end local Kick=function(Reason)
-local NewKick=clonefunction(PlayerRefs.LocalPlayer.Kick)NewKick(PlayerRefs.
-LocalPlayer,Reason)end local EnsureFolder=function(Path)if not(HasFunction(
-isfolder)and HasFunction(makefolder))then return false end local Ok,Exists=
-pcall(isfolder,Path)if Ok and Exists==true then return true end return(pcall(
-makefolder,Path))end local SandboxInstance=function(Object)local Ok,IsSource=
-pcall(function()return Object:IsA('LuaSourceContainer')end)if not Ok or not
-IsSource then return false end return(pcall(function()Object.Sandboxed=true end)
-)end SafeMode.SandboxInstance=SandboxInstance function SafeMode.Hook()if
-SandboxConnection then return true end local Ok,Connection=pcall(function()
-return game.DescendantAdded:Connect(function(Object)SandboxInstance(Object)end)
-end)if Ok and Connection then SandboxConnection=Connection return true end
-return false end function SafeMode.Unhook()if SandboxConnection then pcall(
-function()SandboxConnection:Disconnect()end)SandboxConnection=nil end end
-function SafeMode.SandboxAll()local Done,Failed=0,0 local Ok,Descendants=pcall(
-function()return game:GetDescendants()end)if Ok and type(Descendants)=='table'
-then for _,Object in Descendants do local IsOk,IsSource=pcall(function()return
-Object:IsA('LuaSourceContainer')end)if IsOk and IsSource then if
-SandboxInstance(Object)then Done=Done+1 else Failed=Failed+1 end end end end if
-HasFunction(getnilinstances)then local OkNil,NilInstances=pcall(getnilinstances)
-if OkNil and type(NilInstances)=='table'then for _,Object in NilInstances do if
-SandboxInstance(Object)then Done=Done+1 end local OkDesc,Children=pcall(function
-()return Object:GetDescendants()end)if OkDesc and type(Children)=='table'then
-for _,Child in Children do if SandboxInstance(Child)then Done=Done+1 end end end
-end end end return Done,Failed end function SafeMode.Sandbox()SafeMode.Hook()
-return SafeMode.SandboxAll()end local StoredSource=function()local Value=
-getgenv()[SourceGlobal]if type(Value)=='string'and Value~=''then return Value
-end return nil end local CachedSource=function()if not(HasFunction(isfile)and
-HasFunction(readfile))then return nil end local OkExists,Exists=pcall(isfile,
-SourceFile)if not(OkExists and Exists)then return nil end local OkRead,Raw=
-pcall(readfile,SourceFile)if OkRead and type(Raw)=='string'and Raw~=''then
-return Raw end return nil end local FetchSource=function()local Ok,Response=
-Executor.Get(SourceUrl)if Ok and Executor.ResponseOk(Response)then local Body=
-Executor.ResponseBody(Response)if type(Body)=='string'and Body~=''then return
-Body end end local OkGet,Body=pcall(function()return game:HttpGet(SourceUrl)end)
-if OkGet and type(Body)=='string'and Body~=''then return Body end return nil end
-function SafeMode.ResolveSource()local Stored=StoredSource()if Stored then
-return Stored end local Text=CachedSource()or FetchSource()if not Text then
-return nil end getgenv()[SourceGlobal]=Text if HasFunction(writefile)then
-EnsureFolder(Constants.CONFIG_DIR)pcall(writefile,SourceFile,Text)end return
-Text end local BuildPayload=function(Text)return(
+__DARKLUA_BUNDLE_MODULES.k()local PlaceSave=__DARKLUA_BUNDLE_MODULES.l()local Gc
+=__DARKLUA_BUNDLE_MODULES.j()local _=Services.RunService local SourceFile=
+Constants.SAFE_SOURCE_FILE local SourceUrl=Constants.SAFE_SOURCE_URL local
+SourceGlobal=Constants.SAFE_SOURCE_GLOBAL local CaptureMarker=Constants.
+SAFE_CAPTURE_MARKER local CaptureDir=Constants.SAFE_CAPTURE_DIR local _=
+CaptureDir..'/'local MaxNameLength=90 local SettleSeconds=2 local SafeMode={}
+local SandboxConnection=nil local HasFunction=function(Value)return type(Value)
+=='function'end local Kick=function(Reason)local NewKick=clonefunction(
+PlayerRefs.LocalPlayer.Kick)NewKick(PlayerRefs.LocalPlayer,Reason)end local
+EnsureFolder=function(Path)if not(HasFunction(isfolder)and HasFunction(
+makefolder))then return false end local Ok,Exists=pcall(isfolder,Path)if Ok and
+Exists==true then return true end return(pcall(makefolder,Path))end local
+SandboxInstance=function(Object)local Ok,IsSource=pcall(function()return Object:
+IsA('LuaSourceContainer')end)if not Ok or not IsSource then return false end
+return(pcall(function()Object.Sandboxed=true end))end SafeMode.SandboxInstance=
+SandboxInstance function SafeMode.Hook()if SandboxConnection then return true
+end local Ok,Connection=pcall(function()return game.DescendantAdded:Connect(
+function(Object)SandboxInstance(Object)end)end)if Ok and Connection then
+SandboxConnection=Connection return true end return false end function SafeMode.
+Unhook()if SandboxConnection then pcall(function()SandboxConnection:Disconnect()
+end)SandboxConnection=nil end end function SafeMode.SandboxAll()local Done,
+Failed=0,0 local Ok,Descendants=pcall(function()return game:GetDescendants()end)
+if Ok and type(Descendants)=='table'then for _,Object in Descendants do local
+IsOk,IsSource=pcall(function()return Object:IsA('LuaSourceContainer')end)if IsOk
+and IsSource then if SandboxInstance(Object)then Done=Done+1 else Failed=Failed+
+1 end end end end if HasFunction(getnilinstances)then local OkNil,NilInstances=
+pcall(getnilinstances)if OkNil and type(NilInstances)=='table'then for _,Object
+in NilInstances do if SandboxInstance(Object)then Done=Done+1 end local OkDesc,
+Children=pcall(function()return Object:GetDescendants()end)if OkDesc and type(
+Children)=='table'then for _,Child in Children do if SandboxInstance(Child)then
+Done=Done+1 end end end end end end return Done,Failed end function SafeMode.
+Sandbox()SafeMode.Hook()return SafeMode.SandboxAll()end local StoredSource=
+function()local Value=getgenv()[SourceGlobal]if type(Value)=='string'and Value~=
+''then return Value end return nil end local CachedSource=function()if not(
+HasFunction(isfile)and HasFunction(readfile))then return nil end local OkExists,
+Exists=pcall(isfile,SourceFile)if not(OkExists and Exists)then return nil end
+local OkRead,Raw=pcall(readfile,SourceFile)if OkRead and type(Raw)=='string'and
+Raw~=''then return Raw end return nil end local FetchSource=function()local Ok,
+Response=Executor.Get(SourceUrl)if Ok and Executor.ResponseOk(Response)then
+local Body=Executor.ResponseBody(Response)if type(Body)=='string'and Body~=''
+then return Body end end local OkGet,Body=pcall(function()return game:HttpGet(
+SourceUrl)end)if OkGet and type(Body)=='string'and Body~=''then return Body end
+return nil end function SafeMode.ResolveSource()local Stored=StoredSource()if
+Stored then return Stored end local Text=CachedSource()or FetchSource()if not
+Text then return nil end getgenv()[SourceGlobal]=Text if HasFunction(writefile)
+then EnsureFolder(Constants.CONFIG_DIR)pcall(writefile,SourceFile,Text)end
+return Text end local BuildPayload=function(Text)return(
 [[getgenv()[%q] = true
 getgenv()[%q] = %q
 loadstring(getgenv()[%q])()
@@ -537,31 +536,31 @@ Seen[Item]=true local Ok,IsSource=pcall(function()return Item:IsA(
 'LuaSourceContainer')end)if not(Ok and IsSource)then return end local Path=
 GetScriptPath(Item)if Classify.IsExecutorScript(Item,Path)then return end if not
 IncludeCore and Classify.IsCoreScript(Item,Path)then return end Results[#Results
-+1]={Script=Item,Path=Path}end local OkDesc,Descendants=pcall(function()return
-game:GetDescendants()end)if OkDesc and type(Descendants)=='table'then for _,Item
-in Descendants do Consider(Item)end end local Getters=table.pack(getscripts,
-getloadedmodules,getmodules,getrunningscripts,getnilinstances)for Index=1,
-Getters.n do local Getter=Getters[Index]if HasFunction(Getter)then local Ok,List
-=pcall(Getter)if Ok and type(List)=='table'then for _,Item in List do Consider(
-Item)local OkChildren,Children=pcall(function()return Item:GetDescendants()end)
-if OkChildren and type(Children)=='table'then for _,Child in Children do
-Consider(Child)end end end end end end return Results end local Captured=nil
-function SafeMode.Captured()return Captured end function SafeMode.Collect(
-IncludeCore)return CollectScripts(IncludeCore==true)end function SafeMode.
-SaveAll(IncludeCore,OnProgress)local Entries=Captured if not Entries or#Entries
-==0 or IncludeCore then Entries=CollectScripts(IncludeCore==true)end if#Entries
-==0 then return nil,'no scripts to save'end EnsureFolder(Constants.CONFIG_DIR)
-EnsureFolder(CaptureDir)local Folder=SafeMode.GameFolder()EnsureFolder(Folder)
-local FileName=('%s/scripts_%s.rbxmx'):format(Folder,tostring(os.time()))local
-Path,Err,Saved,Failed=PlaceSave.Save(Entries,FileName,OnProgress)if not Path
-then return nil,Err or'save failed'end print((
-'[GcView] Saved %d script(s)%s to %s'):format(Saved or 0,(Failed or 0)>0 and(
-', %d without source'):format(Failed)or'',Path))return Path,nil,Saved,Failed end
-function SafeMode.Capture()getgenv()[CaptureMarker]=nil SafeMode.Hook()local
-Sandboxed,Blocked=SafeMode.SandboxAll()print((
-'[GcView] Safe mode sandboxed %d script(s)%s'):format(Sandboxed,Blocked>0 and(
-', %d blocked'):format(Blocked)or''))task.wait(SettleSeconds)local Late=SafeMode
-.SandboxAll()if Late>Sandboxed then print((
++1]=Gc.Entry({Script=Item,Path=Path},{'Script'})end local OkDesc,Descendants=
+pcall(function()return game:GetDescendants()end)if OkDesc and type(Descendants)
+=='table'then for _,Item in Descendants do Consider(Item)end end local Getters=
+table.pack(getscripts,getloadedmodules,getmodules,getrunningscripts,
+getnilinstances)for Index=1,Getters.n do local Getter=Getters[Index]if
+HasFunction(Getter)then local Ok,List=pcall(Getter)if Ok and type(List)=='table'
+then for _,Item in List do Consider(Item)local OkChildren,Children=pcall(
+function()return Item:GetDescendants()end)if OkChildren and type(Children)==
+'table'then for _,Child in Children do Consider(Child)end end end end end end
+return Results end local Captured=nil function SafeMode.Captured()return
+Captured end function SafeMode.Collect(IncludeCore)return CollectScripts(
+IncludeCore==true)end function SafeMode.SaveAll(IncludeCore,OnProgress)local
+Entries=Captured if not Entries or#Entries==0 or IncludeCore then Entries=
+CollectScripts(IncludeCore==true)end if#Entries==0 then return nil,
+'no scripts to save'end EnsureFolder(Constants.CONFIG_DIR)EnsureFolder(
+CaptureDir)local Folder=SafeMode.GameFolder()EnsureFolder(Folder)local FileName=
+('%s/scripts_%s.rbxmx'):format(Folder,tostring(os.time()))local Path,Err,Saved,
+Failed=PlaceSave.Save(Entries,FileName,OnProgress)if not Path then return nil,
+Err or'save failed'end print(('[GcView] Saved %d script(s)%s to %s'):format(
+Saved or 0,(Failed or 0)>0 and(', %d without source'):format(Failed)or'',Path))
+return Path,nil,Saved,Failed end function SafeMode.Capture()getgenv()[
+CaptureMarker]=nil SafeMode.Hook()local Sandboxed,Blocked=SafeMode.SandboxAll()
+print(('[GcView] Safe mode sandboxed %d script(s)%s'):format(Sandboxed,Blocked>0
+and(', %d blocked'):format(Blocked)or''))task.wait(SettleSeconds)local Late=
+SafeMode.SandboxAll()if Late>Sandboxed then print((
 '[GcView] Safe mode sandboxed %d after settling'):format(Late))end Captured=
 CollectScripts(false)print((
 [[[GcView] Safe mode found %d script(s), nothing written until you save]]):
@@ -569,39 +568,52 @@ format(#Captured))return Captured end return SafeMode end function
 __DARKLUA_BUNDLE_MODULES.m()local v=__DARKLUA_BUNDLE_MODULES.cache.m if not v
 then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.m=v end return v.c end end
 do local __modImpl=function()return
-'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n<title>GcView offline export</title>\n<style>\n:root {\n  --v-accent: #c7c7c7; --v-accent-soft: rgba(255,255,255,.09);\n  --v-bg: #111111; --v-surface: #171717; --v-raised: #242424; --v-hover: #292929;\n  --v-border: #262626; --v-border-strong: #363636; --v-border-subtle: rgba(255,255,255,.06);\n  --v-text: #cccccc; --v-text-2: #a3a3a3; --v-text-muted: #737373;\n  --v-success: #10b981; --v-error: #ef4444;\n  --v-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", ui-monospace, Consolas, monospace;\n  --v-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;\n  --tk-kw: #c586c0; --tk-var: #9cdcfe; --tk-fn: #dcdcaa; --tk-str: #ce9178;\n  --tk-com: #5e6878; --tk-cl: #569cd6; --tk-num: #b5cea8;\n}\n* { box-sizing: border-box; }\nhtml, body { margin: 0; height: 100%; background: var(--v-bg); color: var(--v-text);\n  font-family: var(--v-sans); font-size: 13px; -webkit-font-smoothing: antialiased; }\nbody { display: flex; flex-direction: column; overflow: hidden; }\n\n.top { display: flex; align-items: center; gap: 10px; padding: 0 12px; height: 38px;\n  background: var(--v-surface); border-bottom: 1px solid var(--v-border); flex: 0 0 auto; }\n.top .brand { font-weight: 600; letter-spacing: .2px; }\n.top .meta { color: var(--v-text-muted); font-size: 12px; }\n.top .right { margin-left: auto; color: var(--v-text-muted); font-size: 12px; }\n\n.main { flex: 1 1 auto; display: flex; min-height: 0; }\n\n.side { width: 300px; flex: 0 0 auto; background: var(--v-surface);\n  border-right: 1px solid var(--v-border); display: flex; flex-direction: column; min-height: 0; }\n.cats { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-bottom: 1px solid var(--v-border-subtle); }\n.chip { background: var(--v-raised); color: var(--v-text-2); border: 1px solid var(--v-border);\n  border-radius: 6px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12px; }\n.chip:hover { background: var(--v-hover); color: var(--v-text); }\n.chip.on { color: var(--v-text); border-color: var(--v-border-strong); background: var(--v-hover); }\n.chip .n { color: var(--v-text-muted); margin-left: 6px; }\n\n.searchwrap { padding: 8px 10px; }\n#q { width: 100%; padding: 7px 10px; background: var(--v-raised); color: var(--v-text);\n  border: 1px solid var(--v-border); border-radius: 6px; font: inherit; outline: none; }\n#q:focus { border-color: var(--v-border-strong); }\n#q::placeholder { color: var(--v-text-muted); }\n\n#list { flex: 1 1 auto; overflow: auto; min-height: 0; padding-bottom: 8px; }\n#list .it { padding: 6px 12px; cursor: pointer; border-left: 2px solid transparent; }\n#list .it:hover { background: var(--v-hover); }\n#list .it.on { background: var(--v-hover); border-left-color: var(--v-accent); }\n#list .it .nm { display: flex; align-items: baseline; gap: 8px; }\n#list .it .nm b { font-weight: 500; }\n#list .it .badge { margin-left: auto; color: var(--v-text-muted); font-size: 11px;\n  font-family: var(--v-mono); flex: 0 0 auto; }\n#list .it .pth { color: var(--v-text-muted); font-size: 11px; font-family: var(--v-mono);\n  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n#list .empty { padding: 14px 12px; color: var(--v-text-muted); }\n\n.doc { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; min-height: 0; }\n.crumbs { display: flex; align-items: center; gap: 6px; padding: 8px 12px; flex-wrap: wrap;\n  border-bottom: 1px solid var(--v-border); background: var(--v-surface); color: var(--v-text-muted);\n  font-family: var(--v-mono); font-size: 12px; }\n.crumbs .seg { background: transparent; border: 1px solid transparent; color: var(--v-text-2);\n  border-radius: 5px; padding: 2px 7px; cursor: pointer; font: inherit; }\n.crumbs .seg:hover { background: var(--v-accent-soft); color: var(--v-text); }\n.crumbs .cur { color: var(--v-text); }\n.crumbs .sp { color: var(--v-text-muted); opacity: .6; }\n.crumbs .tabs { margin-left: auto; display: flex; gap: 4px; }\n.crumbs .tabs .seg { border-color: var(--v-border); background: var(--v-raised); }\n.crumbs .tabs .seg.on { color: var(--v-text); border-color: var(--v-border-strong); background: var(--v-hover); }\n\n.view { flex: 1 1 auto; overflow: auto; min-height: 0; }\n.code { display: flex; font-family: var(--v-mono); font-size: 12.5px; line-height: 1.55; }\n.code .gut { flex: 0 0 auto; text-align: right; padding: 12px 12px 12px 16px; color: var(--v-text-muted);\n  user-select: none; background: var(--v-surface); border-right: 1px solid var(--v-border-subtle); }\n.code pre { margin: 0; padding: 12px 16px; white-space: pre; tab-size: 4; }\n.pane { padding: 14px 16px; }\nh2 { font-size: 12px; text-transform: uppercase; letter-spacing: .6px;\n  color: var(--v-text-muted); margin: 18px 0 8px; font-weight: 600; }\nh2:first-child { margin-top: 0; }\ntable { border-collapse: collapse; width: 100%; font-family: var(--v-mono); font-size: 12px; }\nth { text-align: left; padding: 7px 10px; color: var(--v-text-muted); font-weight: 500;\n  border-bottom: 1px solid var(--v-border); position: sticky; top: 0; background: var(--v-bg); }\ntd { padding: 7px 10px; border-bottom: 1px solid var(--v-border-subtle); vertical-align: top; }\ntr.fn { cursor: pointer; }\ntr.fn:hover td { background: var(--v-hover); }\ntd pre { margin: 0; max-height: 380px; overflow: auto; background: var(--v-surface);\n  padding: 9px 11px; border-radius: 6px; border: 1px solid var(--v-border-subtle); white-space: pre-wrap; }\n.tag { display: inline-block; background: var(--v-raised); border: 1px solid var(--v-border);\n  border-radius: 5px; padding: 2px 8px; margin: 0 6px 6px 0; color: var(--v-text-2);\n  font-family: var(--v-mono); font-size: 11.5px; }\n.back { color: var(--v-accent); cursor: pointer; display: inline-block; margin-bottom: 12px; }\n.back:hover { text-decoration: underline; }\n.muted { color: var(--v-text-muted); }\n.err { color: var(--v-error); }\n.empty-doc { padding: 40px; color: var(--v-text-muted); }\n.tok-kw { color: var(--tk-kw); } .tok-cl { color: var(--tk-cl); }\n.tok-var { color: var(--tk-var); } .tok-fn { color: var(--tk-fn); }\n.tok-str { color: var(--tk-str); } .tok-com { color: var(--tk-com); }\n.tok-num { color: var(--tk-num); }\n::-webkit-scrollbar { width: 10px; height: 10px; }\n::-webkit-scrollbar-thumb { background: var(--v-raised); border-radius: 6px; }\n::-webkit-scrollbar-thumb:hover { background: var(--v-hover); }\n::-webkit-scrollbar-track { background: transparent; }\n</style>\n</head>\n<body>\n<div class="top">\n  <span class="brand">GcView</span>\n  <span class="meta" id="hinfo">loading\u{2026}</span>\n  <span class="right" id="hcount"></span>\n</div>\n<div class="main">\n  <aside class="side">\n    <div class="cats" id="cats"></div>\n    <div class="searchwrap"><input id="q" placeholder="Search name or path" spellcheck="false" /></div>\n    <div id="list"></div>\n  </aside>\n  <section class="doc">\n    <div class="crumbs" id="crumbs"></div>\n    <div class="view" id="view"><div class="empty-doc">Pick a script from the sidebar.</div></div>\n  </section>\n</div>\n<script>\nfunction highlight(src) {\n    let out = "", i = 0;\n    const n = src.length;\n\n    const isName = (c) => /[A-Za-z0-9_]/.test(c);\n    const push = (cls, text) => { out += cls ? \'<span class="\' + cls + \'">\' + esc(text) + "</span>" : esc(text); };\n\n    while (i < n) {\n        const c = src[i];\n\n        if (c === "-" && src[i + 1] === "-") {\n            let j = i + 2;\n            if (src[j] === "[" && src[j + 1] === "[") {\n                const close = src.indexOf("]]", j);\n                j = close === -1 ? n : close + 2;\n            } else {\n                while (j < n && src[j] !== "\\n") j++;\n            }\n            push("tok-com", src.slice(i, j)); i = j; continue;\n        }\n\n        if (c === "[" && (src[i + 1] === "[" || src[i + 1] === "=")) {\n            const m = /^\\[(=*)\\[/.exec(src.slice(i));\n            if (m) {\n                const close = "]" + m[1] + "]";\n                const at = src.indexOf(close, i + m[0].length);\n                const j = at === -1 ? n : at + close.length;\n                push("tok-str", src.slice(i, j)); i = j; continue;\n            }\n        }\n\n        if (c === \'"\' || c === "\'") {\n            let j = i + 1;\n            while (j < n) {\n                if (src[j] === "\\\\") { j += 2; continue; }\n                if (src[j] === c || src[j] === "\\n") { j++; break; }\n                j++;\n            }\n            push("tok-str", src.slice(i, j)); i = j; continue;\n        }\n\n        if (/[0-9]/.test(c) || (c === "." && /[0-9]/.test(src[i + 1] || ""))) {\n            let j = i;\n            while (j < n && /[0-9a-fA-FxX.eE_+-]/.test(src[j])) {\n                if ((src[j] === "+" || src[j] === "-") && !/[eE]/.test(src[j - 1])) break;\n                j++;\n            }\n            push("tok-num", src.slice(i, j)); i = j; continue;\n        }\n\n        if (isName(c) && !/[0-9]/.test(c)) {\n            let j = i;\n            while (j < n && isName(src[j])) j++;\n            const word = src.slice(i, j);\n            let k = j;\n            while (k < n && /\\s/.test(src[k])) k++;\n            if (KEYWORDS.has(word)) push("tok-kw", word);\n            else if (CONSTS.has(word)) push("tok-cl", word);\n            else if (src[k] === "(" || src[k] === "{" || src[k] === \'"\' || src[k] === "\'") push("tok-fn", word);\n            else push("tok-var", word);\n            i = j; continue;\n        }\n\n        push(null, c); i++;\n    }\n    return out;\n}\n\n\nvar MANIFEST = null, REG = {}, PEND = {}, CAT = "scripts", SEL = null, TAB = "Source";\nvar CATS = ["scripts", "anticheat", "actors", "unknown"];\n\nfunction GCV_MANIFEST(m) { MANIFEST = m; boot(); }\nfunction GCV_SCRIPT(d) {\n  REG[d.key] = d;\n  var cb = PEND[d.key];\n  if (cb) { delete PEND[d.key]; cb(d); }\n}\n\nfunction el(id) { return document.getElementById(id); }\nfunction esc(s) {\n  return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {\n    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", \'"\': "&quot;" }[c];\n  });\n}\nfunction entries() { return (MANIFEST && MANIFEST.categories && MANIFEST.categories[CAT]) || []; }\n\nfunction badge(rec) {\n  var c = String(rec.class || rec.context || "");\n  if (/ModuleScript/i.test(c)) return "ms";\n  if (/LocalScript/i.test(c)) return "ls";\n  if (/Script/i.test(c)) return "s";\n  return rec.parented === false ? "nil" : "";\n}\n\nfunction load(rec, cb) {\n  if (REG[rec.key]) return cb(REG[rec.key]);\n  if (!rec.dataFile) return cb(null);\n\n  PEND[rec.key] = cb;\n\n  var s = document.createElement("script");\n  s.src = rec.dataFile;\n  s.onerror = function () {\n    if (!PEND[rec.key]) return;\n    delete PEND[rec.key];\n    cb(null, "could not load " + rec.dataFile);\n  };\n  s.onload = function () {\n    setTimeout(function () {\n      if (!PEND[rec.key]) return;\n      delete PEND[rec.key];\n      cb(null, "the browser refused to run " + rec.dataFile\n        + " (blocked script MIME). Re-export so it is preloaded, or serve this folder over http.");\n    }, 60);\n  };\n  document.body.appendChild(s);\n}\n\nfunction renderCats() {\n  var h = "";\n  CATS.forEach(function (n) {\n    var list = (MANIFEST.categories && MANIFEST.categories[n]) || [];\n    h += \'<button class="chip\' + (n === CAT ? " on" : "") + \'" data-c="\' + n + \'">\'\n       + n + \'<span class="n">\' + list.length + "</span></button>";\n  });\n  el("cats").innerHTML = h;\n  Array.prototype.forEach.call(el("cats").querySelectorAll("button"), function (b) {\n    b.onclick = function () {\n      CAT = b.getAttribute("data-c"); SEL = null;\n      renderCats(); renderList(); renderCrumbs();\n      el("view").innerHTML = \'<div class="empty-doc">Pick a script from the sidebar.</div>\';\n    };\n  });\n}\n\nfunction renderList() {\n  var q = el("q").value.trim().toLowerCase(), h = "", n = 0, all = entries();\n  all.forEach(function (rec, i) {\n    if (q && (rec.name + " " + rec.path).toLowerCase().indexOf(q) < 0) return;\n    n++;\n    h += \'<div class="it\' + (SEL && SEL.key === rec.key ? " on" : "") + \'" data-i="\' + i + \'">\'\n       + \'<div class="nm"><b>\' + esc(rec.name) + \'</b><span class="badge">\' + badge(rec) + "</span></div>"\n       + \'<div class="pth">\' + esc(rec.path) + "</div></div>";\n  });\n  el("list").innerHTML = h || \'<div class="empty">nothing matches</div>\';\n  el("hcount").textContent = n + " / " + all.length;\n  Array.prototype.forEach.call(el("list").querySelectorAll(".it[data-i]"), function (d) {\n    d.onclick = function () { openRec(all[Number(d.getAttribute("data-i"))]); };\n  });\n}\n\nfunction renderCrumbs() {\n  var h = \'<button class="seg" id="croot">\' + CAT + "</button>";\n  if (SEL) {\n    String(SEL.path || SEL.name).split(".").forEach(function (part, i, all) {\n      h += \'<span class="sp">/</span>\';\n      h += i === all.length - 1\n        ? \'<span class="cur">\' + esc(part) + "</span>"\n        : \'<button class="seg pseg" data-p="\' + esc(part) + \'">\' + esc(part) + "</button>";\n    });\n    h += \'<span class="tabs">\';\n    ["Source", "Functions", "Info"].forEach(function (t) {\n      h += \'<button class="seg\' + (t === TAB ? " on" : "") + \'" data-t="\' + t + \'">\' + t + "</button>";\n    });\n    h += "</span>";\n  }\n  el("crumbs").innerHTML = h;\n\n  el("croot").onclick = function () {\n    SEL = null; renderList(); renderCrumbs();\n    el("view").innerHTML = \'<div class="empty-doc">Pick a script from the sidebar.</div>\';\n  };\n  Array.prototype.forEach.call(el("crumbs").querySelectorAll(".pseg"), function (b) {\n    b.onclick = function () { el("q").value = b.getAttribute("data-p"); SEL = null; renderList(); renderCrumbs(); };\n  });\n  Array.prototype.forEach.call(el("crumbs").querySelectorAll("[data-t]"), function (b) {\n    b.onclick = function () { TAB = b.getAttribute("data-t"); renderCrumbs(); draw(); };\n  });\n}\n\nfunction openRec(rec) { SEL = rec; TAB = "Source"; renderList(); renderCrumbs(); draw(); }\n\nfunction codeBlock(text) {\n  var lines = String(text).split("\\n"), g = "";\n  for (var i = 1; i <= lines.length; i++) g += i + "\\n";\n  return \'<div class="code"><pre class="gut">\' + g + "</pre><pre>" + highlight(String(text)) + "</pre></div>";\n}\n\nfunction valueRows(title, rows) {\n  if (!rows || !rows.length) return "<h2>" + title + \'</h2><div class="muted">none</div>\';\n  var h = "<h2>" + title + " (" + rows.length + ")</h2>"\n        + "<table><thead><tr><th style=\'width:60px\'>#</th><th>value</th></tr></thead><tbody>";\n  rows.forEach(function (r) {\n    h += "<tr><td class=\'muted\'>" + r.index + "</td><td>"\n       + (r.code ? "<pre>" + highlight(String(r.value)) + "</pre>" : highlight(String(r.value)))\n       + "</td></tr>";\n  });\n  return h + "</tbody></table>";\n}\n\nfunction draw() {\n  if (!SEL) return;\n  var v = el("view");\n  v.innerHTML = \'<div class="empty-doc">loading\u{2026}</div>\';\n\n  load(SEL, function (d, why) {\n    if (!d) {\n      v.innerHTML = \'<div class="pane err">\' + esc(why || "missing data file for this script") + "</div>";\n      return;\n    }\n\n    if (TAB === "Info") {\n      var m = d.meta || SEL;\n      var rows = [["path", m.path], ["name", m.name], ["context", m.context],\n        ["class", m.class || "-"], ["parented", String(m.parented)], ["key", m.key],\n        ["functions", (d.functions || []).length],\n        ["source lines", d.source ? String(d.source).split("\\n").length : 0]];\n      var h = \'<div class="pane"><h2>Details</h2><table><tbody>\';\n      rows.forEach(function (r) {\n        h += "<tr><td class=\'muted\' style=\'width:160px\'>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>";\n      });\n      h += "</tbody></table>";\n      if (m.reasons && m.reasons.length) h += "<h2>Anti-cheat reasons</h2><div>" + m.reasons.map(esc).join("<br>") + "</div>";\n      if (m.sourceError) h += "<h2>Source error</h2><div class=\'err\'>" + esc(m.sourceError) + "</div>";\n      v.innerHTML = h + "</div>";\n      return;\n    }\n\n    if (TAB === "Functions") {\n      var fns = d.functions || [];\n      if (!fns.length) { v.innerHTML = \'<div class="pane muted">no functions captured</div>\'; return; }\n      var t = \'<div class="pane"><table><thead><tr><th>name</th><th style="width:80px">line</th>\'\n            + \'<th style="width:90px">params</th><th style="width:80px">vargs</th></tr></thead><tbody>\';\n      fns.forEach(function (f, i) {\n        t += \'<tr class="fn" data-i="\' + i + \'"><td>\' + esc(f.name) + \'</td><td class="muted">\' + f.line\n           + \'</td><td class="muted">\' + f.numparams + \'</td><td class="muted">\' + (f.vargs ? "yes" : "no") + "</td></tr>";\n      });\n      v.innerHTML = t + "</tbody></table></div>";\n      Array.prototype.forEach.call(v.querySelectorAll("tr.fn"), function (tr) {\n        tr.onclick = function () {\n          var f = fns[Number(tr.getAttribute("data-i"))];\n          v.innerHTML = \'<div class="pane"><span class="back" id="fb">&larr; back to functions</span><div>\'\n            + \'<span class="tag">\' + esc(f.name) + \'</span><span class="tag">line \' + f.line\n            + \'</span><span class="tag">params \' + f.numparams + \'</span><span class="tag">vargs \'\n            + (f.vargs ? "yes" : "no") + "</span>"\n            + (f.hash ? \'<span class="tag">\' + esc(String(f.hash).slice(0, 18)) + "</span>" : "")\n            + "</div>" + valueRows("Constants", f.constants) + valueRows("Upvalues", f.upvalues) + "</div>";\n          el("fb").onclick = function () { draw(); };\n        };\n      });\n      return;\n    }\n\n    v.innerHTML = d.source ? codeBlock(d.source)\n      : \'<div class="pane muted">no source captured for this script</div>\';\n  });\n}\n\nfunction boot() {\n  var i = MANIFEST.info || {};\n  el("hinfo").textContent = (i.placeName || "place " + MANIFEST.placeId)\n    + " \u{b7} " + (i.executor || "?")\n    + " \u{b7} exported " + new Date((MANIFEST.exportedAt || 0) * 1000).toLocaleString()\n    + (MANIFEST.partial ? " \u{b7} PARTIAL" : "");\n  renderCats(); renderList(); renderCrumbs();\n}\n\nel("q").oninput = renderList;\ndocument.addEventListener("keydown", function (e) {\n  if (e.key === "/" && document.activeElement !== el("q")) { e.preventDefault(); el("q").focus(); }\n  if (e.key === "Escape") { el("q").blur(); }\n});\n</script>\n<script src="data/manifest.js"></script>\n<!--DATA-->\n<noscript>This viewer needs JavaScript.</noscript>\n</body>\n</html>\n'
+'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n<title>GcView offline export</title>\n<style>\n:root {\n  --v-accent: #c7c7c7; --v-accent-soft: rgba(255,255,255,.09);\n  --v-bg: #111111; --v-surface: #171717; --v-raised: #242424; --v-hover: #292929;\n  --v-border: #262626; --v-border-strong: #363636; --v-border-subtle: rgba(255,255,255,.06);\n  --v-text: #cccccc; --v-text-2: #a3a3a3; --v-text-muted: #737373;\n  --v-success: #10b981; --v-error: #ef4444;\n  --v-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", ui-monospace, Consolas, monospace;\n  --v-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;\n  --tk-kw: #c586c0; --tk-var: #9cdcfe; --tk-fn: #dcdcaa; --tk-str: #ce9178;\n  --tk-com: #5e6878; --tk-cl: #569cd6; --tk-num: #b5cea8;\n}\n* { box-sizing: border-box; }\nhtml, body { margin: 0; height: 100%; background: var(--v-bg); color: var(--v-text);\n  font-family: var(--v-sans); font-size: 13px; -webkit-font-smoothing: antialiased; }\nbody { display: flex; flex-direction: column; overflow: hidden; }\n\n.top { display: flex; align-items: center; gap: 10px; padding: 0 12px; height: 38px;\n  background: var(--v-surface); border-bottom: 1px solid var(--v-border); flex: 0 0 auto; }\n.top .brand { font-weight: 600; letter-spacing: .2px; }\n.top .meta { color: var(--v-text-muted); font-size: 12px; }\n.top .right { margin-left: auto; color: var(--v-text-muted); font-size: 12px; }\n\n.main { flex: 1 1 auto; display: flex; min-height: 0; }\n\n.side { width: 300px; flex: 0 0 auto; background: var(--v-surface);\n  border-right: 1px solid var(--v-border); display: flex; flex-direction: column; min-height: 0; }\n.cats { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-bottom: 1px solid var(--v-border-subtle); }\n.chip { background: var(--v-raised); color: var(--v-text-2); border: 1px solid var(--v-border);\n  border-radius: 6px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12px; }\n.chip:hover { background: var(--v-hover); color: var(--v-text); }\n.chip.on { color: var(--v-text); border-color: var(--v-border-strong); background: var(--v-hover); }\n.chip .n { color: var(--v-text-muted); margin-left: 6px; }\n\n.searchwrap { padding: 8px 10px; }\n#q { width: 100%; padding: 7px 10px; background: var(--v-raised); color: var(--v-text);\n  border: 1px solid var(--v-border); border-radius: 6px; font: inherit; outline: none; }\n#q:focus { border-color: var(--v-border-strong); }\n#q::placeholder { color: var(--v-text-muted); }\n\n#list { flex: 1 1 auto; overflow: auto; min-height: 0; padding-bottom: 8px; }\n#list .it { padding: 6px 12px; cursor: pointer; border-left: 2px solid transparent; }\n#list .it:hover { background: var(--v-hover); }\n#list .it.on { background: var(--v-hover); border-left-color: var(--v-accent); }\n#list .it .nm { display: flex; align-items: baseline; gap: 8px; }\n#list .it .nm b { font-weight: 500; }\n#list .it .badge { margin-left: auto; color: var(--v-text-muted); font-size: 11px;\n  font-family: var(--v-mono); flex: 0 0 auto; }\n#list .it .pth { color: var(--v-text-muted); font-size: 11px; font-family: var(--v-mono);\n  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n#list .empty { padding: 14px 12px; color: var(--v-text-muted); }\n\n.doc { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; min-height: 0; }\n.crumbs { display: flex; align-items: center; gap: 6px; padding: 8px 12px; flex-wrap: wrap;\n  border-bottom: 1px solid var(--v-border); background: var(--v-surface); color: var(--v-text-muted);\n  font-family: var(--v-mono); font-size: 12px; }\n.crumbs .seg { background: transparent; border: 1px solid transparent; color: var(--v-text-2);\n  border-radius: 5px; padding: 2px 7px; cursor: pointer; font: inherit; }\n.crumbs .seg:hover { background: var(--v-accent-soft); color: var(--v-text); }\n.crumbs .cur { color: var(--v-text); }\n.crumbs .sp { color: var(--v-text-muted); opacity: .6; }\n.crumbs .tabs { margin-left: auto; display: flex; gap: 4px; }\n.crumbs .tabs .seg { border-color: var(--v-border); background: var(--v-raised); }\n.crumbs .tabs .seg.on { color: var(--v-text); border-color: var(--v-border-strong); background: var(--v-hover); }\n\n.view { flex: 1 1 auto; overflow: auto; min-height: 0; }\n.code { display: flex; font-family: var(--v-mono); font-size: 12.5px; line-height: 1.55; }\n.code .gut { flex: 0 0 auto; text-align: right; padding: 12px 12px 12px 16px; color: var(--v-text-muted);\n  user-select: none; background: var(--v-surface); border-right: 1px solid var(--v-border-subtle); }\n.code pre { margin: 0; padding: 12px 16px; white-space: pre; tab-size: 4; }\n.pane { padding: 14px 16px; }\nh2 { font-size: 12px; text-transform: uppercase; letter-spacing: .6px;\n  color: var(--v-text-muted); margin: 18px 0 8px; font-weight: 600; }\nh2:first-child { margin-top: 0; }\ntable { border-collapse: collapse; width: 100%; font-family: var(--v-mono); font-size: 12px; }\nth { text-align: left; padding: 7px 10px; color: var(--v-text-muted); font-weight: 500;\n  border-bottom: 1px solid var(--v-border); position: sticky; top: 0; background: var(--v-bg); }\ntd { padding: 7px 10px; border-bottom: 1px solid var(--v-border-subtle); vertical-align: top; }\ntr.fn { cursor: pointer; }\ntr.fn:hover td { background: var(--v-hover); }\ntd pre { margin: 0; max-height: 380px; overflow: auto; background: var(--v-surface);\n  padding: 9px 11px; border-radius: 6px; border: 1px solid var(--v-border-subtle); white-space: pre-wrap; }\n.tag { display: inline-block; background: var(--v-raised); border: 1px solid var(--v-border);\n  border-radius: 5px; padding: 2px 8px; margin: 0 6px 6px 0; color: var(--v-text-2);\n  font-family: var(--v-mono); font-size: 11.5px; }\n.back { color: var(--v-accent); cursor: pointer; display: inline-block; margin-bottom: 12px; }\n.back:hover { text-decoration: underline; }\n.muted { color: var(--v-text-muted); }\n.err { color: var(--v-error); }\n.empty-doc { padding: 40px; color: var(--v-text-muted); }\n.tok-kw { color: var(--tk-kw); } .tok-cl { color: var(--tk-cl); }\n.tok-var { color: var(--tk-var); } .tok-fn { color: var(--tk-fn); }\n.tok-str { color: var(--tk-str); } .tok-com { color: var(--tk-com); }\n.tok-num { color: var(--tk-num); }\n::-webkit-scrollbar { width: 10px; height: 10px; }\n::-webkit-scrollbar-thumb { background: var(--v-raised); border-radius: 6px; }\n::-webkit-scrollbar-thumb:hover { background: var(--v-hover); }\n::-webkit-scrollbar-track { background: transparent; }\n</style>\n</head>\n<body>\n<div class="top">\n  <span class="brand">GcView</span>\n  <span class="meta" id="hinfo">loading\u{2026}</span>\n  <span class="right" id="hcount"></span>\n</div>\n<div class="main">\n  <aside class="side">\n    <div class="cats" id="cats"></div>\n    <div class="searchwrap"><input id="q" placeholder="Search name or path" spellcheck="false" /></div>\n    <div id="list"></div>\n  </aside>\n  <section class="doc">\n    <div class="crumbs" id="crumbs"></div>\n    <div class="view" id="view"><div class="empty-doc">Pick a script from the sidebar.</div></div>\n  </section>\n</div>\n<script>\nfunction highlight(src) {\n    let out = "", i = 0;\n    const n = src.length;\n\n    const isName = (c) => /[A-Za-z0-9_]/.test(c);\n    const push = (cls, text) => { out += cls ? \'<span class="\' + cls + \'">\' + esc(text) + "</span>" : esc(text); };\n\n    while (i < n) {\n        const c = src[i];\n\n        if (c === "-" && src[i + 1] === "-") {\n            let j = i + 2;\n            if (src[j] === "[" && src[j + 1] === "[") {\n                const close = src.indexOf("]]", j);\n                j = close === -1 ? n : close + 2;\n            } else {\n                while (j < n && src[j] !== "\\n") j++;\n            }\n            push("tok-com", src.slice(i, j)); i = j; continue;\n        }\n\n        if (c === "[" && (src[i + 1] === "[" || src[i + 1] === "=")) {\n            const m = /^\\[(=*)\\[/.exec(src.slice(i));\n            if (m) {\n                const close = "]" + m[1] + "]";\n                const at = src.indexOf(close, i + m[0].length);\n                const j = at === -1 ? n : at + close.length;\n                push("tok-str", src.slice(i, j)); i = j; continue;\n            }\n        }\n\n        if (c === \'"\' || c === "\'") {\n            let j = i + 1;\n            while (j < n) {\n                if (src[j] === "\\\\") { j += 2; continue; }\n                if (src[j] === c || src[j] === "\\n") { j++; break; }\n                j++;\n            }\n            push("tok-str", src.slice(i, j)); i = j; continue;\n        }\n\n        if (/[0-9]/.test(c) || (c === "." && /[0-9]/.test(src[i + 1] || ""))) {\n            let j = i;\n            while (j < n && /[0-9a-fA-FxX.eE_+-]/.test(src[j])) {\n                if ((src[j] === "+" || src[j] === "-") && !/[eE]/.test(src[j - 1])) break;\n                j++;\n            }\n            push("tok-num", src.slice(i, j)); i = j; continue;\n        }\n\n        if (isName(c) && !/[0-9]/.test(c)) {\n            let j = i;\n            while (j < n && isName(src[j])) j++;\n            const word = src.slice(i, j);\n            let k = j;\n            while (k < n && /\\s/.test(src[k])) k++;\n            if (KEYWORDS.has(word)) push("tok-kw", word);\n            else if (CONSTS.has(word)) push("tok-cl", word);\n            else if (src[k] === "(" || src[k] === "{" || src[k] === \'"\' || src[k] === "\'") push("tok-fn", word);\n            else push("tok-var", word);\n            i = j; continue;\n        }\n\n        push(null, c); i++;\n    }\n    return out;\n}\n\n\nvar MANIFEST = null, REG = {}, PEND = {}, CAT = "scripts", SEL = null, TAB = "Source";\nvar CATS = ["scripts", "anticheat", "actors", "unknown"];\n\nfunction GCV_MANIFEST(m) { MANIFEST = m; boot(); }\nfunction GCV_SCRIPT(d) {\n  REG[d.key] = d;\n  var cb = PEND[d.key];\n  if (cb) { delete PEND[d.key]; cb(d); }\n}\n\nfunction el(id) { return document.getElementById(id); }\nfunction esc(s) {\n  return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {\n    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", \'"\': "&quot;" }[c];\n  });\n}\nfunction entries() { return (MANIFEST && MANIFEST.categories && MANIFEST.categories[CAT]) || []; }\n\nfunction badge(rec) {\n  var c = String(rec.class || rec.context || "");\n  if (/ModuleScript/i.test(c)) return "ms";\n  if (/LocalScript/i.test(c)) return "ls";\n  if (/Script/i.test(c)) return "s";\n  return rec.parented === false ? "nil" : "";\n}\n\n// Loads one script\'s data file. Always resolves exactly once \u{2014} on success, on a\n// load error, on a filename clash (the file holds a different script), or on a\n// timeout \u{2014} so the view can never get stuck on "loading\u{2026}".\nfunction load(rec, cb) {\n  if (REG[rec.key]) return cb(REG[rec.key]);\n  if (!rec.dataFile) return cb(null, "No data was saved for this script \u{2014} it failed during export. See the Info tab.");\n\n  var done = false, to = null;\n  function finish(d, why) {\n    if (done) return;\n    done = true;\n    if (to) clearTimeout(to);\n    if (PEND[rec.key] === onReg) delete PEND[rec.key];\n    cb(d, why);\n  }\n  function onReg(d) { finish(d); }\n  PEND[rec.key] = onReg;\n\n  var s = document.createElement("script");\n  s.src = rec.dataFile;\n  s.onerror = function () {\n    finish(null, "Couldn\'t load " + rec.dataFile + ". If you opened index.html straight from disk, "\n      + "some browsers block reading sibling files \u{2014} serve the folder over http "\n      + "(run \u{201c}python -m http.server\u{201d} in it) or re-export.");\n  };\n  s.onload = function () {\n    // It ran. If it registered this script, PEND already fired. If not, the file\n    // holds a different script (a filename clash in the export).\n    setTimeout(function () {\n      if (done) return;\n      if (REG[rec.key]) return finish(REG[rec.key]);\n      finish(null, "That data file loaded but didn\u{2019}t contain this script (a filename clash in the export). Re-export to fix it.");\n    }, 80);\n  };\n  to = setTimeout(function () {\n    finish(null, "Timed out loading " + rec.dataFile + ".");\n  }, 8000);\n  document.body.appendChild(s);\n}\n\nfunction renderCats() {\n  var h = "";\n  CATS.forEach(function (n) {\n    var list = (MANIFEST.categories && MANIFEST.categories[n]) || [];\n    h += \'<button class="chip\' + (n === CAT ? " on" : "") + \'" data-c="\' + n + \'">\'\n       + n + \'<span class="n">\' + list.length + "</span></button>";\n  });\n  el("cats").innerHTML = h;\n  Array.prototype.forEach.call(el("cats").querySelectorAll("button"), function (b) {\n    b.onclick = function () {\n      CAT = b.getAttribute("data-c"); SEL = null;\n      renderCats(); renderList(); renderCrumbs();\n      el("view").innerHTML = \'<div class="empty-doc">Pick a script from the sidebar.</div>\';\n    };\n  });\n}\n\nfunction renderList() {\n  var q = el("q").value.trim().toLowerCase(), h = "", n = 0, all = entries();\n  all.forEach(function (rec, i) {\n    if (q && (rec.name + " " + rec.path).toLowerCase().indexOf(q) < 0) return;\n    n++;\n    h += \'<div class="it\' + (SEL && SEL.key === rec.key ? " on" : "") + \'" data-i="\' + i + \'">\'\n       + \'<div class="nm"><b>\' + esc(rec.name) + \'</b><span class="badge">\' + badge(rec) + "</span></div>"\n       + \'<div class="pth">\' + esc(rec.path) + "</div></div>";\n  });\n  el("list").innerHTML = h || \'<div class="empty">nothing matches</div>\';\n  el("hcount").textContent = n + " / " + all.length;\n  Array.prototype.forEach.call(el("list").querySelectorAll(".it[data-i]"), function (d) {\n    d.onclick = function () { openRec(all[Number(d.getAttribute("data-i"))]); };\n  });\n}\n\nfunction renderCrumbs() {\n  var h = \'<button class="seg" id="croot">\' + CAT + "</button>";\n  if (SEL) {\n    String(SEL.path || SEL.name).split(".").forEach(function (part, i, all) {\n      h += \'<span class="sp">/</span>\';\n      h += i === all.length - 1\n        ? \'<span class="cur">\' + esc(part) + "</span>"\n        : \'<button class="seg pseg" data-p="\' + esc(part) + \'">\' + esc(part) + "</button>";\n    });\n    h += \'<span class="tabs">\';\n    ["Source", "Functions", "Info"].forEach(function (t) {\n      h += \'<button class="seg\' + (t === TAB ? " on" : "") + \'" data-t="\' + t + \'">\' + t + "</button>";\n    });\n    h += "</span>";\n  }\n  el("crumbs").innerHTML = h;\n\n  el("croot").onclick = function () {\n    SEL = null; renderList(); renderCrumbs();\n    el("view").innerHTML = \'<div class="empty-doc">Pick a script from the sidebar.</div>\';\n  };\n  Array.prototype.forEach.call(el("crumbs").querySelectorAll(".pseg"), function (b) {\n    b.onclick = function () { el("q").value = b.getAttribute("data-p"); SEL = null; renderList(); renderCrumbs(); };\n  });\n  Array.prototype.forEach.call(el("crumbs").querySelectorAll("[data-t]"), function (b) {\n    b.onclick = function () { TAB = b.getAttribute("data-t"); renderCrumbs(); draw(); };\n  });\n}\n\nfunction openRec(rec) { SEL = rec; TAB = "Source"; renderList(); renderCrumbs(); draw(); }\n\nfunction codeBlock(text) {\n  var lines = String(text).split("\\n"), g = "";\n  for (var i = 1; i <= lines.length; i++) g += i + "\\n";\n  return \'<div class="code"><pre class="gut">\' + g + "</pre><pre>" + highlight(String(text)) + "</pre></div>";\n}\n\nfunction valueRows(title, rows) {\n  if (!rows || !rows.length) return "<h2>" + title + \'</h2><div class="muted">none</div>\';\n  var h = "<h2>" + title + " (" + rows.length + ")</h2>"\n        + "<table><thead><tr><th style=\'width:60px\'>#</th><th>value</th></tr></thead><tbody>";\n  rows.forEach(function (r) {\n    h += "<tr><td class=\'muted\'>" + r.index + "</td><td>"\n       + (r.code ? "<pre>" + highlight(String(r.value)) + "</pre>" : highlight(String(r.value)))\n       + "</td></tr>";\n  });\n  return h + "</tbody></table>";\n}\n\nfunction metaBlock(m, d) {\n  var rows = [["path", m.path], ["name", m.name], ["context", m.context],\n    ["class", m.class || "-"], ["parented", String(m.parented)], ["key", m.key],\n    ["functions", d ? (d.functions || []).length : (m.functionCount || 0)],\n    ["source lines", d && d.source ? String(d.source).split("\\n").length : 0]];\n  var h = \'<h2>Details</h2><table><tbody>\';\n  rows.forEach(function (r) {\n    h += "<tr><td class=\'muted\' style=\'width:160px\'>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>";\n  });\n  h += "</tbody></table>";\n  if (m.reasons && m.reasons.length) h += "<h2>Anti-cheat reasons</h2><div>" + m.reasons.map(esc).join("<br>") + "</div>";\n  if (m.sourceError) h += "<h2>Source error</h2><div class=\'err\'>" + esc(m.sourceError) + "</div>";\n  return h;\n}\n\nfunction draw() {\n  if (!SEL) return;\n  var v = el("view");\n\n  // Info comes straight from the manifest record, so it always renders \u{2014} even\n  // when the script\'s data file is missing or failed to decompile.\n  if (TAB === "Info") {\n    v.innerHTML = \'<div class="pane">\' + metaBlock(SEL, REG[SEL.key] || null) + "</div>";\n    return;\n  }\n\n  v.innerHTML = \'<div class="empty-doc">loading\u{2026}</div>\';\n\n  load(SEL, function (d, why) {\n    if (!d) {\n      // No data file, but still show the reason plus whatever the manifest knows.\n      v.innerHTML = \'<div class="pane"><div class="err" style="margin-bottom:16px">\'\n        + esc(why || "No data for this script.") + "</div>" + metaBlock(SEL, null) + "</div>";\n      return;\n    }\n\n    if (TAB === "Functions") {\n      var fns = d.functions || [];\n      if (!fns.length) { v.innerHTML = \'<div class="pane muted">no functions captured</div>\'; return; }\n      var t = \'<div class="pane"><table><thead><tr><th>name</th><th style="width:80px">line</th>\'\n            + \'<th style="width:90px">params</th><th style="width:80px">vargs</th></tr></thead><tbody>\';\n      fns.forEach(function (f, i) {\n        t += \'<tr class="fn" data-i="\' + i + \'"><td>\' + esc(f.name) + \'</td><td class="muted">\' + f.line\n           + \'</td><td class="muted">\' + f.numparams + \'</td><td class="muted">\' + (f.vargs ? "yes" : "no") + "</td></tr>";\n      });\n      v.innerHTML = t + "</tbody></table></div>";\n      Array.prototype.forEach.call(v.querySelectorAll("tr.fn"), function (tr) {\n        tr.onclick = function () {\n          var f = fns[Number(tr.getAttribute("data-i"))];\n          v.innerHTML = \'<div class="pane"><span class="back" id="fb">&larr; back to functions</span><div>\'\n            + \'<span class="tag">\' + esc(f.name) + \'</span><span class="tag">line \' + f.line\n            + \'</span><span class="tag">params \' + f.numparams + \'</span><span class="tag">vargs \'\n            + (f.vargs ? "yes" : "no") + "</span>"\n            + (f.hash ? \'<span class="tag">\' + esc(String(f.hash).slice(0, 18)) + "</span>" : "")\n            + "</div>" + valueRows("Constants", f.constants) + valueRows("Upvalues", f.upvalues) + "</div>";\n          el("fb").onclick = function () { draw(); };\n        };\n      });\n      return;\n    }\n\n    if (d.source) { v.innerHTML = codeBlock(d.source); return; }\n    var err = (d.meta && d.meta.sourceError) || SEL.sourceError;\n    v.innerHTML = \'<div class="pane">\'\n      + (err ? \'<div class="err">Source unavailable: \' + esc(err) + "</div>"\n             : \'<div class="muted">No source was captured for this script.</div>\')\n      + \'<div class="muted" style="margin-top:10px">Open the <b>Functions</b> or <b>Info</b> tab for the rest of what was captured.</div></div>\';\n  });\n}\n\nfunction boot() {\n  var i = MANIFEST.info || {};\n  el("hinfo").textContent = (i.placeName || "place " + MANIFEST.placeId)\n    + " \u{b7} " + (i.executor || "?")\n    + " \u{b7} exported " + new Date((MANIFEST.exportedAt || 0) * 1000).toLocaleString()\n    + (MANIFEST.partial ? " \u{b7} PARTIAL" : "");\n  renderCats(); renderList(); renderCrumbs();\n}\n\nel("q").oninput = renderList;\ndocument.addEventListener("keydown", function (e) {\n  if (e.key === "/" && document.activeElement !== el("q")) { e.preventDefault(); el("q").focus(); }\n  if (e.key === "Escape") { el("q").blur(); }\n});\n</script>\n<script src="data/manifest.js"></script>\n<!--DATA-->\n<noscript>This viewer needs JavaScript.</noscript>\n</body>\n</html>\n'
 end function __DARKLUA_BUNDLE_MODULES.n()local v=__DARKLUA_BUNDLE_MODULES.cache.
 n if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.n=v end return v
-.c end end do local __modImpl=function()local Strings=__DARKLUA_BUNDLE_MODULES.
-g()local Gc=__DARKLUA_BUNDLE_MODULES.j()local Executor=__DARKLUA_BUNDLE_MODULES.
-i()local Trace=__DARKLUA_BUNDLE_MODULES.a()local hasLclosure=type(islclosure)==
-'function'local hasScriptClosure=type(getscriptclosure)=='function'local
-hasScriptBytecode=type(getscriptbytecode)=='function'local Fns={}function Fns.
-CollectScriptFunctions(scriptRef)local list={}local seen={}local scriptName=
-scriptRef.Name local nameDistinctive=#scriptName>=8 local fullName do local
-okFull,fn=pcall(function()return scriptRef:GetFullName()end)fullName=okFull and
-fn or nil end local refId do local okId,id=pcall(function()return scriptRef:
-GetDebugId()end)refId=okId and id or nil end local instanceIsRef=function(v)if
-rawequal(v,scriptRef)then return true end if refId and typeof(v)=='Instance'then
-local okSid,sid=pcall(function()return v:GetDebugId()end)return okSid and sid==
-refId end return false end local add=function(fn)if seen[fn]then return end seen
-[fn]=true local info=Strings.FunctionInfo(fn)list[#list+1]=Gc.Entry({func=fn,
-name=(info.name and info.name~='')and info.name or'(anonymous)',line=info.line,
-numparams=info.numparams,vargs=info.vargs},{'func'})end local matches=function(
-obj)local env=Gc.Fenv(obj)if type(env)=='table'then local ok2,s=pcall(rawget,env
-,'script')if ok2 and instanceIsRef(s)then return true end end local okU,ups=
-pcall(debug.getupvalues,obj)if okU and type(ups)=='table'then for _,v in ups do
-if instanceIsRef(v)then return true end end end local okC,consts=pcall(debug.
-getconstants,obj)if okC and type(consts)=='table'then for _,v in consts do if
-rawequal(v,scriptRef)then return true end end end local okSrc,src=pcall(function
-()return debug.info(obj,'s')end)if okSrc and type(src)=='string'and src~=''then
-if fullName and string.find(src,fullName,1,true)then return true end if
-nameDistinctive and string.find(src,scriptName,1,true)then return true end end
-return false end local gc=Gc.Snapshot()for _,obj in gc do if type(obj)==
-'function'and(not hasLclosure or islclosure(obj))and not Gc.IsExec(obj)and
-matches(obj)then add(obj)end Gc.Step()end table.sort(list,function(a,b)return(a.
-line or 0)<(b.line or 0)end)local invalidSource=(#list==0)and(fullName==nil or
-fullName==scriptName)return list,invalidSource end function Fns.
+.c end end do local __modImpl=function()local Gc=__DARKLUA_BUNDLE_MODULES.j()
+local HAS_LCLOSURE=type(islclosure)=='function'local Walk={}function Walk.
+functions(gc,visit)local index=0 for _,obj in gc do if type(obj)=='function'and(
+not HAS_LCLOSURE or islclosure(obj))and not Gc.IsExec(obj)then index=index+1 if
+visit(obj,index)==false then return end end end end function Walk.tables(gc,
+visit,skip)local seen={}local index=0 for _,obj in gc do if type(obj)=='table'
+and not seen[obj]and not Gc.IsOwn(obj)and not(skip~=nil and skip[obj])then seen[
+obj]=true index=index+1 if visit(obj,index)==false then return end end end end
+return Walk end function __DARKLUA_BUNDLE_MODULES.o()local v=
+__DARKLUA_BUNDLE_MODULES.cache.o if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.o=v end return v.c end end do local __modImpl=
+function()local Strings=__DARKLUA_BUNDLE_MODULES.g()local Gc=
+__DARKLUA_BUNDLE_MODULES.j()local Walk=__DARKLUA_BUNDLE_MODULES.o()local
+Executor=__DARKLUA_BUNDLE_MODULES.i()local Trace=__DARKLUA_BUNDLE_MODULES.a()
+local hasScriptClosure=type(getscriptclosure)=='function'local hasScriptBytecode
+=type(getscriptbytecode)=='function'local Fns={}local makeEntry=function(fn,
+extra)local info=Strings.FunctionInfo(fn)local entry={func=fn,name=(info.name
+and info.name~='')and info.name or'(anonymous)',line=info.line,numparams=info.
+numparams,vargs=info.vargs}if extra then for k,v in extra do entry[k]=v end end
+return Gc.Entry(entry,{'func'})end local fenvScript=function(fn)local env=Gc.
+Fenv(fn)if type(env)=='table'then local ok,s=pcall(rawget,env,'script')if ok
+then return s end end return nil end local funcSource=function(fn)local ok,src=
+pcall(function()return debug.info(fn,'s')end)if ok and type(src)=='string'and
+src~=''then return src end return nil end function Fns.CollectScriptFunctions(
+scriptRef)return Gc.WithSnapshot(function(gc)local list={}local seen={}local
+scriptName=scriptRef.Name local nameDistinctive=#scriptName>=8 local okFull,
+fullName=pcall(function()return scriptRef:GetFullName()end)fullName=okFull and
+fullName or nil local okId,refId=pcall(function()return scriptRef:GetDebugId()
+end)refId=okId and refId or nil local instanceIsRef=function(v)if rawequal(v,
+scriptRef)then return true end if refId and typeof(v)=='Instance'then local
+okSid,sid=pcall(function()return v:GetDebugId()end)return okSid and sid==refId
+end return false end local matches=function(fn)if instanceIsRef(fenvScript(fn))
+then return true end local okU,ups=pcall(debug.getupvalues,fn)if okU and type(
+ups)=='table'then for _,v in ups do if instanceIsRef(v)then return true end end
+end local okC,consts=pcall(debug.getconstants,fn)if okC and type(consts)==
+'table'then for _,v in consts do if rawequal(v,scriptRef)then return true end
+end end local src=funcSource(fn)if src then if fullName and string.find(src,
+fullName,1,true)then return true end if nameDistinctive and string.find(src,
+scriptName,1,true)then return true end end return false end Walk.functions(gc,
+function(fn)if not seen[fn]and matches(fn)then seen[fn]=true list[#list+1]=
+makeEntry(fn)end return nil end)table.sort(list,function(a,b)return(a.line or 0)
+<(b.line or 0)end)local invalidSource=(#list==0)and(fullName==nil or fullName==
+scriptName)return list,invalidSource end)end function Fns.
 BuildKnownScriptHashSet(knownScripts)local hashes={}if type(knownScripts)~=
 'table'then return hashes end local scriptHash=Executor.ScriptHash()for _,entry
 in knownScripts do local scriptRef=entry.script or entry if typeof(scriptRef)==
@@ -612,45 +624,40 @@ scriptRef)if okSh and type(sh)=='string'and sh~=''then hashes['sh:'..sh]=true
 end elseif hasScriptBytecode then local okBc,bc=pcall(getscriptbytecode,
 scriptRef)if okBc and type(bc)=='string'and bc~=''then hashes['bc:'..bc]=true
 end end end if type(entry.functions)=='table'then for _,f in entry.functions do
-local target=f.func or f local h=Gc.Hash(target)if h then hashes[h]=true end if
-type(f.hash)=='string'and f.hash~=''then hashes[f.hash]=true end Gc.Step()end
-end Gc.Step()end return hashes end function Fns.BuildKnownScriptSourceSet(
-knownScripts)local sources={}if type(knownScripts)~='table'then return sources
-end for _,entry in knownScripts do local scriptRef=entry.script or entry local
-path=type(entry.path)=='string'and entry.path or nil if not path and typeof(
-scriptRef)=='Instance'then local okFull,full=pcall(function()return scriptRef:
-GetFullName()end)path=okFull and full or nil end if type(path)=='string'and path
-~=''then sources[path]=true end end return sources end function Fns.
-CollectOrphanFunctions(knownFuncs,knownHashes,knownSources)knownFuncs=knownFuncs
-or{}knownHashes=knownHashes or{}knownSources=knownSources or{}local list={}local
-seen={}local sourceOwned={}local gc=Gc.Snapshot()local isScriptInstance=function
-(v)if typeof(v)~='Instance'then return false end local okIs,isLsc=pcall(function
-()return v:IsA('LuaSourceContainer')end)return okIs and isLsc==true end local
-sourceIsKnown=function(src)local cached=sourceOwned[src]if cached~=nil then
-return cached end local owned=knownSources[src]==true if not owned then for path
-in knownSources do if#path>=8 and string.find(src,path,1,true)then owned=true
-break end end end sourceOwned[src]=owned return owned end local
-belongsToSomeScript=function(obj)local env=Gc.Fenv(obj)if type(env)=='table'then
-local ok2,s=pcall(rawget,env,'script')if ok2 and isScriptInstance(s)then return
-true end end local okSrc,src=pcall(function()return debug.info(obj,'s')end)if
-okSrc and type(src)=='string'and src~=''and sourceIsKnown(src)then return true
-end return false end local processed=0 for _,obj in gc do if type(obj)==
-'function'and(not hasLclosure or islclosure(obj))and not knownFuncs[obj]and not
-seen[obj]then if not Gc.IsExec(obj)and not belongsToSomeScript(obj)then local h=
-Gc.Hash(obj)if not(h and knownHashes[h])then seen[obj]=true local info=Strings.
-FunctionInfo(obj)table.insert(list,Gc.Entry({func=obj,name=(info.name and info.
-name~='')and info.name or'(anonymous)',line=info.line,numparams=info.numparams,
-vargs=info.vargs,source=info.source,hash=h},{'func'}))end end end processed=
-processed+1 if processed%20000==0 then Trace.Mark('orphan: progress',processed..
-' scanned, '..#list..' found')end Gc.Step()end Trace.Mark(
-'orphan: loop finished',processed)table.sort(list,function(a,b)return(a.line or
-0)<(b.line or 0)end)return list end return Fns end function
-__DARKLUA_BUNDLE_MODULES.o()local v=__DARKLUA_BUNDLE_MODULES.cache.o if not v
-then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.o=v end return v.c end end
+local h=Gc.Hash(f.func or f)if h then hashes[h]=true end if type(f.hash)==
+'string'and f.hash~=''then hashes[f.hash]=true end end end end return hashes end
+function Fns.BuildKnownScriptSourceSet(knownScripts)local sources={}if type(
+knownScripts)~='table'then return sources end for _,entry in knownScripts do
+local scriptRef=entry.script or entry local path=type(entry.path)=='string'and
+entry.path or nil if not path and typeof(scriptRef)=='Instance'then local okFull
+,full=pcall(function()return scriptRef:GetFullName()end)path=okFull and full or
+nil end if type(path)=='string'and path~=''then sources[path]=true end end
+return sources end function Fns.CollectOrphanFunctions(knownFuncs,knownHashes,
+knownSources)knownFuncs=knownFuncs or{}knownHashes=knownHashes or{}knownSources=
+knownSources or{}return Gc.WithSnapshot(function(gc)local list={}local seen={}
+local sourceOwned={}local isScriptInstance=function(v)if typeof(v)~='Instance'
+then return false end local ok,isLsc=pcall(function()return v:IsA(
+'LuaSourceContainer')end)return ok and isLsc==true end local sourceIsKnown=
+function(src)local cached=sourceOwned[src]if cached~=nil then return cached end
+local owned=knownSources[src]==true if not owned then for path in knownSources
+do if#path>=8 and string.find(src,path,1,true)then owned=true break end end end
+sourceOwned[src]=owned return owned end local belongsToSomeScript=function(fn)if
+isScriptInstance(fenvScript(fn))then return true end local src=funcSource(fn)
+return src~=nil and sourceIsKnown(src)end Walk.functions(gc,function(fn,index)if
+not knownFuncs[fn]and not seen[fn]and not belongsToSomeScript(fn)then local h=Gc
+.Hash(fn)if not(h and knownHashes[h])then seen[fn]=true local info=Strings.
+FunctionInfo(fn)list[#list+1]=makeEntry(fn,{source=info.source,hash=h})end end
+if index%20000==0 then Trace.Mark('orphan: progress',index..' scanned, '..#list
+..' found')end return nil end)table.sort(list,function(a,b)return(a.line or 0)<(
+b.line or 0)end)return list end)end return Fns end function
+__DARKLUA_BUNDLE_MODULES.p()local v=__DARKLUA_BUNDLE_MODULES.cache.p if not v
+then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.p=v end return v.c end end
 do local __modImpl=function()local Services=__DARKLUA_BUNDLE_MODULES.c()local Gc
 =__DARKLUA_BUNDLE_MODULES.j()local Classify=__DARKLUA_BUNDLE_MODULES.h()local
 RunService=Services.RunService local Actors={}local Channel local Targets={}
-local DUMPER=
+local EXEC_FRAGS_LITERAL=(function()local parts={}for _,frag in Classify.
+ExecutorNameFrags do parts[#parts+1]=string.format('%q',frag)end return'{ '..
+table.concat(parts,', ')..' }'end)()local DUMPER=
 [=[    local function safeStr(v)
         local ok, r = pcall(function() return tostring(v) end)
         return ok and r or "<value>"
@@ -775,7 +782,10 @@ local COLLECTOR=DUMPER..
         return nil, nil, nil, nil, nil
     end
 
-    local execFrags = { "GcView", "awakenkn", "Dear-ReGui", "ReGui" }
+    local execFrags = ]]
+..EXEC_FRAGS_LITERAL..
+[[
+
     local function isExecScript(inst)
         local okN, name = pcall(function() return inst.Name end)
         local okF, full = pcall(function() return inst:GetFullName() end)
@@ -829,8 +839,6 @@ local COLLECTOR=DUMPER..
         end
     end
 
-    -- Functions are kept in this VM's executor env so a later expander chunk
-    -- can look them up by ref.
     local genv = type(getgenv) == "function" and getgenv() or {}
     local registry = genv.__gcview_actor_fns or {}
     genv.__gcview_actor_fns = registry
@@ -909,7 +917,6 @@ local COLLECTOR=DUMPER..
 
     ch:Fire({ kind = "done" })
 
-    -- Fast path when the channel also delivers main -> actor messages.
     pcall(function()
         ch.Event:Connect(function(msg)
             if type(msg) == "table" and msg.kind == "expand" and registry[msg.ref] then
@@ -927,9 +934,17 @@ local EXPANDER=DUMPER..
         ch:Fire(expandPayload(REF, fn))
     end
 ]]
-function Actors.Collect(timeout)timeout=timeout or 3 local results={}local seen=
-{}if type(create_comm_channel)~='function'then return results end local
-canExecuteStates=type(getactorstates)=='function'local canRunOnActor=type(
+local enumerateActors=function()local actors={}local seen={}local add=function(
+actor)if typeof(actor)=='Instance'and not seen[actor]then seen[actor]=true
+actors[#actors+1]=actor end end if type(getactorstates)=='function'then local ok
+,states=pcall(getactorstates)if ok and type(states)=='table'then for _,state in
+states do local okList,list=pcall(function()return state:GetActors()end)if
+okList and type(list)=='table'then for _,actor in list do add(actor)end end end
+end end if type(getactors)=='function'then local ok,list=pcall(getactors)if ok
+and type(list)=='table'then for _,actor in list do add(actor)end end end return
+actors end function Actors.Collect(timeout)timeout=timeout or 3 local results={}
+local seen={}if type(create_comm_channel)~='function'then return results end
+local canExecuteStates=type(getactorstates)=='function'local canRunOnActor=type(
 getactors)=='function'and type(run_on_actor)=='function'if not canExecuteStates
 and not canRunOnActor then return results end local channelId,channel=
 create_comm_channel()if not channel then return results end Channel=channel
@@ -949,61 +964,45 @@ Entry({ref=payload.ref,func=payload.func,name=payload.name,line=payload.line,
 numparams=payload.numparams,vargs=payload.vargs,hash=payload.hash,constants=
 payload.constants,upvalues=payload.upvalues,valueIndex=payload.valueIndex},{
 'func'}))end end end local drain=function()while head<=tail do local payload=
-queue[head]queue[head]=nil head=head+1 pcall(handle,payload)Gc.Step()end end
-local dispatchedStates={}local gameStateId if type(getgamestate)=='function'then
-local okGame,gameState=pcall(getgamestate)if okGame and gameState then local
-okId,id=pcall(function()return gameState.Id end)if okId then gameStateId=id end
-end end local stateId=function(state)local ok,id=pcall(function()return state.Id
-end)return ok and id or nil end local isActorState=function(state)local ok,flag=
+queue[head]queue[head]=nil head=head+1 pcall(handle,payload)end end local
+dispatchedStates={}local gameStateId if type(getgamestate)=='function'then local
+okGame,gameState=pcall(getgamestate)if okGame and gameState then local okId,id=
+pcall(function()return gameState.Id end)if okId then gameStateId=id end end end
+local stateId=function(state)local ok,id=pcall(function()return state.Id end)
+return ok and id or nil end local isActorState=function(state)local ok,flag=
 pcall(function()return state.IsActorState end)if ok and flag~=nil then return
 flag==true end local id=stateId(state)return gameStateId==nil or id==nil or id~=
 gameStateId end local dispatchState=function(state)if state==nil or not
 isActorState(state)then return false end local id=stateId(state)if id~=nil then
 if dispatchedStates[id]then return true end dispatchedStates[id]=true end local
 run=function(code)state:Execute(code,channelId)end if pcall(run,COLLECTOR)then
-pending=pending+1 Targets[#Targets+1]=run return true end return false end local
-actorTargets={}local actorSeen={}local addActor=function(actor)if typeof(actor)
-~='Instance'or actorSeen[actor]then return end actorSeen[actor]=true
-actorTargets[#actorTargets+1]=actor end local states={}if canExecuteStates then
-local okStates,list=pcall(getactorstates)if okStates and type(list)=='table'then
-for _,state in list do states[#states+1]=state end end end for _,state in states
-do dispatchState(state)local okActorsOfState,list=pcall(function()return state:
-GetActors()end)if okActorsOfState and type(list)=='table'then for _,actor in
-list do addActor(actor)end end end if type(getactors)=='function'then local
-okActors,list=pcall(getactors)if okActors and type(list)=='table'then for _,
-actor in list do addActor(actor)end end end if canRunOnActor then for _,actor in
-actorTargets do local covered=false if type(getluastate)=='function'then local
-okState,state=pcall(getluastate,actor)if okState and state then local id=
-stateId(state)if id~=nil and dispatchedStates[id]then covered=true end end end
-if not covered then local run=function(code)run_on_actor(actor,code,channelId)
-end if pcall(run,COLLECTOR)then pending=pending+1 Targets[#Targets+1]=run end
-end end end local start=os.clock()while pending>0 and(os.clock()-start)<timeout
-do drain()RunService.Heartbeat:Wait()end pcall(function()conn:Disconnect()end)
-drain()return results end function Actors.Expand(ref,timeout)if not Channel or
-type(ref)~='string'then return nil end local result local conn=Channel.Event:
-Connect(function(payload)if type(payload)=='table'and payload.kind=='expanded'
-and payload.ref==ref then result=payload end end)pcall(function()Channel:Fire({
-kind='expand',ref=ref})end)local code=('local REF = %q\n'):format(ref)..EXPANDER
-for _,run in Targets do if result then break end pcall(run,code)end local
-deadline=os.clock()+(timeout or 3)while not result and os.clock()<deadline do
-RunService.Heartbeat:Wait()end pcall(function()conn:Disconnect()end)return
-result end function Actors.Keys()local keys={}local actors={}local actorSeen={}
-local addActor=function(actor)if typeof(actor)~='Instance'or actorSeen[actor]
-then return end actorSeen[actor]=true actors[#actors+1]=actor end if type(
-getactorstates)=='function'then local okStates,states=pcall(getactorstates)if
-okStates and type(states)=='table'then for _,state in states do local okList,
-list=pcall(function()return state:GetActors()end)if okList and type(list)==
-'table'then for _,actor in list do addActor(actor)end end end end end if type(
-getactors)=='function'then local okActors,list=pcall(getactors)if okActors and
-type(list)=='table'then for _,actor in list do addActor(actor)end end end for _,
-actor in actors do local okDesc,descendants=pcall(function()return actor:
-GetDescendants()end)if okDesc and type(descendants)=='table'then for _,inst in
-descendants do local okIs,isLsc=pcall(function()return inst:IsA(
+pending=pending+1 Targets[#Targets+1]=run return true end return false end if
+canExecuteStates then local okStates,list=pcall(getactorstates)if okStates and
+type(list)=='table'then for _,state in list do dispatchState(state)end end end
+if canRunOnActor then for _,actor in enumerateActors()do local covered=false if
+type(getluastate)=='function'then local okState,state=pcall(getluastate,actor)if
+okState and state then local id=stateId(state)if id~=nil and dispatchedStates[id
+]then covered=true end end end if not covered then local run=function(code)
+run_on_actor(actor,code,channelId)end if pcall(run,COLLECTOR)then pending=
+pending+1 Targets[#Targets+1]=run end end end end local start=os.clock()while
+pending>0 and(os.clock()-start)<timeout do drain()RunService.Heartbeat:Wait()end
+pcall(function()conn:Disconnect()end)drain()return results end function Actors.
+Expand(ref,timeout)if not Channel or type(ref)~='string'then return nil end
+local result local conn=Channel.Event:Connect(function(payload)if type(payload)
+=='table'and payload.kind=='expanded'and payload.ref==ref then result=payload
+end end)pcall(function()Channel:Fire({kind='expand',ref=ref})end)local code=(
+'local REF = %q\n'):format(ref)..EXPANDER for _,run in Targets do if result then
+break end pcall(run,code)end local deadline=os.clock()+(timeout or 3)while not
+result and os.clock()<deadline do RunService.Heartbeat:Wait()end pcall(function(
+)conn:Disconnect()end)return result end function Actors.Keys()local keys={}for _
+,actor in enumerateActors()do local okDesc,descendants=pcall(function()return
+actor:GetDescendants()end)if okDesc and type(descendants)=='table'then for _,
+inst in descendants do local okIs,isLsc=pcall(function()return inst:IsA(
 'LuaSourceContainer')end)if okIs and isLsc then keys[Classify.ScriptKey(inst)]=
 true local okName,name=pcall(function()return inst.Name end)if okName and name
 then keys['name:'..name]=true end end end end end return keys end return Actors
-end function __DARKLUA_BUNDLE_MODULES.p()local v=__DARKLUA_BUNDLE_MODULES.cache.
-p if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.p=v end return v
+end function __DARKLUA_BUNDLE_MODULES.q()local v=__DARKLUA_BUNDLE_MODULES.cache.
+q if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.q=v end return v
 .c end end do local __modImpl=function()local byte=string.byte local sub=string.
 sub local lookupify=function(src,list)list=list or{}if type(src)=='string'then
 for i=1,#src do list[byte(src,i)]=true end elseif type(src)=='table'then for i=1
@@ -1078,11 +1077,11 @@ symbols.equality[char]then if look()==EQUALS then pos=pos+1 end pushToken(
 pushToken('operator')else pushToken('symbol')end else pushToken('unidentified')
 end end lines[#lines+1]=buffer for li=1,#lines do local line=lines[li]for ti=1,#
 line do local tk=line[ti]tk.data=sub(text,tk._s,tk._e)tk._s=nil tk._e=nil end
-end return lines end end function __DARKLUA_BUNDLE_MODULES.q()local v=
-__DARKLUA_BUNDLE_MODULES.cache.q if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.q=v end return v.c end end do local __modImpl=
+end return lines end end function __DARKLUA_BUNDLE_MODULES.r()local v=
+__DARKLUA_BUNDLE_MODULES.cache.r if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.r=v end return v.c end end do local __modImpl=
 function()local Data2Code={}local FunctionLibrary=__DARKLUA_BUNDLE_MODULES.g()
-local Lex=__DARKLUA_BUNDLE_MODULES.q()local INDENT='    'local try=function(fn,
+local Lex=__DARKLUA_BUNDLE_MODULES.r()local INDENT='    'local try=function(fn,
 fallback)local ok,res=xpcall(fn,function()return fallback end)if ok then return
 res end return fallback end local IsIdentifier=function(str)return type(str)==
 'string'and str:match('^[%a_][%w_]*$')~=nil end local ESCAPES={[34]='\\"',[92]=
@@ -1257,8 +1256,8 @@ compact end local fok,formatted=pcall(Format,compact)if fok and type(formatted)
 =='string'and formatted~=''then return formatted end local ok2,legacy=xpcall(
 function()return SerializeRoot(data,true)end,errHandler)if ok2 then return
 legacy end return compact end return Data2Code end function
-__DARKLUA_BUNDLE_MODULES.r()local v=__DARKLUA_BUNDLE_MODULES.cache.r if not v
-then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.r=v end return v.c end end
+__DARKLUA_BUNDLE_MODULES.s()local v=__DARKLUA_BUNDLE_MODULES.cache.s if not v
+then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.s=v end return v.c end end
 do local __modImpl=function()local Constants=__DARKLUA_BUNDLE_MODULES.b()local
 Executor=__DARKLUA_BUNDLE_MODULES.i()local Services=__DARKLUA_BUNDLE_MODULES.c()
 local Fs=__DARKLUA_BUNDLE_MODULES.d()local HttpService=Services.HttpService
@@ -1318,10 +1317,10 @@ Updated,', '),BRIDGE_DIR)else Note=('web front-end already current (%d file%s)')
 ' | compared by content ('..tostring(IndexErr)..')'end return true,Note,#Updated
 end function WebUpdate.Auto()if not WebUpdate.Installed()then return false,
 'no local bridge files',0 end return WebUpdate.Sync()end return WebUpdate end
-function __DARKLUA_BUNDLE_MODULES.s()local v=__DARKLUA_BUNDLE_MODULES.cache.s if
-not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.s=v end return v.c
+function __DARKLUA_BUNDLE_MODULES.t()local v=__DARKLUA_BUNDLE_MODULES.cache.t if
+not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.t=v end return v.c
 end end do local __modImpl=function()local Config=__DARKLUA_BUNDLE_MODULES.e()
-local WebUpdate=__DARKLUA_BUNDLE_MODULES.s()local Plugins={}local Registry={{Key
+local WebUpdate=__DARKLUA_BUNDLE_MODULES.t()local Plugins={}local Registry={{Key
 ='ScriptTools',Title='Script tools',Description=
 'Scripts, Anti Cheat, AC Tables and Actor Scripts tabs.'},{Key='Bridge',Title=
 'Web bridge',Description=
@@ -1346,17 +1345,17 @@ OnProgress})return Ok,Note end function Plugins.UpdateBridge(OnProgress)return
 WebUpdate.Sync({OnProgress=OnProgress})end function Plugins.AutoUpdateBridge()if
 not Plugins.Enabled('Bridge')or not Plugins.Enabled('AutoWebUpdate')then return
 false,'auto web update disabled',0 end return WebUpdate.Auto()end return Plugins
-end function __DARKLUA_BUNDLE_MODULES.t()local v=__DARKLUA_BUNDLE_MODULES.cache.
-t if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.t=v end return v
+end function __DARKLUA_BUNDLE_MODULES.u()local v=__DARKLUA_BUNDLE_MODULES.cache.
+u if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.u=v end return v
 .c end end do local __modImpl=function()local Constants=__DARKLUA_BUNDLE_MODULES
 .b()local ExportViewer=__DARKLUA_BUNDLE_MODULES.n()local Services=
 __DARKLUA_BUNDLE_MODULES.c()local Strings=__DARKLUA_BUNDLE_MODULES.g()local
 Classify=__DARKLUA_BUNDLE_MODULES.h()local ScanFunctions=
-__DARKLUA_BUNDLE_MODULES.o()local Actors=__DARKLUA_BUNDLE_MODULES.p()local
+__DARKLUA_BUNDLE_MODULES.p()local Actors=__DARKLUA_BUNDLE_MODULES.q()local
 Executor=__DARKLUA_BUNDLE_MODULES.i()local GcShared=__DARKLUA_BUNDLE_MODULES.j()
 local Source=__DARKLUA_BUNDLE_MODULES.k()local Data2Code=
-__DARKLUA_BUNDLE_MODULES.r()local Config=__DARKLUA_BUNDLE_MODULES.e()local
-Plugins=__DARKLUA_BUNDLE_MODULES.t()local HttpService=Services.HttpService local
+__DARKLUA_BUNDLE_MODULES.s()local Config=__DARKLUA_BUNDLE_MODULES.e()local
+Plugins=__DARKLUA_BUNDLE_MODULES.u()local HttpService=Services.HttpService local
 WebBridge={}local Socket=nil local SocketUrl=nil local Connected=false local
 LogSink=nil local StatusSink=nil local PREVIOUS_SOCKET='__GcViewBridgeSocket'
 local DefaultChunk=262144 local MaxChunk=1048576 local MaxListEntries=5000 local
@@ -1398,67 +1397,68 @@ MaxValueChars=300 local MaxTableChars=20000 local SerializeFunction=function(
 Record,Index)return{index=Index or 0,name=SafeText(Record.name or'(anonymous)'),
 line=tonumber(Record.line)or 0,numparams=tonumber(Record.numparams)or 0,vargs=
 Record.vargs==true,hash=SafeText(Record.hash or''),source=SafeText(Record.source
-or'')}end local DecodeValue=function(Value)local Kind=typeof(Value)if Kind==
-'table'then local Ok,Code=pcall(Data2Code.Convert,Value,true)if Ok and type(Code
-)=='string'and Code~=''then if#Code>MaxTableChars then Code=Code:sub(1,
-MaxTableChars)..'\n--[[ truncated ]]'end return Code,true end return'<table>',
-false end local Text if Kind=='string'then Text=string.format('%q',Value)elseif
-Kind=='number'or Kind=='boolean'then Text=tostring(Value)elseif Kind=='nil'then
-Text='nil'elseif Kind=='Instance'then local Ok,Full=pcall(function()return Value
-:GetFullName()end)Text=Ok and Full or'<instance>'elseif Kind=='function'then
-local Ok,Name=pcall(function()return debug.info(Value,'n')end)Text=(Ok and type(
-Name)=='string'and Name~='')and('<function '..Name..'>')or'<function>'else local
-Ok,Code=pcall(Data2Code.Convert,Value,false)if Ok and type(Code)=='string'and
-Code~=''and Code~='nil'then Text=Code else Text='<'..Kind..'>'end end if#Text>
-MaxValueChars then Text=Text:sub(1,MaxValueChars)..'...'end return Text,false
-end local DecodeList=function(Values)local Out={}if type(Values)~='table'then
-return Out end for Index,Value in Values do local Entry={index=tonumber(Index)or
-#Out+1}if type(Value)=='string'then Entry.value=Value Entry.code=false else
-local Text,IsCode=DecodeValue(Value)Entry.value=Text Entry.code=IsCode==true end
-Out[#Out+1]=Entry end return Out end local RecordsFor=function(Entry,Key)local
-Cached=FunctionCache[Key]if Cached then return Cached end local Records=Entry.
-functions if type(Records)~='table'or#Records==0 then if typeof(Entry.script)==
-'Instance'then local Ok,List=pcall(ScanFunctions.CollectScriptFunctions,Entry.
-script)Records=Ok and List or{}else Records={}end end FunctionCache[Key]=Records
-return Records end local CollectFunctions=function(Entry,Key)local Records=
-RecordsFor(Entry,Key)local Out={}for Index,Record in Records do if type(Record)
-=='table'then Out[#Out+1]=SerializeFunction(Record,Index)end end return Out end
-local DecompileEntry=function(Entry)return Source.Decompile(Entry.script)end
-local BytecodeEntry=function(Entry)local Bytecode,Reason=Source.Bytecode(Entry.
-script)if not Bytecode then return nil,Reason end local Encoded=Source.Base64(
-Bytecode)if not Encoded then return nil,'base64 encode failed'end return Encoded
-,nil end local Actions={}Actions.ping=function()return{pong=true,clock=os.clock(
-)}end Actions.info=function()local PlaceName=''local Ok,Info=pcall(function()
-return cloneref(game:GetService('MarketplaceService')):GetProductInfo(game.
-PlaceId)end)if Ok and type(Info)=='table'and type(Info.Name)=='string'then
-PlaceName=Info.Name end local ExecutorName='unknown'if type(identifyexecutor)==
-'function'then local OkName,Name=pcall(identifyexecutor)if OkName and type(Name)
-=='string'then ExecutorName=Name end end return{executor=ExecutorName,placeId=
-game.PlaceId,jobId=game.JobId,placeName=PlaceName,counts={scripts=#Sources.
-scripts,anticheat=#Sources.anticheat,actors=#Sources.actors,unknown=#Sources.
-unknown}}end Actions.config=function()return{config=Config.All(),defaults=Config
-.Defaults(),plugins=Plugins.List()}end Actions.setconfig=function(Request)local
-Values=Request.values if type(Values)~='table'then if type(Request.key)~=
-'string'then return nil,'expected values or key'end Values={[Request.key]=
-Request.value}end local Ok,Changed=Config.Apply(Values)if not Ok then return nil
-,tostring(Changed)end return{changed=Changed,config=Config.All(),plugins=Plugins
-.List()}end Actions.saveall=function(Request)local SafeMode=
-__DARKLUA_BUNDLE_MODULES.m()local Path,Err,Saved,Failed=SafeMode.SaveAll(Request
-.includeCore==true)if not Path then return nil,tostring(Err)end return{path=Path
-,saved=Saved or 0,failed=Failed or 0,folder=SafeMode.GameFolder()}end Actions.
-export=function(Request)if WebBridge.Exporting()then return nil,
-'export already running'end local Options=type(Request.options)=='table'and
-Request.options or{}task.spawn(function()WebBridge.Export(Options)end)local
-Deadline=os.clock()+5 while os.clock()<Deadline and not WebBridge.Exporting()do
-task.wait(0.1)end return{started=true,status=WebBridge.ExportStatus()}end
-Actions.exportstatus=function()return WebBridge.ExportStatus()end Actions.
-sandbox=function()local SafeMode=__DARKLUA_BUNDLE_MODULES.m()local Done,Blocked=
-SafeMode.Sandbox()return{sandboxed=Done,blocked=Blocked}end Actions.
-downloadbridge=function()local Ok,Note=Plugins.DownloadBridge()if not Ok then
+or'')}end local DecodeValue=function(Value,Full)local Kind=typeof(Value)if Kind
+=='table'then local Ok,Code=pcall(Data2Code.Convert,Value,true)if Ok and type(
+Code)=='string'and Code~=''then if not Full and#Code>MaxTableChars then Code=
+Code:sub(1,MaxTableChars)..'\n--[[ truncated ]]'end return Code,true end return
+'<table>',false end local Text,IsCode=nil,false if Kind=='string'then Text=
+string.format('%q',Value)elseif Kind=='number'or Kind=='boolean'then Text=
+tostring(Value)elseif Kind=='nil'then Text='nil'elseif Kind=='Instance'then
+local Ok,FullName=pcall(function()return Value:GetFullName()end)Text=Ok and
+FullName or'<instance>'elseif Kind=='function'then local Ok,Name=pcall(function(
+)return debug.info(Value,'n')end)Text=(Ok and type(Name)=='string'and Name~='')
+and('<function '..Name..'>')or'<function>'else local Ok,Code=pcall(Data2Code.
+Convert,Value,false)if Ok and type(Code)=='string'and Code~=''and Code~='nil'
+then Text=Code IsCode=Full==true else Text='<'..Kind..'>'end end if not Full and
+#Text>MaxValueChars then Text=Text:sub(1,MaxValueChars)..'...'end return Text,
+IsCode end local DecodeList=function(Values)local Out={}if type(Values)~='table'
+then return Out end for Index,Value in Values do local Entry={index=tonumber(
+Index)or#Out+1}if type(Value)=='string'then Entry.value=Value Entry.code=false
+else local Text,IsCode=DecodeValue(Value)Entry.value=Text Entry.code=IsCode==
+true end Out[#Out+1]=Entry end return Out end local RecordsFor=function(Entry,
+Key)local Cached=FunctionCache[Key]if Cached then return Cached end local
+Records=Entry.functions if type(Records)~='table'or#Records==0 then if typeof(
+Entry.script)=='Instance'then local Ok,List=pcall(ScanFunctions.
+CollectScriptFunctions,Entry.script)Records=Ok and List or{}else Records={}end
+end FunctionCache[Key]=Records return Records end local CollectFunctions=
+function(Entry,Key)local Records=RecordsFor(Entry,Key)local Out={}for Index,
+Record in Records do if type(Record)=='table'then Out[#Out+1]=SerializeFunction(
+Record,Index)end end return Out end local DecompileEntry=function(Entry)return
+Source.Decompile(Entry.script)end local BytecodeEntry=function(Entry)local
+Bytecode,Reason=Source.Bytecode(Entry.script)if not Bytecode then return nil,
+Reason end local Encoded=Source.Base64(Bytecode)if not Encoded then return nil,
+'base64 encode failed'end return Encoded,nil end local Actions={}Actions.ping=
+function()return{pong=true,clock=os.clock()}end Actions.info=function()local
+PlaceName=''local Ok,Info=pcall(function()return cloneref(game:GetService(
+'MarketplaceService')):GetProductInfo(game.PlaceId)end)if Ok and type(Info)==
+'table'and type(Info.Name)=='string'then PlaceName=Info.Name end local
+ExecutorName='unknown'if type(identifyexecutor)=='function'then local OkName,
+Name=pcall(identifyexecutor)if OkName and type(Name)=='string'then ExecutorName=
+Name end end return{executor=ExecutorName,placeId=game.PlaceId,jobId=game.JobId,
+placeName=PlaceName,counts={scripts=#Sources.scripts,anticheat=#Sources.
+anticheat,actors=#Sources.actors,unknown=#Sources.unknown}}end Actions.config=
+function()return{config=Config.All(),defaults=Config.Defaults(),plugins=Plugins.
+List()}end Actions.setconfig=function(Request)local Values=Request.values if
+type(Values)~='table'then if type(Request.key)~='string'then return nil,
+'expected values or key'end Values={[Request.key]=Request.value}end local Ok,
+Changed=Config.Apply(Values)if not Ok then return nil,tostring(Changed)end
+return{changed=Changed,config=Config.All(),plugins=Plugins.List()}end Actions.
+saveall=function(Request)local SafeMode=__DARKLUA_BUNDLE_MODULES.m()local Path,
+Err,Saved,Failed=SafeMode.SaveAll(Request.includeCore==true)if not Path then
+return nil,tostring(Err)end return{path=Path,saved=Saved or 0,failed=Failed or 0
+,folder=SafeMode.GameFolder()}end Actions.export=function(Request)if WebBridge.
+Exporting()then return nil,'export already running'end local Options=type(
+Request.options)=='table'and Request.options or{}task.spawn(function()WebBridge.
+Export(Options)end)local Deadline=os.clock()+5 while os.clock()<Deadline and not
+WebBridge.Exporting()do task.wait(0.1)end return{started=true,status=WebBridge.
+ExportStatus()}end Actions.exportstatus=function()return WebBridge.ExportStatus(
+)end Actions.sandbox=function()local SafeMode=__DARKLUA_BUNDLE_MODULES.m()local
+Done,Blocked=SafeMode.Sandbox()return{sandboxed=Done,blocked=Blocked}end Actions
+.downloadbridge=function()local Ok,Note=Plugins.DownloadBridge()if not Ok then
 return nil,tostring(Note)end return{note=tostring(Note),folder=Plugins.
 BridgeDir()}end Actions.webupdate=function(Request)local Ok,Note,Updated if
 Request.force==true then Ok,Note=Plugins.DownloadBridge()Updated=Ok and#
-__DARKLUA_BUNDLE_MODULES.s().Files()or 0 else Ok,Note,Updated=Plugins.
+__DARKLUA_BUNDLE_MODULES.t().Files()or 0 else Ok,Note,Updated=Plugins.
 UpdateBridge()end if not Ok then return nil,tostring(Note)end return{note=
 tostring(Note),updated=Updated or 0,folder=Plugins.BridgeDir()}end Actions.
 scripts=function()return{entries=SerializeList(Sources.scripts)}end Actions.
@@ -1468,50 +1468,39 @@ unknown=function()local Out={}for Index,Record in Sources.unknown do if type(
 Record)=='table'then Out[#Out+1]=SerializeFunction(Record,Index)end end return{
 functions=Out}end Actions.functions=function(Request)local Entry=FindEntry(
 Request.key)if not Entry then return nil,'unknown script key'end return{key=
-Request.key,functions=CollectFunctions(Entry,Request.key)}end local
-DecodeValueFull=function(Value)local Kind=typeof(Value)if Kind=='table'then
-local Ok,Code=pcall(Data2Code.Convert,Value,true)if Ok and type(Code)=='string'
-and Code~=''then return Code,true end return'<table>',false end if Kind==
-'string'then return string.format('%q',Value),false elseif Kind=='number'or Kind
-=='boolean'then return tostring(Value),false elseif Kind=='nil'then return'nil',
-false elseif Kind=='Instance'then local Ok,Full=pcall(function()return Value:
-GetFullName()end)return(Ok and Full)or'<instance>',false elseif Kind=='function'
-then local Ok,Name=pcall(function()return debug.info(Value,'n')end)return(Ok and
-type(Name)=='string'and Name~='')and('<function '..Name..'>')or'<function>',
-false end local Ok,Code=pcall(Data2Code.Convert,Value,false)if Ok and type(Code)
-=='string'and Code~=''and Code~='nil'then return Code,true end return'<'..Kind..
-'>',false end Actions.valuefull=function(Request)local Entry=FindEntry(Request.
-key)if not Entry then return nil,'unknown script key'end local Records=
-RecordsFor(Entry,Request.key)local Record=Records[tonumber(Request.index)or 0]if
-type(Record)~='table'then return nil,'unknown function index'end local Kind=
-Request.kind=='upvalues'and'upvalues'or'constants'local Slot=tonumber(Request.
-slot)or 0 local Values local Fn=Record.func if type(Fn)=='function'then local
-Getter=Kind=='upvalues'and debug.getupvalues or debug.getconstants local Ok,Live
-=pcall(Getter,Fn)if Ok and type(Live)=='table'then Values=Live end end if Values
-==nil then Values=Record[Kind]end if type(Values)~='table'then return nil,
-'no values available'end local Text,IsCode=DecodeValueFull(Values[Slot])return{
-key=Request.key,index=tonumber(Request.index)or 0,kind=Kind,slot=Slot,value=Text
-,code=IsCode==true,length=#Text}end Actions.funcdetail=function(Request)local
-Entry=FindEntry(Request.key)if not Entry then return nil,'unknown script key'end
-local Records=RecordsFor(Entry,Request.key)local Record=Records[tonumber(Request
-.index)or 0]if type(Record)~='table'then return nil,'unknown function index'end
-local Constants,Upvalues local Expanded=Record.ref and Actors.Expand(Record.ref)
-if Expanded then Constants=DecodeList(Expanded.constants or{})Upvalues=
-DecodeList(Expanded.upvalues or{})end if not Constants and type(Record.constants
-)=='table'then Constants=DecodeList(Record.constants)end if not Upvalues and
-type(Record.upvalues)=='table'then Upvalues=DecodeList(Record.upvalues)end local
-Fn=Record.func if type(Fn)=='function'then if not Constants then local Ok,Values
-=pcall(debug.getconstants,Fn)Constants=Ok and DecodeList(Values)or{}end if not
-Upvalues then local Ok,Values=pcall(debug.getupvalues,Fn)Upvalues=Ok and
-DecodeList(Values)or{}end end return{key=Request.key,info=SerializeFunction(
-Record,tonumber(Request.index)or 0),constants=Constants or{},upvalues=Upvalues
-or{}}end local Chunked=function(Key,Text,Request)local Total=#Text local Offset=
-tonumber(Request.offset)or 1 if Offset<1 then Offset=1 end local Limit=tonumber(
-Request.limit)or DefaultChunk if Limit<1 then Limit=DefaultChunk elseif Limit>
-MaxChunk then Limit=MaxChunk end local Chunk=Text:sub(Offset,Offset+Limit-1)
-local NextOffset=Offset+#Chunk return{key=Key,offset=Offset,total=Total,
-nextOffset=NextOffset,done=NextOffset>Total,chunk=Chunk}end Actions.source=
+Request.key,functions=CollectFunctions(Entry,Request.key)}end Actions.valuefull=
 function(Request)local Entry=FindEntry(Request.key)if not Entry then return nil,
+'unknown script key'end local Records=RecordsFor(Entry,Request.key)local Record=
+Records[tonumber(Request.index)or 0]if type(Record)~='table'then return nil,
+'unknown function index'end local Kind=Request.kind=='upvalues'and'upvalues'or
+'constants'local Slot=tonumber(Request.slot)or 0 local Values local Fn=Record.
+func if type(Fn)=='function'then local Getter=Kind=='upvalues'and debug.
+getupvalues or debug.getconstants local Ok,Live=pcall(Getter,Fn)if Ok and type(
+Live)=='table'then Values=Live end end if Values==nil then Values=Record[Kind]
+end if type(Values)~='table'then return nil,'no values available'end local Text,
+IsCode=DecodeValue(Values[Slot],true)return{key=Request.key,index=tonumber(
+Request.index)or 0,kind=Kind,slot=Slot,value=Text,code=IsCode==true,length=#Text
+}end Actions.funcdetail=function(Request)local Entry=FindEntry(Request.key)if
+not Entry then return nil,'unknown script key'end local Records=RecordsFor(Entry
+,Request.key)local Record=Records[tonumber(Request.index)or 0]if type(Record)~=
+'table'then return nil,'unknown function index'end local Constants,Upvalues
+local Expanded=Record.ref and Actors.Expand(Record.ref)if Expanded then
+Constants=DecodeList(Expanded.constants or{})Upvalues=DecodeList(Expanded.
+upvalues or{})end if not Constants and type(Record.constants)=='table'then
+Constants=DecodeList(Record.constants)end if not Upvalues and type(Record.
+upvalues)=='table'then Upvalues=DecodeList(Record.upvalues)end local Fn=Record.
+func if type(Fn)=='function'then if not Constants then local Ok,Values=pcall(
+debug.getconstants,Fn)Constants=Ok and DecodeList(Values)or{}end if not Upvalues
+then local Ok,Values=pcall(debug.getupvalues,Fn)Upvalues=Ok and DecodeList(
+Values)or{}end end return{key=Request.key,info=SerializeFunction(Record,
+tonumber(Request.index)or 0),constants=Constants or{},upvalues=Upvalues or{}}end
+local Chunked=function(Key,Text,Request)local Total=#Text local Offset=tonumber(
+Request.offset)or 1 if Offset<1 then Offset=1 end local Limit=tonumber(Request.
+limit)or DefaultChunk if Limit<1 then Limit=DefaultChunk elseif Limit>MaxChunk
+then Limit=MaxChunk end local Chunk=Text:sub(Offset,Offset+Limit-1)local
+NextOffset=Offset+#Chunk return{key=Key,offset=Offset,total=Total,nextOffset=
+NextOffset,done=NextOffset>Total,chunk=Chunk}end Actions.source=function(Request
+)local Entry=FindEntry(Request.key)if not Entry then return nil,
 'unknown script key'end local Text,Reason=DecompileEntry(Entry)if not Text then
 return nil,Reason or'decompile failed'end local Payload=Chunked(Request.key,Text
 ,Request)Payload.source=Payload.chunk return Payload end Actions.bytecode=
@@ -1668,101 +1657,102 @@ local Report=function(Stage,Extra)ExportState.run=ExportRun ExportState.running=
 Stage~='done'ExportState.done=Done ExportState.total=Total ExportState.failed=
 Failed ExportState.path=Base ExportState.stage=Stage ExportState.name=tostring(
 Extra or'')if OnProgress then pcall(OnProgress,Done,Total,Failed,Stage,Extra)end
-end Report('start')for _,Name in Names do local List=Sources[Name]if type(List)
-=='table'then local Bucket={}for _,Entry in List do if type(Entry)=='table'then
-local Key=EntryKey(Entry)or''local Meta=SerializeEntry(Entry)local Stem=
-SafeFileName((Meta.name or'script')..'_'..Key)local Record={key=Key,name=Meta.
-name,path=Meta.path,context=Meta.context,class=Meta.class,parented=Meta.parented
-,isAntiCheat=Meta.isAntiCheat,reasons=Meta.reasons,sourceFile='sources/'..Stem..
-'.lua',detailFile='scripts/'..Stem..'.json',dataFile='data/'..Stem..DataExt,
-functionCount=0}local Skip=Blocked[Key]==true if Skip then Record.skipped=
-'crashed a previous export'elseif Resume and type(isfile)=='function'then local
-OkFile,Exists=pcall(isfile,Base..'/'..Record.detailFile)Skip=OkFile and Exists==
-true end if not Skip then local Mark=Encode({key=Key,name=Record.name})if Mark
-then WriteText(CurrentPath,Mark)end end if not Skip then local SourceText if
-IncludeSource then Breathe()local OkSrc,Text=pcall(DecompileEntry,Entry)if OkSrc
-and type(Text)=='string'and Text~=''then SourceText=Text WriteText(Base..'/'..
-Record.sourceFile,Text)else Record.sourceError=SafeText(Text or
-'decompile failed')Record.sourceFile=nil Failed=Failed+1 end end local Detail={
-key=Key,meta=Record,source=SourceText,functions={}}if IncludeFunctions then
-Breathe()local OkRecords,Records=pcall(RecordsFor,Entry,Key)if OkRecords and
-type(Records)=='table'then for Index,Rec in Records do if type(Rec)=='table'then
-local Item=SerializeFunction(Rec,Index)if IncludeDetails then local Fn=Rec.func
-local Constants,Upvalues if type(Rec.constants)=='table'then Constants=
-DecodeList(Rec.constants)elseif type(Fn)=='function'then local OkC,Values=pcall(
-debug.getconstants,Fn)Constants=OkC and DecodeList(Values)or{}end if type(Rec.
-upvalues)=='table'then Upvalues=DecodeList(Rec.upvalues)elseif type(Fn)==
-'function'then local OkU,Values=pcall(debug.getupvalues,Fn)Upvalues=OkU and
-DecodeList(Values)or{}end Item.constants=Constants or{}Item.upvalues=Upvalues or
-{}end Detail.functions[#Detail.functions+1]=Item if Index%DetailEvery==0 then
-task.wait(DetailDelay)end end end end end Record.functionCount=#Detail.functions
-local Encoded=Encode(Detail)if Encoded then WriteText(Base..'/'..Record.
-detailFile,Encoded)WriteText(Base..'/'..Record.dataFile,'GCV_SCRIPT('..Encoded..
-');')else Record.detailFile=nil Record.dataFile=nil Failed=Failed+1 end end
-FunctionCache[Key]=nil pcall(delfile,CurrentPath)if Record.dataFile then Loaded[
-#Loaded+1]=Record.dataFile end Bucket[#Bucket+1]=Record Done=Done+1 Report(
-'script',Record.name)local Tick=Encode({done=Done,total=Total,failed=Failed,
-category=Name,name=Record.name})if Tick then WriteText(Base..'/progress.json',
-Tick)end if Done%CheckpointEvery==0 then Manifest.categories[Name]=Bucket
-Manifest.partial=true local Snap=Encode(Manifest)if Snap then WriteText(Base..
-'/manifest.json',Snap)WriteText(Base..'/data/manifest'..DataExt,'GCV_MANIFEST('
-..Snap..');')WriteViewer()end end task.wait(Delay)Breathe()local Used=MemoryMb()
-ExportState.memory=Used or 0 local Spiking=Baseline and Used and Used>Baseline+
-Headroom if Done%BatchSize==0 or Spiking then ExportState.stage='rest'Rest(
-RestSeconds,('resting after %d/%d'):format(Done,Total))ExportState.stage=
-'script'end end end Manifest.categories[Name]=Bucket end end Manifest.partial=
-false local ManifestText=Encode(Manifest)if ManifestText then WriteText(Base..
-'/manifest.json',ManifestText)WriteText(Base..'/data/manifest'..DataExt,
-'GCV_MANIFEST('..ManifestText..');')end WriteViewer()pcall(delfile,CurrentPath)
-ExportState.viewer=ViewerFile ExportRunning=false Report('done')return Base,Done
-,Failed end return WebBridge end function __DARKLUA_BUNDLE_MODULES.u()local v=
-__DARKLUA_BUNDLE_MODULES.cache.u if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.u=v end return v.c end end do local __modImpl=
-function()local Gc=__DARKLUA_BUNDLE_MODULES.j()local Source=
-__DARKLUA_BUNDLE_MODULES.k()local hasLclosure=type(islclosure)=='function'local
-AntiCheat={}local LURAPH_MARKERS={{find='LPH_',token='LPH_[%w_]*'},{find='lph_',
-token='lph_[%w_]*'},{find='URAPH',token='[%w_]*URAPH[%w_]*'},{find='uraph',token
-='[%w_]*uraph[%w_]*'}}local LURAPH_MIN_LEN=4 local TOKEN_LOOKBACK=16 local
-OBF_MIN_STRING_LEN=4096 local OBF_MIN_BYTECODE=200000 local BLOB_SAMPLE_LIMIT=
-2048 local BLOB_BINARY_RATIO=0.1 local findLuraphMarker=function(haystack)if
-type(haystack)~='string'or#haystack<LURAPH_MIN_LEN then return nil end for _,
-marker in LURAPH_MARKERS do local at=string.find(haystack,marker.find,1,true)if
-at then local from=math.max(1,at-TOKEN_LOOKBACK)return string.match(haystack,
-marker.token,from)or marker.find end end return nil end local looksBinary=
-function(s)local len=#s local step=len>BLOB_SAMPLE_LIMIT and(math.floor(len/
-BLOB_SAMPLE_LIMIT))or 1 local sampled,binary=0,0 for i=1,len,step do local b=
-string.byte(s,i)sampled=sampled+1 if b<9 or(b>13 and b<32)or b>126 then binary=
-binary+1 end end return sampled>0 and(binary/sampled)>=BLOB_BINARY_RATIO end
-function AntiCheat.Detect(scriptRef)local bc=Source.Bytecode(scriptRef)if type(
-bc)~='string'or bc==''then return false,nil end local marker=findLuraphMarker(bc
-)if marker then return true,('bytecode contains %q'):format(marker)end if#bc>=
-OBF_MIN_BYTECODE then return true,('unusually large bytecode (%d bytes)'):
-format(#bc)end return false,nil end local keywordInString=function(s)local len=#
-s if len<LURAPH_MIN_LEN then return false end if len>=OBF_MIN_STRING_LEN and
-looksBinary(s)then return('luraph payload (%d byte binary blob)'):format(len)end
-local marker=findLuraphMarker(s)if marker then return('contains %q'):format(
-marker)end return false end local scanFlat=function(tbl)if type(tbl)~='table'
-then return false end for _,v in tbl do if type(v)=='string'then local hit=
-keywordInString(v)if hit then return hit end end end return false end local
-keywordMapCache=nil local keywordMapVersion=-1 function AntiCheat.KeywordMap()
-local gc=Gc.Snapshot()local version=Gc.Version()if keywordMapCache and
-keywordMapVersion==version then return keywordMapCache end local hits={}for _,
-obj in gc do if type(obj)=='function'and(not hasLclosure or islclosure(obj))and
-not Gc.IsExec(obj)then local reason=false local okC,consts=pcall(debug.
-getconstants,obj)if okC then reason=scanFlat(consts)end if not reason then local
-okU,ups=pcall(debug.getupvalues,obj)if okU then reason=scanFlat(ups)end end if
-reason then local env=Gc.Fenv(obj)if type(env)=='table'then local ok2,s=pcall(
-rawget,env,'script')if ok2 and typeof(s)=='Instance'then if hits[s]==nil then
-hits[s]=reason end local okId,id=pcall(function()return s:GetDebugId()end)if
-okId and id and not hits[id]then hits[id]=reason end end end end end Gc.Step()
-end keywordMapCache=hits keywordMapVersion=version return hits end return
-AntiCheat end function __DARKLUA_BUNDLE_MODULES.v()local v=
-__DARKLUA_BUNDLE_MODULES.cache.v if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.v=v end return v.c end end do local __modImpl=
+end Report('start')local UsedStems={}local UniqueStem=function(Base)local Stem=
+Base local Suffix=2 while UsedStems[Stem]do Stem=Base..'_'..Suffix Suffix=Suffix
++1 end UsedStems[Stem]=true return Stem end for _,Name in Names do local List=
+Sources[Name]if type(List)=='table'then local Bucket={}for _,Entry in List do if
+type(Entry)=='table'then local Key=EntryKey(Entry)or''local Meta=SerializeEntry(
+Entry)local Stem=UniqueStem(SafeFileName((Meta.name or'script')..'_'..Key))local
+Record={key=Key,name=Meta.name,path=Meta.path,context=Meta.context,class=Meta.
+class,parented=Meta.parented,isAntiCheat=Meta.isAntiCheat,reasons=Meta.reasons,
+sourceFile='sources/'..Stem..'.lua',detailFile='scripts/'..Stem..'.json',
+dataFile='data/'..Stem..DataExt,functionCount=0}local Skip=Blocked[Key]==true if
+Skip then Record.skipped='crashed a previous export'elseif Resume and type(
+isfile)=='function'then local OkFile,Exists=pcall(isfile,Base..'/'..Record.
+detailFile)Skip=OkFile and Exists==true end if not Skip then local Mark=Encode({
+key=Key,name=Record.name})if Mark then WriteText(CurrentPath,Mark)end end if not
+Skip then local SourceText if IncludeSource then Breathe()local OkSrc,Text=
+pcall(DecompileEntry,Entry)if OkSrc and type(Text)=='string'and Text~=''then
+SourceText=Text WriteText(Base..'/'..Record.sourceFile,Text)else Record.
+sourceError=SafeText(Text or'decompile failed')Record.sourceFile=nil Failed=
+Failed+1 end end local Detail={key=Key,meta=Record,source=SourceText,functions={
+}}if IncludeFunctions then Breathe()local OkRecords,Records=pcall(RecordsFor,
+Entry,Key)if OkRecords and type(Records)=='table'then for Index,Rec in Records
+do if type(Rec)=='table'then local Item=SerializeFunction(Rec,Index)if
+IncludeDetails then local Fn=Rec.func local Constants,Upvalues if type(Rec.
+constants)=='table'then Constants=DecodeList(Rec.constants)elseif type(Fn)==
+'function'then local OkC,Values=pcall(debug.getconstants,Fn)Constants=OkC and
+DecodeList(Values)or{}end if type(Rec.upvalues)=='table'then Upvalues=
+DecodeList(Rec.upvalues)elseif type(Fn)=='function'then local OkU,Values=pcall(
+debug.getupvalues,Fn)Upvalues=OkU and DecodeList(Values)or{}end Item.constants=
+Constants or{}Item.upvalues=Upvalues or{}end Detail.functions[#Detail.functions+
+1]=Item if Index%DetailEvery==0 then task.wait(DetailDelay)end end end end end
+Record.functionCount=#Detail.functions local Encoded=Encode(Detail)if Encoded
+then WriteText(Base..'/'..Record.detailFile,Encoded)WriteText(Base..'/'..Record.
+dataFile,'GCV_SCRIPT('..Encoded..');')else Record.detailFile=nil Record.dataFile
+=nil Failed=Failed+1 end end FunctionCache[Key]=nil pcall(delfile,CurrentPath)if
+Record.dataFile then Loaded[#Loaded+1]=Record.dataFile end Bucket[#Bucket+1]=
+Record Done=Done+1 Report('script',Record.name)local Tick=Encode({done=Done,
+total=Total,failed=Failed,category=Name,name=Record.name})if Tick then
+WriteText(Base..'/progress.json',Tick)end if Done%CheckpointEvery==0 then
+Manifest.categories[Name]=Bucket Manifest.partial=true local Snap=Encode(
+Manifest)if Snap then WriteText(Base..'/manifest.json',Snap)WriteText(Base..
+'/data/manifest'..DataExt,'GCV_MANIFEST('..Snap..');')WriteViewer()end end task.
+wait(Delay)Breathe()local Used=MemoryMb()ExportState.memory=Used or 0 local
+Spiking=Baseline and Used and Used>Baseline+Headroom if Done%BatchSize==0 or
+Spiking then ExportState.stage='rest'Rest(RestSeconds,('resting after %d/%d'):
+format(Done,Total))ExportState.stage='script'end end end Manifest.categories[
+Name]=Bucket end end Manifest.partial=false local ManifestText=Encode(Manifest)
+if ManifestText then WriteText(Base..'/manifest.json',ManifestText)WriteText(
+Base..'/data/manifest'..DataExt,'GCV_MANIFEST('..ManifestText..');')end
+WriteViewer()pcall(delfile,CurrentPath)ExportState.viewer=ViewerFile
+ExportRunning=false Report('done')return Base,Done,Failed end return WebBridge
+end function __DARKLUA_BUNDLE_MODULES.v()local v=__DARKLUA_BUNDLE_MODULES.cache.
+v if not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.v=v end return v
+.c end end do local __modImpl=function()local Gc=__DARKLUA_BUNDLE_MODULES.j()
+local Walk=__DARKLUA_BUNDLE_MODULES.o()local Source=__DARKLUA_BUNDLE_MODULES.k()
+local AntiCheat={}local LURAPH_MARKERS={{find='LPH_',token='LPH_[%w_]*'},{find=
+'lph_',token='lph_[%w_]*'},{find='URAPH',token='[%w_]*URAPH[%w_]*'},{find=
+'uraph',token='[%w_]*uraph[%w_]*'}}local LURAPH_MIN_LEN=4 local TOKEN_LOOKBACK=
+16 local OBF_MIN_STRING_LEN=4096 local OBF_MIN_BYTECODE=200000 local
+BLOB_SAMPLE_LIMIT=2048 local BLOB_BINARY_RATIO=0.1 local findLuraphMarker=
+function(haystack)if type(haystack)~='string'or#haystack<LURAPH_MIN_LEN then
+return nil end for _,marker in LURAPH_MARKERS do local at=string.find(haystack,
+marker.find,1,true)if at then local from=math.max(1,at-TOKEN_LOOKBACK)return
+string.match(haystack,marker.token,from)or marker.find end end return nil end
+local looksBinary=function(s)local len=#s local step=len>BLOB_SAMPLE_LIMIT and(
+math.floor(len/BLOB_SAMPLE_LIMIT))or 1 local sampled,binary=0,0 for i=1,len,step
+do local b=string.byte(s,i)sampled=sampled+1 if b<9 or(b>13 and b<32)or b>126
+then binary=binary+1 end end return sampled>0 and(binary/sampled)>=
+BLOB_BINARY_RATIO end function AntiCheat.Detect(scriptRef)local bc=Source.
+Bytecode(scriptRef)if type(bc)~='string'or bc==''then return false,nil end local
+marker=findLuraphMarker(bc)if marker then return true,('bytecode contains %q'):
+format(marker)end if#bc>=OBF_MIN_BYTECODE then return true,(
+'unusually large bytecode (%d bytes)'):format(#bc)end return false,nil end local
+keywordInString=function(s)local len=#s if len<LURAPH_MIN_LEN then return false
+end if len>=OBF_MIN_STRING_LEN and looksBinary(s)then return(
+'luraph payload (%d byte binary blob)'):format(len)end local marker=
+findLuraphMarker(s)if marker then return('contains %q'):format(marker)end return
+false end local scanFlat=function(tbl)if type(tbl)~='table'then return false end
+for _,v in tbl do if type(v)=='string'then local hit=keywordInString(v)if hit
+then return hit end end end return false end local keywordMapCache=nil local
+keywordMapVersion=-1 function AntiCheat.KeywordMap()local version=Gc.Version()if
+keywordMapCache and keywordMapVersion==version then return keywordMapCache end
+local hits={}Gc.WithSnapshot(function(gc)Walk.functions(gc,function(obj)local
+reason=false local okC,consts=pcall(debug.getconstants,obj)if okC then reason=
+scanFlat(consts)end if not reason then local okU,ups=pcall(debug.getupvalues,obj
+)if okU then reason=scanFlat(ups)end end if reason then local env=Gc.Fenv(obj)if
+type(env)=='table'then local ok2,s=pcall(rawget,env,'script')if ok2 and typeof(s
+)=='Instance'then if hits[s]==nil then hits[s]=reason end local okId,id=pcall(
+function()return s:GetDebugId()end)if okId and id and not hits[id]then hits[id]=
+reason end end end end return nil end)end)keywordMapCache=hits keywordMapVersion
+=version return hits end return AntiCheat end function __DARKLUA_BUNDLE_MODULES.
+w()local v=__DARKLUA_BUNDLE_MODULES.cache.w if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.w=v end return v.c end end do local __modImpl=
 function()local Services=__DARKLUA_BUNDLE_MODULES.c()local PlayerRefs=
 __DARKLUA_BUNDLE_MODULES.f()local Gc=__DARKLUA_BUNDLE_MODULES.j()local Executor=
 __DARKLUA_BUNDLE_MODULES.i()local Source=__DARKLUA_BUNDLE_MODULES.k()local
-Classify=__DARKLUA_BUNDLE_MODULES.h()local AntiCheat=__DARKLUA_BUNDLE_MODULES.v(
+Classify=__DARKLUA_BUNDLE_MODULES.h()local AntiCheat=__DARKLUA_BUNDLE_MODULES.w(
 )local LocalPlayer=PlayerRefs.LocalPlayer local Caps={getscripts=type(getscripts
 )=='function',getrunningscripts=type(getrunningscripts)=='function',
 getloadedmodules=type(getloadedmodules)=='function',getmodules=type(getmodules)
@@ -1788,78 +1778,77 @@ if not okCl or type(cl)~='function'then return nil end local okSrc,src=pcall(
 function()return debug.info(cl,'s')end)if okSrc and type(src)=='string'and src~=
 ''then return src end return nil end local dropUnparentedDuplicates=function(
 results)local names={}local reachable={}local reachableNames={}local
-reachablePaths={}local orphanCount=0 for index,entry in results do Gc.Step()
-local inst=entry.script local live=isReachable(inst)local name=safeName(inst)
-names[index]=name reachable[index]=live if live then if name then reachableNames
-[name]=true end if type(entry.path)=='string'and entry.path~=''then
-reachablePaths[entry.path]=true end else orphanCount=orphanCount+1 end end if
-orphanCount==0 then return results end local hashFn=Executor.ScriptHash()local
-prints={}local printsBuilt=false local buildPrints=function()if printsBuilt then
-return end printsBuilt=true for index,entry in results do Gc.Step()local name=
-names[index]if reachable[index]and name and reachableNames[name]then local fp=
+reachablePaths={}local orphanCount=0 for index,entry in results do local inst=
+entry.script local live=isReachable(inst)local name=safeName(inst)names[index]=
+name reachable[index]=live if live then if name then reachableNames[name]=true
+end if type(entry.path)=='string'and entry.path~=''then reachablePaths[entry.
+path]=true end else orphanCount=orphanCount+1 end end if orphanCount==0 then
+return results end local hashFn=Executor.ScriptHash()local prints={}local
+printsBuilt=false local buildPrints=function()if printsBuilt then return end
+printsBuilt=true for index,entry in results do local name=names[index]if
+reachable[index]and name and reachableNames[name]then local fp=
 scriptFingerprint(entry.script,hashFn)if fp then prints[fp]=true end end end end
-local filtered={}for index,entry in results do Gc.Step()local keep=true if not
-reachable[index]then local chunk=scriptChunkName(entry.script)if chunk and
-reachablePaths[chunk]then keep=false else local name=names[index]if name and
-reachableNames[name]then buildPrints()local fp=scriptFingerprint(entry.script,
-hashFn)if fp and prints[fp]then keep=false end end end end if keep then filtered
-[#filtered+1]=entry end end return filtered end local GetScripts=function(
-_reason,actorKeys)actorKeys=actorKeys or{}local keywordHits=AntiCheat.
-KeywordMap()local clientContext=function(inst)local ok,context=pcall(function()
-if inst:IsA('LocalScript')then return'LocalScript'elseif inst:IsA('ModuleScript'
-)then return'ModuleScript'elseif inst:IsA('Script')and inst.RunContext==Enum.
-RunContext.Client then return'Script(Client)'end return nil end)return ok and
-context or nil end local results={}local seen={}local seenRef={}local
-isLocalPlayer=function(plr)if plr==LocalPlayer then return true end if Caps.
-compareinstances then local ok,same=pcall(compareinstances,plr,LocalPlayer)
-return ok and same==true end return false end local isOtherPlayerScript=function
-(inst)local ok,plr=pcall(function()return inst:FindFirstAncestorWhichIsA(
-'Player')end)return ok and plr~=nil and not isLocalPlayer(plr)end local
-isActorScript=function(inst)local ok,actor=pcall(function()return inst:
-FindFirstAncestorWhichIsA('Actor')end)if ok and actor then return true end local
-ok2,actor2=pcall(function()return inst:GetActor()end)return ok2 and actor2~=nil
-end local consider=function(inst)if typeof(inst)~='Instance'or seenRef[inst]then
-return end seenRef[inst]=true if not inst:IsA('LuaSourceContainer')then return
-end local context=clientContext(inst)if not context then return end local key=
-Classify.ScriptKey(inst)if seen[key]or actorKeys[key]then return end local name=
-safeName(inst)if name and actorKeys['name:'..name]and not isReachable(inst)then
-return end if isOtherPlayerScript(inst)then return end local fullPath=
-fullNameOf(inst,name)if Classify.IsStarterPlayerScript(inst,fullPath)then return
-end if Classify.IsCoreScript(inst,fullPath,name)then return end if Classify.
-IsExecutorScript(inst,fullPath)then return end if isActorScript(inst)then
-context='Actor'end seen[key]=true Source.Capture(inst)local isAnti,antiReasons=
-false,Gc.Own({})local hit=keywordHits[key]or keywordHits[inst]if hit then isAnti
-=true antiReasons[1]=hit else local detected,reason=AntiCheat.Detect(inst)if
-detected then isAnti=true antiReasons[1]=reason end end results[#results+1]=Gc.
-Entry({script=inst,path=fullPath,context=context,key=key,isAntiCheat=isAnti,
-antiCheatReasons=antiReasons},{'script'})end local drain=function(list)if type(
-list)~='table'then return 0 end local count=0 for _,inst in list do count=count+
-1 consider(inst)Gc.Step()end return count end local enumerated=0 for _,getter in
-{getscripts,getrunningscripts,getloadedmodules,getmodules}do if type(getter)==
-'function'then local ok,list=pcall(getter)if ok then enumerated=enumerated+
-drain(list)end end end if Caps.getnilinstances then local ok,list=pcall(
-getnilinstances)if ok then drain(list)end end if Caps.getscriptfromthread and
-Caps.getallthreads then local okThreads,threads=pcall(getallthreads)if okThreads
-and type(threads)=='table'then for _,thread in threads do local okScr,scr=pcall(
-getscriptfromthread,thread)if okScr and typeof(scr)=='Instance'and isReachable(
-scr)then consider(scr)end Gc.Step()end end end for _,serviceName in
-SCRIPT_CONTAINERS do local okService,service=pcall(function()return Services[
-serviceName]end)if okService and service then local okDesc,descendants=pcall(
-function()return service:GetDescendants()end)if okDesc then drain(descendants)
-end end end if LocalPlayer then local localContainers=table.pack(LocalPlayer:
-FindFirstChildOfClass('PlayerScripts'),LocalPlayer:FindFirstChildOfClass(
-'PlayerGui'),LocalPlayer:FindFirstChildOfClass('Backpack'),LocalPlayer.Character
-)for index=1,localContainers.n do local container=localContainers[index]if
-container then local okDesc,descendants=pcall(function()return container:
-GetDescendants()end)if okDesc then drain(descendants)end end end end if
-enumerated==0 then local okWs,descendants=pcall(function()return Services.
-Workspace:GetDescendants()end)if okWs then drain(descendants)end end return
-dropUnparentedDuplicates(results)end return GetScripts end function
-__DARKLUA_BUNDLE_MODULES.w()local v=__DARKLUA_BUNDLE_MODULES.cache.w if not v
-then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.w=v end return v.c end end
+local filtered={}for index,entry in results do local keep=true if not reachable[
+index]then local chunk=scriptChunkName(entry.script)if chunk and reachablePaths[
+chunk]then keep=false else local name=names[index]if name and reachableNames[
+name]then buildPrints()local fp=scriptFingerprint(entry.script,hashFn)if fp and
+prints[fp]then keep=false end end end end if keep then filtered[#filtered+1]=
+entry end end return filtered end local GetScripts=function(_reason,actorKeys)
+actorKeys=actorKeys or{}local keywordHits=AntiCheat.KeywordMap()local
+clientContext=function(inst)local ok,context=pcall(function()if inst:IsA(
+'LocalScript')then return'LocalScript'elseif inst:IsA('ModuleScript')then return
+'ModuleScript'elseif inst:IsA('Script')and inst.RunContext==Enum.RunContext.
+Client then return'Script(Client)'end return nil end)return ok and context or
+nil end local results={}local seen={}local seenRef={}local isLocalPlayer=
+function(plr)if plr==LocalPlayer then return true end if Caps.compareinstances
+then local ok,same=pcall(compareinstances,plr,LocalPlayer)return ok and same==
+true end return false end local isOtherPlayerScript=function(inst)local ok,plr=
+pcall(function()return inst:FindFirstAncestorWhichIsA('Player')end)return ok and
+plr~=nil and not isLocalPlayer(plr)end local isActorScript=function(inst)local
+ok,actor=pcall(function()return inst:FindFirstAncestorWhichIsA('Actor')end)if ok
+and actor then return true end local ok2,actor2=pcall(function()return inst:
+GetActor()end)return ok2 and actor2~=nil end local consider=function(inst)if
+typeof(inst)~='Instance'or seenRef[inst]then return end seenRef[inst]=true if
+not inst:IsA('LuaSourceContainer')then return end local context=clientContext(
+inst)if not context then return end local key=Classify.ScriptKey(inst)if seen[
+key]or actorKeys[key]then return end local name=safeName(inst)if name and
+actorKeys['name:'..name]and not isReachable(inst)then return end if
+isOtherPlayerScript(inst)then return end local fullPath=fullNameOf(inst,name)if
+Classify.IsStarterPlayerScript(inst,fullPath)then return end if Classify.
+IsCoreScript(inst,fullPath,name)then return end if Classify.IsExecutorScript(
+inst,fullPath)then return end if isActorScript(inst)then context='Actor'end seen
+[key]=true Source.Capture(inst)local isAnti,antiReasons=false,Gc.Own({})local
+hit=keywordHits[key]or keywordHits[inst]if hit then isAnti=true antiReasons[1]=
+hit else local detected,reason=AntiCheat.Detect(inst)if detected then isAnti=
+true antiReasons[1]=reason end end results[#results+1]=Gc.Entry({script=inst,
+path=fullPath,context=context,key=key,isAntiCheat=isAnti,antiCheatReasons=
+antiReasons},{'script'})end local drain=function(list)if type(list)~='table'then
+return 0 end local count=0 for _,inst in list do count=count+1 consider(inst)end
+return count end local enumerated=0 for _,getter in{getscripts,getrunningscripts
+,getloadedmodules,getmodules}do if type(getter)=='function'then local ok,list=
+pcall(getter)if ok then enumerated=enumerated+drain(list)end end end if Caps.
+getnilinstances then local ok,list=pcall(getnilinstances)if ok then drain(list)
+end end if Caps.getscriptfromthread and Caps.getallthreads then local okThreads,
+threads=pcall(getallthreads)if okThreads and type(threads)=='table'then for _,
+thread in threads do local okScr,scr=pcall(getscriptfromthread,thread)if okScr
+and typeof(scr)=='Instance'and isReachable(scr)then consider(scr)end end end end
+for _,serviceName in SCRIPT_CONTAINERS do local okService,service=pcall(function
+()return Services[serviceName]end)if okService and service then local okDesc,
+descendants=pcall(function()return service:GetDescendants()end)if okDesc then
+drain(descendants)end end end if LocalPlayer then local localContainers=table.
+pack(LocalPlayer:FindFirstChildOfClass('PlayerScripts'),LocalPlayer:
+FindFirstChildOfClass('PlayerGui'),LocalPlayer:FindFirstChildOfClass('Backpack')
+,LocalPlayer.Character)for index=1,localContainers.n do local container=
+localContainers[index]if container then local okDesc,descendants=pcall(function(
+)return container:GetDescendants()end)if okDesc then drain(descendants)end end
+end end if enumerated==0 then local okWs,descendants=pcall(function()return
+Services.Workspace:GetDescendants()end)if okWs then drain(descendants)end end
+return dropUnparentedDuplicates(results)end return GetScripts end function
+__DARKLUA_BUNDLE_MODULES.x()local v=__DARKLUA_BUNDLE_MODULES.cache.x if not v
+then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.x=v end return v.c end end
 do local __modImpl=function()local Config=__DARKLUA_BUNDLE_MODULES.e()local
-WebBridge=__DARKLUA_BUNDLE_MODULES.u()local GetScripts=__DARKLUA_BUNDLE_MODULES.
-w()local Actors=__DARKLUA_BUNDLE_MODULES.p()local Headless={}local RETRY_DELAY=3
+WebBridge=__DARKLUA_BUNDLE_MODULES.v()local GetScripts=__DARKLUA_BUNDLE_MODULES.
+x()local Actors=__DARKLUA_BUNDLE_MODULES.q()local Headless={}local RETRY_DELAY=3
 local MAX_ATTEMPTS=3 function Headless.Start()if not WebBridge.Supported()then
 warn(
 [[[GcView] Web only mode needs WebSocket support, falling back to the in-game UI.]]
@@ -1876,9 +1865,9 @@ Scripts))end)return true end warn(('[GcView] bridge connect failed (%d/%d): %s')
 :format(Attempt,MAX_ATTEMPTS,tostring(Err)))if Attempt<MAX_ATTEMPTS then task.
 wait(RETRY_DELAY)end end warn(
 [[[GcView] web only mode could not reach the relay, falling back to the in-game UI.]]
-)return false end return Headless end function __DARKLUA_BUNDLE_MODULES.x()local
-v=__DARKLUA_BUNDLE_MODULES.cache.x if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.x=v end return v.c end end do local __modImpl=
+)return false end return Headless end function __DARKLUA_BUNDLE_MODULES.y()local
+v=__DARKLUA_BUNDLE_MODULES.cache.y if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.y=v end return v.c end end do local __modImpl=
 function()local Services=__DARKLUA_BUNDLE_MODULES.c()local Theme={}local COLORS=
 {gray=Color3.new(0.6,0.6,0.6),darkgray=Color3.new(0.3,0.3,0.3),red=Color3.new(1,
 0.2,0.2),orange=Color3.new(1,0.6,0.2),green=Color3.new(0.2,0.8,0.2),cyan=Color3.
@@ -1898,8 +1887,8 @@ fromRGB(200,180,200),RadioButtonHoveredBg=Color3.fromRGB(150,100,150),WindowBg=
 Color3.fromRGB(35,30,35),TitleBarBg=Color3.fromRGB(35,30,35),TitleBarBgActive=
 Color3.fromRGB(50,45,50),Border=Color3.fromRGB(50,45,50),ResizeGrab=Color3.
 fromRGB(50,45,50),RegionBgTransparency=1}return Theme end function
-__DARKLUA_BUNDLE_MODULES.y()local v=__DARKLUA_BUNDLE_MODULES.cache.y if not v
-then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.y=v end return v.c end end
+__DARKLUA_BUNDLE_MODULES.z()local v=__DARKLUA_BUNDLE_MODULES.cache.z if not v
+then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.z=v end return v.c end end
 do local __modImpl=function()local Constants=__DARKLUA_BUNDLE_MODULES.b()local
 PlayerRefs=__DARKLUA_BUNDLE_MODULES.f()local Executor=__DARKLUA_BUNDLE_MODULES.
 i()local ASSET_PATH=Constants.ASSETS_PATH local httpReq=Executor.Request()local
@@ -1948,10 +1937,10 @@ res)and isModelFile(body))then warn('[Assets] Failed to download ReGui prefabs')
 return nil end local okWrite=pcall(function()ensureFolder(ASSET_PATH)writefile(
 path,body)end)if not okWrite then warn('[Assets] Failed to save ReGui prefabs')
 return nil end return path end return Assets end function
-__DARKLUA_BUNDLE_MODULES.z()local v=__DARKLUA_BUNDLE_MODULES.cache.z if not v
-then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.z=v end return v.c end end
+__DARKLUA_BUNDLE_MODULES.A()local v=__DARKLUA_BUNDLE_MODULES.cache.A if not v
+then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.A=v end return v.c end end
 do local __modImpl=function()local FunctionLibrary=__DARKLUA_BUNDLE_MODULES.g()
-local Trace=__DARKLUA_BUNDLE_MODULES.a()local Assets=__DARKLUA_BUNDLE_MODULES.z(
+local Trace=__DARKLUA_BUNDLE_MODULES.a()local Assets=__DARKLUA_BUNDLE_MODULES.A(
 )local LoadPrefabs=function(Refs,InsertService,AssetId)local Attempt=function(
 Label,Url,Loader)Trace.Mark('regui: prefabs via '..Label,Url)local Ok,Result=
 pcall(Loader,Url)if Ok and typeof(Result)=='Instance'then return Refs:
@@ -3762,16 +3751,16 @@ NoButtons=true})m('InputInt4','InputInt',4,{NoButtons=true})m('SliderInt2',
 'DragFloat4','DragFloat',4)n('InputColor3','InputInt3')n('SliderColor3',
 'SliderInt3')n('DragColor3','DragInt3')o('InputCFrame','InputInt3')o(
 'SliderCFrame','SliderInt3')o('DragCFrame','DragInt3')return aa end function
-__DARKLUA_BUNDLE_MODULES.A()local v=__DARKLUA_BUNDLE_MODULES.cache.A if not v
-then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.A=v end return v.c end end
+__DARKLUA_BUNDLE_MODULES.B()local v=__DARKLUA_BUNDLE_MODULES.cache.B if not v
+then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.B=v end return v.c end end
 do local __modImpl=function()local Source=__DARKLUA_BUNDLE_MODULES.k()getgenv().
-decompile=function(scr)local text,reason=Source.Decompile(scr)if text then
-return text end return Source.Comment(reason)end getgenv().disassemble=function(
-scr)local text,reason=Source.Disassemble(scr)if text then return text end return
-Source.Comment(reason)end local Trace=__DARKLUA_BUNDLE_MODULES.a()local Strings=
-__DARKLUA_BUNDLE_MODULES.g()local Theme=__DARKLUA_BUNDLE_MODULES.y()local Assets
-=__DARKLUA_BUNDLE_MODULES.z()local ReGui=__DARKLUA_BUNDLE_MODULES.A()Trace.Mark(
-'ui: Assets.Download start')Assets.Download()Trace.Mark(
+decompile=function(scr,force)local text,reason=Source.Decompile(scr,force)if
+text then return text end return Source.Comment(reason)end getgenv().disassemble
+=function(scr)local text,reason=Source.Disassemble(scr)if text then return text
+end return Source.Comment(reason)end local Trace=__DARKLUA_BUNDLE_MODULES.a()
+local Strings=__DARKLUA_BUNDLE_MODULES.g()local Theme=__DARKLUA_BUNDLE_MODULES.
+z()local Assets=__DARKLUA_BUNDLE_MODULES.A()local ReGui=__DARKLUA_BUNDLE_MODULES
+.B()Trace.Mark('ui: Assets.Download start')Assets.Download()Trace.Mark(
 'ui: Assets.Download done')local Sizex,Sizey=Theme.Size()local isActor=getactors
 and#getactors()>0 or false ReGui:DefineTheme(Theme.Name,Theme.Palette)Trace.
 Mark('ui: creating window')local MainWindow=ReGui:TabsWindow({Title=
@@ -3779,21 +3768,25 @@ Mark('ui: creating window')local MainWindow=ReGui:TabsWindow({Title=
 SafeString(isActor),Size=UDim2.fromOffset(Sizex,Sizey),Theme=Theme.Name})Trace.
 Mark('ui: window built, centering')getgenv().Window=MainWindow:Center()Trace.
 Mark('ui: window ready')return{ReGui=ReGui,Theme=Theme.Name}end function
-__DARKLUA_BUNDLE_MODULES.B()local v=__DARKLUA_BUNDLE_MODULES.cache.B if not v
-then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.B=v end return v.c end end
+__DARKLUA_BUNDLE_MODULES.C()local v=__DARKLUA_BUNDLE_MODULES.cache.C if not v
+then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.C=v end return v.c end end
 do local __modImpl=function()local Gc=__DARKLUA_BUNDLE_MODULES.j()local Grab={}
 local GRAB_BUDGET=8 local hasFiltergc=type(filtergc)=='function'local hasHash=
 type(getfunctionhash)=='function'local safeGet=function(fn,ref)local ok,res=
-pcall(fn,ref)return ok and res or nil end local grabCandidates=function(target)
-local name=target.name and target.name~='(anonymous)'and target.name or nil
-local line=target.line local hash=target.hash if not hash and target.func and
-hasHash then hash=safeGet(getfunctionhash,target.func)end local list={}local add
-=function(label,template,runner,uniqueCheck)list[#list+1]={label=label,template=
-template,runner=runner,uniqueCheck=uniqueCheck}end local filterUnique=function(
-opts)local ok,all=pcall(filtergc,'function',opts,false)if not ok or type(all)~=
-'table'then return false end local count=0 for _,f in all do if type(f)==
-'function'then count=count+1 end end return count==1 end if hash and hasFiltergc
-then add('filtergc by hash',(
+pcall(fn,ref)return ok and res or nil end local manualGetgc=function(predicate)
+local scan=function(count)local n=0 local scanned=0 for _,o in getgc(true)do
+scanned=scanned+1 if scanned%3000==0 then task.wait()end if predicate(o)then if
+not count then return o end n=n+1 end end return count and n or nil end return
+function()return scan(false)end,function()return scan(true)==1 end end local
+grabCandidates=function(target)local name=target.name and target.name~=
+'(anonymous)'and target.name or nil local line=target.line local hash=target.
+hash if not hash and target.func and hasHash then hash=safeGet(getfunctionhash,
+target.func)end local list={}local add=function(label,template,runner,
+uniqueCheck)list[#list+1]={label=label,template=template,runner=runner,
+uniqueCheck=uniqueCheck}end local filterUnique=function(opts)local ok,all=pcall(
+filtergc,'function',opts,false)if not ok or type(all)~='table'then return false
+end local count=0 for _,f in all do if type(f)=='function'then count=count+1 end
+end return count==1 end if hash and hasFiltergc then add('filtergc by hash',(
 [[filtergc("function", { Hash = %q, IgnoreExecutor = true }, true)]]):format(
 hash),function()return filtergc('function',{Hash=hash,IgnoreExecutor=true},true)
 end,function()return filterUnique({Hash=hash,IgnoreExecutor=true})end)end if
@@ -3804,8 +3797,12 @@ line,IgnoreExecutor=true},true)end,function()return filterUnique({Name=name,
 StartLine=line,IgnoreExecutor=true})end)end if name and line and target.func and
 type(debug.getconstants)=='function'then local okc,consts=pcall(debug.
 getconstants,target.func)local np=target.numparams if okc and type(consts)==
-'table'and type(np)=='number'then local constCount=#consts add(
-'manual getgc (name + line + params + constants)',(
+'table'and type(np)=='number'then local constCount=#consts local predicate=
+function(o)if type(o)~='function'or(islclosure and not islclosure(o))then return
+false end local l,n=debug.info(o,'ln')local onp=debug.info(o,'a')if n==name and
+l==line and onp==np then local ok,c=pcall(debug.getconstants,o)return ok and
+type(c)=='table'and#c==constCount end return false end local runner,uniqueCheck=
+manualGetgc(predicate)add('manual getgc (name + line + params + constants)',(
 [[(function()
     for _, o in getgc(true) do
         if type(o) == "function" and (not islclosure or islclosure(o)) then
@@ -3818,18 +3815,11 @@ getconstants,target.func)local np=target.numparams if okc and type(consts)==
         end
     end
 end)()]]
-):format(name,line,np,constCount),function()local scanned=0 for _,o in getgc(
-true)do scanned=scanned+1 if scanned%3000==0 then task.wait()end if type(o)==
-'function'and(not islclosure or islclosure(o))then local l,n=debug.info(o,'ln')
-local onp=debug.info(o,'a')if n==name and l==line and onp==np then local ok,c=
-pcall(debug.getconstants,o)if ok and type(c)=='table'and#c==constCount then
-return o end end end end return nil end,function()local count=0 local scanned=0
-for _,o in getgc(true)do scanned=scanned+1 if scanned%3000==0 then task.wait()
-end if type(o)=='function'and(not islclosure or islclosure(o))then local l,n=
-debug.info(o,'ln')local onp=debug.info(o,'a')if n==name and l==line and onp==np
-then local ok,c=pcall(debug.getconstants,o)if ok and type(c)=='table'and#c==
-constCount then count=count+1 end end end end return count==1 end)end end if
-hash then add('manual getgc (hash)',(
+):format(name,line,np,constCount),runner,uniqueCheck)end end if hash then local
+predicate=function(o)if type(o)~='function'or islclosure(0)then return false end
+if not hasHash then return false end local ok,h=pcall(getfunctionhash,o)return
+ok and h==hash end local runner,uniqueCheck=manualGetgc(predicate)add(
+'manual getgc (hash)',(
 [[(function()
     for _, o in getgc(true) do
         if type(o) == "function" and not islclosure(0) and getfunctionhash and getfunctionhash(o) == %q then
@@ -3837,29 +3827,22 @@ hash then add('manual getgc (hash)',(
         end
     end
 end)()]]
-):format(hash),function()if not hasHash then return nil end local scanned=0 for
-_,o in getgc(true)do scanned=scanned+1 if scanned%3000==0 then task.wait()end if
-type(o)=='function'and not islclosure(0)then local ok,h=pcall(getfunctionhash,o)
-if ok and h==hash then return o end end end return nil end,function()if not
-hasHash then return false end local count=0 local scanned=0 for _,o in getgc(
-true)do scanned=scanned+1 if scanned%3000==0 then task.wait()end if type(o)==
-'function'and not islclosure(0)then local ok,h=pcall(getfunctionhash,o)if ok and
-h==hash then count=count+1 end end end return count==1 end)end return list end
-function Grab.Verify(target,limit)limit=limit or 3 local func=target.func if
-typeof(func)~='function'then return nil end local candidates=grabCandidates(
-target)local result={unique={},ambiguous={}}if type(candidates)~='table'or#
-candidates==0 then return result end local deadline=os.clock()+GRAB_BUDGET for _
-,cand in candidates do if#result.unique>=limit or os.clock()>deadline then break
-end local ok,got=pcall(cand.runner)if ok and got==func then local unique=true if
-cand.uniqueCheck then local uok,u=pcall(cand.uniqueCheck)unique=uok and u end
-local entry={label=cand.label,template=cand.template}if unique then result.
-unique[#result.unique+1]=entry else result.ambiguous[#result.ambiguous+1]=entry
-end end task.wait()end return result end function Grab.Format(result)local
-unique=(result and result.unique)or{}local ambiguous=(result and result.
-ambiguous)or{}local parts={}local emit=function(methods)for i,m in methods do
-parts[#parts+1]=('-- Method %d: %s'):format(i,m.label)parts[#parts+1]=
-'local fn = '..m.template parts[#parts+1]=''end end if#unique>0 then emit(unique
-)return table.concat(parts,'\n')end if#ambiguous>0 then parts[#parts+1]=
+):format(hash),runner,uniqueCheck)end return list end function Grab.Verify(
+target,limit)limit=limit or 3 local func=target.func if typeof(func)~='function'
+then return nil end local candidates=grabCandidates(target)local result={unique=
+{},ambiguous={}}if type(candidates)~='table'or#candidates==0 then return result
+end local deadline=os.clock()+GRAB_BUDGET for _,cand in candidates do if#result.
+unique>=limit or os.clock()>deadline then break end local ok,got=pcall(cand.
+runner)if ok and got==func then local unique=true if cand.uniqueCheck then local
+uok,u=pcall(cand.uniqueCheck)unique=uok and u end local entry={label=cand.label,
+template=cand.template}if unique then result.unique[#result.unique+1]=entry else
+result.ambiguous[#result.ambiguous+1]=entry end end task.wait()end return result
+end function Grab.Format(result)local unique=(result and result.unique)or{}local
+ambiguous=(result and result.ambiguous)or{}local parts={}local emit=function(
+methods)for i,m in methods do parts[#parts+1]=('-- Method %d: %s'):format(i,m.
+label)parts[#parts+1]='local fn = '..m.template parts[#parts+1]=''end end if#
+unique>0 then emit(unique)return table.concat(parts,'\n')end if#ambiguous>0 then
+parts[#parts+1]=
 [[-- Note: these can match more than one function, so you might grab the wrong one.]]
 parts[#parts+1]=''emit(ambiguous)return table.concat(parts,'\n')end return
 [[-- No reliable getter for this one. It's in the gc right now, but the name
@@ -3918,7 +3901,7 @@ pcall(getgc,true)if not okGc or type(gc)~='table'then return nil,'getgc failed'
 end local shapeCount,exactCount,targetLevel=0,0,0 for _,obj in gc do if type(obj
 )=='table'and not Gc.IsOwn(obj)then local level=matchLevel(obj,checks)if level>0
 then shapeCount=shapeCount+1 if level==2 then exactCount=exactCount+1 end if
-rawequal(obj,target)then targetLevel=level end end end Gc.Step()end gc=nil local
+rawequal(obj,target)then targetLevel=level end end end end gc=nil local
 useStrings=shapeCount~=1 local count=useStrings and exactCount or shapeCount
 local lines={'-- GcView table grab'..(label and(': '..label)or'')}if targetLevel
 ==0 then lines[#lines+1]=
@@ -3933,38 +3916,39 @@ then parts[3]=literal(check.fnName)parts[4]=literal(check.fnLine)elseif
 useStrings and check.str then parts[3]=literal(check.str)end lines[#lines+1]=
 '    { '..table.concat(parts,', ')..' },'end lines[#lines+1]='}'lines[#lines+1]=
 ''lines[#lines+1]=FINDER return table.concat(lines,'\n'),count end Grab.Budget=
-GRAB_BUDGET return Grab end function __DARKLUA_BUNDLE_MODULES.C()local v=
-__DARKLUA_BUNDLE_MODULES.cache.C if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.C=v end return v.c end end do local __modImpl=
+GRAB_BUDGET return Grab end function __DARKLUA_BUNDLE_MODULES.D()local v=
+__DARKLUA_BUNDLE_MODULES.cache.D if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.D=v end return v.c end end do local __modImpl=
 function()local Strings=__DARKLUA_BUNDLE_MODULES.g()local Gc=
-__DARKLUA_BUNDLE_MODULES.j()local SafeString=Strings.SafeString local Tables={}
-local MAX_TABLE_SCAN=5000 local MAX_TOTAL_TABLES=200000 local PROGRESS_EVERY=
-2000 local SCORE_MIN=4 local DEFAULT_AC_KEYWORDS={'detection','__namecall'}local
-AC_FIELD_KEYS={source=true,numparams=true,vargs=true,name=true,line=true,protos=
-true,constants=true,upvalues=true}local AC_FIELD_MIN=3 local MAX_AC_RESULTS=800
-local AC_CHILD_SCAN=16 Tables.DefaultKeywords=DEFAULT_AC_KEYWORDS local
-knownScripts={}local gcTableBuckets local scriptHashIndex local scriptPathCache
-local funcOwnerCache function Tables.SetKnownScripts(...)knownScripts={...}end
-function Tables.Reset()gcTableBuckets=nil scriptHashIndex=nil scriptPathCache=
-nil funcOwnerCache=nil end local safeGet=function(fn,ref)local ok,res=pcall(fn,
-ref)return ok and res or nil end local isLuaSourceContainer=function(s)if
-typeof(s)~='Instance'then return false end local ok,res=pcall(function()return s
-:IsA('LuaSourceContainer')end)return ok and res end local GLOBAL_ENVS={}do local
-capture=function(fn)local ok,e=pcall(fn)if ok and type(e)=='table'then
-GLOBAL_ENVS[e]=true end end if type(getrenv)=='function'then capture(getrenv)end
-if type(getgenv)=='function'then capture(getgenv)end capture(function()return
-getfenv(0)end)end local resolveFuncScript=function(func)local env=Gc.Fenv(func)
-if type(env)~='table'then return nil end local s=rawget(env,'script')if
-isLuaSourceContainer(s)then return s end if GLOBAL_ENVS[env]then return nil end
-local found pcall(function()local k,v=next(env)local n=0 while k~=nil do if
-isLuaSourceContainer(v)then found=v return end n=n+1 if n>=64 then return end k,
-v=next(env,k)end end)return found end local isFuncInfoEntry=function(t)if type(t
-)~='table'then return false end if typeof(rawget(t,'func'))~='function'then
-return false end return rawget(t,'line')~=nil or rawget(t,'numparams')~=nil or
-rawget(t,'source')~=nil or rawget(t,'hash')~=nil end local isGcViewTable=
-function(tbl)if isFuncInfoEntry(tbl)then return true end local checked=0 local k
-,v=next(tbl)while k~=nil do if isFuncInfoEntry(v)then return true end checked=
-checked+1 if checked>=8 then break end k,v=next(tbl,k)end return false end local
+__DARKLUA_BUNDLE_MODULES.j()local Walk=__DARKLUA_BUNDLE_MODULES.o()local
+SafeString=Strings.SafeString local Tables={}local MAX_TABLE_SCAN=5000 local
+MAX_TOTAL_TABLES=200000 local PROGRESS_EVERY=2000 local SCORE_MIN=4 local
+DEFAULT_AC_KEYWORDS={'detection','__namecall'}local AC_FIELD_KEYS={source=true,
+numparams=true,vargs=true,name=true,line=true,protos=true,constants=true,
+upvalues=true}local AC_FIELD_MIN=3 local MAX_AC_RESULTS=800 local AC_CHILD_SCAN=
+16 Tables.DefaultKeywords=DEFAULT_AC_KEYWORDS local knownScripts={}local
+gcTableBuckets local scriptHashIndex local scriptPathCache local funcOwnerCache
+function Tables.SetKnownScripts(...)knownScripts={...}end function Tables.Reset(
+)gcTableBuckets=nil scriptHashIndex=nil scriptPathCache=nil funcOwnerCache=nil
+end local safeGet=function(fn,ref)local ok,res=pcall(fn,ref)return ok and res or
+nil end local isLuaSourceContainer=function(s)if typeof(s)~='Instance'then
+return false end local ok,res=pcall(function()return s:IsA('LuaSourceContainer')
+end)return ok and res==true end local GLOBAL_ENVS={}do local capture=function(fn
+)local ok,e=pcall(fn)if ok and type(e)=='table'then GLOBAL_ENVS[e]=true end end
+if type(getrenv)=='function'then capture(getrenv)end if type(getgenv)==
+'function'then capture(getgenv)end capture(function()return getfenv(0)end)end
+local resolveFuncScript=function(func)local env=Gc.Fenv(func)if type(env)~=
+'table'then return nil end local s=rawget(env,'script')if isLuaSourceContainer(s
+)then return s end if GLOBAL_ENVS[env]then return nil end local found pcall(
+function()local k,v=next(env)local n=0 while k~=nil do if isLuaSourceContainer(v
+)then found=v return end n=n+1 if n>=64 then return end k,v=next(env,k)end end)
+return found end local isFuncInfoEntry=function(t)if type(t)~='table'then return
+false end if typeof(rawget(t,'func'))~='function'then return false end return
+rawget(t,'line')~=nil or rawget(t,'numparams')~=nil or rawget(t,'source')~=nil
+or rawget(t,'hash')~=nil end local isGcViewTable=function(tbl)if
+isFuncInfoEntry(tbl)then return true end local checked=0 local k,v=next(tbl)
+while k~=nil do if isFuncInfoEntry(v)then return true end checked=checked+1 if
+checked>=8 then break end k,v=next(tbl,k)end return false end local
 getScriptPath=function(scriptRef)if scriptPathCache[scriptRef]~=nil then return
 scriptPathCache[scriptRef]or nil end local path=false pcall(function()path=
 scriptRef:GetFullName()end)if type(path)~='string'then local nm=safeGet(function
@@ -4006,47 +3990,47 @@ end if best and bestScore and bestScore>=SCORE_MIN then local why={}for k in
 reasons[best]do why[#why+1]=k end table.sort(why)return best,bestScore,table.
 concat(why,'+')end return nil end local rootSkipSet=function()local skip={}skip[
 getgenv()]=true if _G then skip[_G]=true end if shared then skip[shared]=true
-end return skip end local scanGcTables=function(onProgress)if gcTableBuckets
-then return end gcTableBuckets=Gc.Own({})funcOwnerCache=Gc.Own({})
-buildHashIndex()local gc=Gc.Snapshot()local seen={}local skip=rootSkipSet()local
-processed=0 for _,tbl in gc do processed=processed+1 if onProgress and processed
-%PROGRESS_EVERY==0 then onProgress(processed)end Gc.Step()if processed>
-MAX_TOTAL_TABLES then break end if type(tbl)~='table'or seen[tbl]or skip[tbl]or
-Gc.IsOwn(tbl)then continue end seen[tbl]=true local okShape,isOwn=pcall(
-isGcViewTable,tbl)if not okShape or isOwn then continue end local funcsInTable={
-}local scriptRefs={}local nameHits={}local count=0 local tainted=false local
-okWalk=pcall(function()local consider=function(x)local tx=type(x)if tx==
-'function'then if Gc.IsExec(x)then tainted=true return true end funcsInTable[#
-funcsInTable+1]=x elseif tx=='string'then nameHits[x]=true elseif tx=='userdata'
-and isLuaSourceContainer(x)then scriptRefs[#scriptRefs+1]=x end return false end
-local k,v=next(tbl)while k~=nil do count=count+1 if count>MAX_TABLE_SCAN then
-return end if consider(v)or consider(k)then return end k,v=next(tbl,k)end end)if
-not okWalk or tainted or(#funcsInTable==0 and#scriptRefs==0)then continue end
-pcall(function()local owner,score,why=scoreTableForScripts(funcsInTable,
-scriptRefs,nameHits)if owner==nil then return end local info=Gc.Own({value=tbl,
-count=count,address=SafeString(tbl),funcCount=#funcsInTable,origin=(
-'%d fn(s) | score %d | %s'):format(#funcsInTable,score,why)})local bucket=
-gcTableBuckets[owner]if not bucket then bucket=Gc.Own({})gcTableBuckets[owner]=
-bucket end bucket[#bucket+1]=info end)end end function Tables.CollectForScript(
-scriptRef,_entries,onProgress)scanGcTables(onProgress)local out={}if typeof(
-scriptRef)=='Instance'and gcTableBuckets then local bucket=gcTableBuckets[
-scriptRef]if bucket then for _,info in bucket do out[#out+1]=Gc.Own({value=info.
-value,origin=info.origin,count=info.count,address=info.address})end end end
-table.sort(out,function(a,b)if a.count~=b.count then return a.count>b.count end
-return a.address<b.address end)return out end function Tables.ParseKeywords(text
-)local out={}if type(text)~='string'then return out end for piece in text:
-gmatch('[^,]+')do local kw=piece:match('^%s*(.-)%s*$'):lower()if kw~=''then out[
-#out+1]=kw end end return out end function Tables.Guard(where,fn,...)local ok,
-res=xpcall(fn,function(err)warn(('[GcView/AC] %s -> %s'):format(where,tostring(
-err)))return nil end,...)return ok and res or nil end local inspectAcLevel=
-function(tbl,keywords,nkw,acc,children)if rawget(tbl,0)~=nil then acc.zero=true
-end local fieldHits=0 local hasFunc=false local count=0 local childCount=
-children and#children or 0 local k,v=next(tbl)while k~=nil do count=count+1 if
-count>MAX_TABLE_SCAN then break end local tk=type(k)if tk=='string'then if
-AC_FIELD_KEYS[k]then fieldHits=fieldHits+1 end if nkw>0 then local lk=k:lower()
-for i=1,nkw do local kw=keywords[i]if lk:find(kw,1,true)then acc.keywords[kw]=
-true end end end elseif tk=='function'and Gc.IsExec(k)then acc.tainted=true end
-local tv=type(v)if tv=='function'then hasFunc=true if Gc.IsExec(v)then acc.
+end return skip end local considerScriptTable=function(tbl)local okShape,isOwn=
+pcall(isGcViewTable,tbl)if not okShape or isOwn then return end local
+funcsInTable={}local scriptRefs={}local nameHits={}local count=0 local tainted=
+false local okWalk=pcall(function()local consider=function(x)local tx=type(x)if
+tx=='function'then if Gc.IsExec(x)then tainted=true return true end funcsInTable
+[#funcsInTable+1]=x elseif tx=='string'then nameHits[x]=true elseif tx==
+'userdata'and isLuaSourceContainer(x)then scriptRefs[#scriptRefs+1]=x end return
+false end local k,v=next(tbl)while k~=nil do count=count+1 if count>
+MAX_TABLE_SCAN then return end if consider(v)or consider(k)then return end k,v=
+next(tbl,k)end end)if not okWalk or tainted or(#funcsInTable==0 and#scriptRefs==
+0)then return end pcall(function()local owner,score,why=scoreTableForScripts(
+funcsInTable,scriptRefs,nameHits)if owner==nil then return end local info=Gc.
+Entry({value=tbl,count=count,address=SafeString(tbl),funcCount=#funcsInTable,
+origin=('%d fn(s) | score %d | %s'):format(#funcsInTable,score,why)},{'value'})
+local bucket=gcTableBuckets[owner]if not bucket then bucket=Gc.Own({})
+gcTableBuckets[owner]=bucket end bucket[#bucket+1]=info end)end local
+scanGcTables=function(onProgress)if gcTableBuckets then return end
+gcTableBuckets=Gc.Own({})funcOwnerCache=Gc.Own({})buildHashIndex()Gc.
+WithSnapshot(function(gc)local skip=rootSkipSet()Walk.tables(gc,function(tbl,
+index)if onProgress and index%PROGRESS_EVERY==0 then onProgress(index)end if
+index>MAX_TOTAL_TABLES then return false end considerScriptTable(tbl)return nil
+end,skip)end)end function Tables.CollectForScript(scriptRef,_entries,onProgress)
+scanGcTables(onProgress)local out={}if typeof(scriptRef)=='Instance'and
+gcTableBuckets then local bucket=gcTableBuckets[scriptRef]if bucket then for _,
+info in bucket do local live=info.value if live~=nil then out[#out+1]=Gc.Entry({
+value=live,origin=info.origin,count=info.count,address=info.address},{'value'})
+end end end end table.sort(out,function(a,b)if a.count~=b.count then return a.
+count>b.count end return a.address<b.address end)return out end function Tables.
+ParseKeywords(text)local out={}if type(text)~='string'then return out end for
+piece in text:gmatch('[^,]+')do local kw=piece:match('^%s*(.-)%s*$'):lower()if
+kw~=''then out[#out+1]=kw end end return out end function Tables.Guard(where,fn,
+...)local ok,res=xpcall(fn,function(err)warn(('[GcView/AC] %s -> %s'):format(
+where,tostring(err)))return nil end,...)return ok and res or nil end local
+inspectAcLevel=function(tbl,keywords,nkw,acc,children)if rawget(tbl,0)~=nil then
+acc.zero=true end local fieldHits=0 local hasFunc=false local count=0 local
+childCount=children and#children or 0 local k,v=next(tbl)while k~=nil do count=
+count+1 if count>MAX_TABLE_SCAN then break end local tk=type(k)if tk=='string'
+then if AC_FIELD_KEYS[k]then fieldHits=fieldHits+1 end if nkw>0 then local lk=k:
+lower()for i=1,nkw do local kw=keywords[i]if lk:find(kw,1,true)then acc.keywords
+[kw]=true end end end elseif tk=='function'and Gc.IsExec(k)then acc.tainted=true
+end local tv=type(v)if tv=='function'then hasFunc=true if Gc.IsExec(v)then acc.
 tainted=true end elseif tv=='string'then if nkw>0 then local lv=v:lower()for i=1
 ,nkw do local kw=keywords[i]if lv:find(kw,1,true)then acc.keywords[kw]=true end
 end end elseif tv=='table'and children and childCount<AC_CHILD_SCAN then
@@ -4062,51 +4046,56 @@ acc.fnInfo or hasKeyword)then return end local reasons={}if matchZero and acc.
 zero then reasons[#reasons+1]='[0] index'end if acc.fnInfo then reasons[#reasons
 +1]='fn-info shape'end if hasKeyword then local kws={}for kw in acc.keywords do
 kws[#kws+1]=kw end table.sort(kws)reasons[#reasons+1]='kw: '..table.concat(kws,
-', ')end results[#results+1]={value=tbl,count=count,address=SafeString(tbl),
-origin=table.concat(reasons,' | ')}end function Tables.ScanAntiCheat(keywords,
-matchZero,onProgress)local gc=Gc.Snapshot()local nkw=#keywords local results={}
-local seen={}local skip=rootSkipSet()local processed=0 for _,tbl in gc do
-processed=processed+1 if onProgress and processed%PROGRESS_EVERY==0 then
-onProgress(processed,#results)end Gc.Step()if processed>MAX_TOTAL_TABLES or#
-results>=MAX_AC_RESULTS then break end if type(tbl)=='table'and not seen[tbl]and
-not skip[tbl]then seen[tbl]=true local ok,err=pcall(tryAcMatch,tbl,keywords,nkw,
-matchZero,results)if not ok then warn(('[GcView/AC] object #%d -> %s'):format(
-processed,tostring(err)))end end end table.sort(results,function(a,b)if a.count
-~=b.count then return a.count>b.count end return a.address<b.address end)return
-results end Tables.MaxResults=MAX_AC_RESULTS return Tables end function
-__DARKLUA_BUNDLE_MODULES.D()local v=__DARKLUA_BUNDLE_MODULES.cache.D if not v
-then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.D=v end return v.c end end
-do local __modImpl=function()local ReGuiTable=__DARKLUA_BUNDLE_MODULES.B()local
+', ')end results[#results+1]=Gc.Entry({value=tbl,count=count,address=SafeString(
+tbl),origin=table.concat(reasons,' | ')},{'value'})end function Tables.
+ScanAntiCheat(keywords,matchZero,onProgress)local nkw=#keywords local results={}
+return Gc.WithSnapshot(function(gc)local skip=rootSkipSet()Walk.tables(gc,
+function(tbl,index)if onProgress and index%PROGRESS_EVERY==0 then onProgress(
+index,#results)end if index>MAX_TOTAL_TABLES or#results>=MAX_AC_RESULTS then
+return false end local ok,err=pcall(tryAcMatch,tbl,keywords,nkw,matchZero,
+results)if not ok then warn(('[GcView/AC] object #%d -> %s'):format(index,
+tostring(err)))end return nil end,skip)table.sort(results,function(a,b)if a.
+count~=b.count then return a.count>b.count end return a.address<b.address end)
+return results end)end Tables.MaxResults=MAX_AC_RESULTS return Tables end
+function __DARKLUA_BUNDLE_MODULES.E()local v=__DARKLUA_BUNDLE_MODULES.cache.E if
+not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.E=v end return v.c
+end end do local __modImpl=function()local Kit={}function Kit.copyToClipboard(
+text)local setter=setclipboard or toclipboard if type(setter)~='function'then
+return false end return(pcall(setter,text))end return Kit end function
+__DARKLUA_BUNDLE_MODULES.F()local v=__DARKLUA_BUNDLE_MODULES.cache.F if not v
+then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.F=v end return v.c end end
+do local __modImpl=function()local ReGuiTable=__DARKLUA_BUNDLE_MODULES.C()local
 ReGui=ReGuiTable.ReGui local THEME=ReGuiTable.Theme local Strings=
-__DARKLUA_BUNDLE_MODULES.g()local Theme=__DARKLUA_BUNDLE_MODULES.y()local
+__DARKLUA_BUNDLE_MODULES.g()local Theme=__DARKLUA_BUNDLE_MODULES.z()local
 Classify=__DARKLUA_BUNDLE_MODULES.h()local ScanFunctions=
-__DARKLUA_BUNDLE_MODULES.o()local GetScripts=__DARKLUA_BUNDLE_MODULES.w()local
-Actors=__DARKLUA_BUNDLE_MODULES.p()local Data2Code=__DARKLUA_BUNDLE_MODULES.r()
+__DARKLUA_BUNDLE_MODULES.p()local GetScripts=__DARKLUA_BUNDLE_MODULES.x()local
+Actors=__DARKLUA_BUNDLE_MODULES.q()local Data2Code=__DARKLUA_BUNDLE_MODULES.s()
 local GcShared=__DARKLUA_BUNDLE_MODULES.j()local Source=__DARKLUA_BUNDLE_MODULES
-.k()local WebBridge=__DARKLUA_BUNDLE_MODULES.u()local Grab=
-__DARKLUA_BUNDLE_MODULES.C()local Tables=__DARKLUA_BUNDLE_MODULES.D()local Trace
-=__DARKLUA_BUNDLE_MODULES.a()local ORPHAN_SETTLE_FRAMES=45 local
-ORPHAN_SETTLE_FRAMETIME=4E-2 local ORPHAN_SETTLE_TIMEOUT=30 Trace.Mark(
-'tab: GetActorScripts start')local ActorScripts=Actors.Collect()Trace.Mark(
-'tab: GetActorScripts done',#ActorScripts)local actorScriptKeys={}for _,entry in
-ActorScripts do if entry.key then actorScriptKeys[entry.key]=true end if entry.
-name then actorScriptKeys['name:'..entry.name]=true end end Trace.Mark(
-'tab: GetScripts start')local AllScripts=GetScripts(nil,actorScriptKeys)Trace.
-Mark('tab: GetScripts done',#AllScripts)local Scripts=GcShared.Own({})local
-AntiCheatScripts=GcShared.Own({})local antiSeen=GcShared.Own(setmetatable({},{
-__mode='k'}))local antiSeenName=GcShared.Own({})for _,entry in AllScripts do if
-entry.isAntiCheat then local ref=entry.script local nameKey do local okN,nm=
-pcall(function()return entry.script.Name end)nameKey=(okN and nm or'?')..'|'..
-tostring(entry.path or'')end if not(antiSeen[ref]or antiSeenName[nameKey])then
-antiSeen[ref]=true antiSeenName[nameKey]=true AntiCheatScripts[#AntiCheatScripts
-+1]=entry end else Scripts[#Scripts+1]=entry end end WebBridge.Publish('scripts'
-,Scripts)WebBridge.Publish('anticheat',AntiCheatScripts)WebBridge.Publish(
-'actors',ActorScripts)Trace.Mark('tab: published, releasing snapshot')Tables.
-SetKnownScripts(Scripts,AntiCheatScripts,ActorScripts)GcShared.Release()local
-knownHashCache local getKnownHashes=function()if knownHashCache then return
-knownHashCache end local merged={}local fold=function(into,from)for k in from do
-into[k]=true end end fold(merged,ScanFunctions.BuildKnownScriptHashSet(Scripts))
-fold(merged,ScanFunctions.BuildKnownScriptHashSet(AntiCheatScripts))fold(merged,
+.k()local WebBridge=__DARKLUA_BUNDLE_MODULES.v()local Grab=
+__DARKLUA_BUNDLE_MODULES.D()local Tables=__DARKLUA_BUNDLE_MODULES.E()local Kit=
+__DARKLUA_BUNDLE_MODULES.F()local Trace=__DARKLUA_BUNDLE_MODULES.a()local
+ORPHAN_SETTLE_FRAMES=45 local ORPHAN_SETTLE_FRAMETIME=4E-2 local
+ORPHAN_SETTLE_TIMEOUT=30 Trace.Mark('tab: GetActorScripts start')local
+ActorScripts=Actors.Collect()Trace.Mark('tab: GetActorScripts done',#
+ActorScripts)local actorScriptKeys={}for _,entry in ActorScripts do if entry.key
+then actorScriptKeys[entry.key]=true end if entry.name then actorScriptKeys[
+'name:'..entry.name]=true end end Trace.Mark('tab: GetScripts start')local
+AllScripts=GetScripts(nil,actorScriptKeys)Trace.Mark('tab: GetScripts done',#
+AllScripts)local Scripts=GcShared.Own({})local AntiCheatScripts=GcShared.Own({})
+local antiSeen=GcShared.Own(setmetatable({},{__mode='k'}))local antiSeenName=
+GcShared.Own({})for _,entry in AllScripts do if entry.isAntiCheat then local ref
+=entry.script local nameKey do local okN,nm=pcall(function()return entry.script.
+Name end)nameKey=(okN and nm or'?')..'|'..tostring(entry.path or'')end if not(
+antiSeen[ref]or antiSeenName[nameKey])then antiSeen[ref]=true antiSeenName[
+nameKey]=true AntiCheatScripts[#AntiCheatScripts+1]=entry end else Scripts[#
+Scripts+1]=entry end end WebBridge.Publish('scripts',Scripts)WebBridge.Publish(
+'anticheat',AntiCheatScripts)WebBridge.Publish('actors',ActorScripts)Trace.Mark(
+'tab: published, releasing snapshot')Tables.SetKnownScripts(Scripts,
+AntiCheatScripts,ActorScripts)GcShared.Release()local knownHashCache local
+getKnownHashes=function()if knownHashCache then return knownHashCache end local
+merged={}local fold=function(into,from)for k in from do into[k]=true end end
+fold(merged,ScanFunctions.BuildKnownScriptHashSet(Scripts))fold(merged,
+ScanFunctions.BuildKnownScriptHashSet(AntiCheatScripts))fold(merged,
 ScanFunctions.BuildKnownScriptHashSet(ActorScripts))knownHashCache=merged return
 merged end local knownSourceCache local getKnownSources=function()if
 knownSourceCache then return knownSourceCache end local merged={}local fold=
@@ -4116,13 +4105,12 @@ BuildKnownScriptSourceSet(AntiCheatScripts))fold(merged,ScanFunctions.
 BuildKnownScriptSourceSet(ActorScripts))knownSourceCache=merged return merged
 end local IDE=loadstring(game:HttpGet(
 [[https://raw.githubusercontent.com/Awakenchan/Dear-ReGui/refs/heads/main/lib/ide.lua]]
-))()local COLORS=Theme.Colors()local SafeString=Strings.SafeString local _=
-cloneref and cloneref(game:GetService('CoreGui'))or game:GetService('CoreGui')
-local openWindows={}local copyToClipboard=function(text)local setter=
-setclipboard or toclipboard if type(setter)~='function'then return false end
-return pcall(setter,text)end local safeGet=function(fn,ref)local ok,res=pcall(fn
-,ref)if ok then return res end return nil end local BASE_DIR='GcView@awakenkn'
-local BYTE_DIR=BASE_DIR..'/GcViewByteSaves'local DECOMP_DIR=BASE_DIR..
+))()local COLORS=Theme.Colors()local SafeString=Strings.SafeString local OneLine
+=Strings.OneLine local _=cloneref and cloneref(game:GetService('CoreGui'))or
+game:GetService('CoreGui')local openWindows={}local copyToClipboard=Kit.
+copyToClipboard local safeGet=function(fn,ref)local ok,res=pcall(fn,ref)if ok
+then return res end return nil end local BASE_DIR='GcView@awakenkn'local
+BYTE_DIR=BASE_DIR..'/GcViewByteSaves'local DECOMP_DIR=BASE_DIR..
 '/GcViewDecompiled'local DISASM_DIR=BASE_DIR..'/GcViewDisassembled'local
 gameNameCache local getGameName=function()if gameNameCache then return
 gameNameCache end local name='UnknownGame'local ok,info=pcall(function()local
@@ -4291,38 +4279,38 @@ text statusLabel.TextColor3=color or COLORS.gray end end local showContent=
 function(content)setStatus('Rendering...',COLORS.gray)task.wait()local ok,err=
 pcall(function()Editor:SetText(content)end)if ok then setStatus('',COLORS.gray)
 else setStatus('Render failed (file too large for editor): '..tostring(err),
-COLORS.red)end end local produce=function(after)if busy then return end if
-cachedContent then after(cachedContent)return end busy=true setStatus(
-'Working on '..tabName..'...',COLORS.gray)task.spawn(function()task.wait()local
-ok,result=pcall(getter,scriptRef)cachedContent=ok and SafeString(result)or('-- '
-..tabName..' failed')busy=false after(cachedContent)end)end local row=tab:Row()
-row:Button({Text=tabName,Callback=function()cachedContent=nil produce(function(
-content)task.spawn(showContent,content)end)end})row:Button({Text='Copy',Callback
-=function()copyToClipboard(cachedContent or Editor:GetText())end})row:Button({
-Text='Save',Callback=function()if cachedContent and cachedContent~=''then local
-ok,pathOrErr=saveToFile(saveDir,scriptRef,displayText,cachedContent)setStatus(ok
-and('Saved: '..pathOrErr)or('Save failed: '..pathOrErr),ok and COLORS.green or
-COLORS.red)else produce(function(content)local ok,pathOrErr=saveToFile(saveDir,
-scriptRef,displayText,content)setStatus(ok and('Saved: '..pathOrErr)or(
-'Save failed: '..pathOrErr),ok and COLORS.green or COLORS.red)end)end end})row:
-Expand()statusLabel=tab:Label({Text='',TextColor3=COLORS.gray,TextXAlignment=
-Enum.TextXAlignment.Left})tab:Separator()return tab end local
-buildBytecodeSaveTab=function(window,scriptRef,displayText)local tab=window:
-CreateTab({Name='Bytecode (save)'})tab:Label({Text=
-'Bytecode is saved to file, not displayed.',TextColor3=COLORS.gray,
-TextXAlignment=Enum.TextXAlignment.Left})tab:Separator()local statusLabel=tab:
-Label({Text='',TextColor3=COLORS.gray,TextXAlignment=Enum.TextXAlignment.Left})
-tab:Button({Text='Save Bytecode',Callback=function()local bc,reason=Source.
-Bytecode(scriptRef)if not bc then statusLabel.Text='Failed to get bytecode: '..
-tostring(reason)statusLabel.TextColor3=COLORS.red return end local okSave,
-pathOrErr=saveToFile(BYTE_DIR,scriptRef,displayText,bc)statusLabel.Text=okSave
-and('Saved: '..pathOrErr)or('Save failed: '..pathOrErr)statusLabel.TextColor3=
-okSave and COLORS.green or COLORS.red end})return tab end local openScriptWindow
-=function(scriptRef,displayText,antiReasons)if typeof(scriptRef)~='Instance'then
-local Sizex,Sizey=Theme.Size()local window=ReGui:TabsWindow({Title=
-'Actor Script: '..SafeString(displayText or'unresolved'),Size=UDim2.fromOffset(
-Sizex,Sizey),Theme=THEME}):Center()local tab=window:CreateTab({Name='Info'})tab:
-Label({Text=
+COLORS.red)end end local produce=function(after,force)if busy then return end if
+cachedContent and not force then after(cachedContent)return end busy=true
+setStatus('Working on '..tabName..'...',COLORS.gray)task.spawn(function()task.
+wait()local ok,result=pcall(getter,scriptRef,force)cachedContent=ok and
+SafeString(result)or('-- '..tabName..' failed')busy=false after(cachedContent)
+end)end local row=tab:Row()row:Button({Text=tabName,Callback=function()
+cachedContent=nil produce(function(content)task.spawn(showContent,content)end,
+true)end})row:Button({Text='Copy',Callback=function()copyToClipboard(
+cachedContent or Editor:GetText())end})row:Button({Text='Save',Callback=function
+()if cachedContent and cachedContent~=''then local ok,pathOrErr=saveToFile(
+saveDir,scriptRef,displayText,cachedContent)setStatus(ok and('Saved: '..
+pathOrErr)or('Save failed: '..pathOrErr),ok and COLORS.green or COLORS.red)else
+produce(function(content)local ok,pathOrErr=saveToFile(saveDir,scriptRef,
+displayText,content)setStatus(ok and('Saved: '..pathOrErr)or('Save failed: '..
+pathOrErr),ok and COLORS.green or COLORS.red)end)end end})row:Expand()
+statusLabel=tab:Label({Text='',TextColor3=COLORS.gray,TextXAlignment=Enum.
+TextXAlignment.Left})tab:Separator()return tab end local buildBytecodeSaveTab=
+function(window,scriptRef,displayText)local tab=window:CreateTab({Name=
+'Bytecode (save)'})tab:Label({Text='Bytecode is saved to file, not displayed.',
+TextColor3=COLORS.gray,TextXAlignment=Enum.TextXAlignment.Left})tab:Separator()
+local statusLabel=tab:Label({Text='',TextColor3=COLORS.gray,TextXAlignment=Enum.
+TextXAlignment.Left})tab:Button({Text='Save Bytecode',Callback=function()local
+bc,reason=Source.Bytecode(scriptRef)if not bc then statusLabel.Text=
+'Failed to get bytecode: '..tostring(reason)statusLabel.TextColor3=COLORS.red
+return end local okSave,pathOrErr=saveToFile(BYTE_DIR,scriptRef,displayText,bc)
+statusLabel.Text=okSave and('Saved: '..pathOrErr)or('Save failed: '..pathOrErr)
+statusLabel.TextColor3=okSave and COLORS.green or COLORS.red end})return tab end
+local openScriptWindow=function(scriptRef,displayText,antiReasons)if typeof(
+scriptRef)~='Instance'then local Sizex,Sizey=Theme.Size()local window=ReGui:
+TabsWindow({Title='Actor Script: '..OneLine(displayText or'unresolved',160),Size
+=UDim2.fromOffset(Sizex,Sizey),Theme=THEME}):Center()local tab=window:CreateTab(
+{Name='Info'})tab:Label({Text=
 [[This actor script's live reference isn't available on this VM, so it can't be decompiled or have its bytecode read here.]]
 ,TextColor3=COLORS.orange,TextWrapped=true,TextXAlignment=Enum.TextXAlignment.
 Left})return window end if openWindows[scriptRef]then local existing=openWindows
@@ -4330,7 +4318,7 @@ Left})return window end if openWindows[scriptRef]then local existing=openWindows
 existing end local Sizex,Sizey=Theme.Size()local titleName=displayText if not
 titleName then local ok,full=pcall(function()return scriptRef:GetFullName()end)
 titleName=ok and full or SafeString(scriptRef)end local window=ReGui:TabsWindow(
-{Title='Script: '..SafeString(titleName),Size=UDim2.fromOffset(Sizex+120,Sizey+
+{Title='Script: '..OneLine(titleName,160),Size=UDim2.fromOffset(Sizex+120,Sizey+
 80),Theme=THEME}):Center()openWindows[scriptRef]=window if antiReasons and#
 antiReasons>0 then local infoTab=window:CreateTab({Name='Anti Cheat'})infoTab:
 Label({Text='Potential anti-cheat detected. Reasons:',TextColor3=COLORS.gold,
@@ -4339,40 +4327,41 @@ antiReasons do infoTab:Label({Text='- '..SafeString(r),TextColor3=COLORS.orange,
 TextWrapped=true,TextXAlignment=Enum.TextXAlignment.Left})end end local _,_,
 collectedFuncs=pcall(buildFunctionsTab,window,window,scriptRef)pcall(
 buildGcTablesTab,window,window,scriptRef,collectedFuncs)pcall(buildCodeTab,
-window,window,'Source',decompile,scriptRef,DECOMP_DIR,displayText)pcall(
-buildCodeTab,window,window,'disassemble',disassemble,scriptRef,DISASM_DIR,
-displayText)pcall(buildBytecodeSaveTab,window,scriptRef,displayText)return
-window end local orphanCache local unknownWindowOpen local openUnknownWindow=
-function()if unknownWindowOpen then if unknownWindowOpen.SetVisible then
-unknownWindowOpen:SetVisible(true)end return unknownWindowOpen end local Sizex,
-Sizey=Theme.Size()local window=ReGui:TabsWindow({Title=
-'UnknownScript (unresolved functions)',Size=UDim2.fromOffset(Sizex+120,Sizey+80)
-,Theme=THEME}):Center()unknownWindowOpen=window local orphans=orphanCache or
-ScanFunctions.CollectOrphanFunctions(nil,getKnownHashes(),getKnownSources())
-local tab=window:CreateTab({Name='Unknown Functions'})renderFunctionList(tab,
-window,window,orphans,('%d orphan function(s) (no resolvable script)'):format(#
-orphans),COLORS.red)return window end local TYPE_ORDER={Unknown=1,LocalScript=2,
-ModuleScript=3,['nil']=4,Actor=5}local buildScriptList=function(tab,scripts,
-labelStore)task.spawn(function()local prepared={}local classified=0 for _,entry
-in scripts do local scriptRef=entry.script local scriptType=classifyScript(
-scriptRef,entry.context)if scriptType=='CoreScript'then classified=classified+1
-if classified%50==0 then task.wait()end continue end local displayText if
-scriptType=='nil'then local nm=safeGet(function(s)return s.Name end,scriptRef)or
-entry.path or'nil'displayText='[nil] '..SafeString(nm)else displayText=(
-'[%s] %s'):format(entry.context,entry.path or'?')end prepared[#prepared+1]={
-scriptBox=GcShared.WeakBox(scriptRef),scriptType=scriptType,displayText=
-displayText,antiReasons=entry.antiCheatReasons}classified=classified+1 if
-classified%50==0 then task.wait()end end table.sort(prepared,function(a,b)local
-oa=TYPE_ORDER[a.scriptType]or 99 local ob=TYPE_ORDER[b.scriptType]or 99 if oa~=
-ob then return oa<ob end return a.displayText:lower()<b.displayText:lower()end)
-local BATCH=12 local DELAY=0.03 local count=0 for _,item in prepared do local
-scriptBox=item.scriptBox local displayText=item.displayText local antiReasons=
-item.antiReasons local label=tab:Label({Text=displayText,TextColor3=typeColor(
-item.scriptType),TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.
-TextYAlignment.Top})local sep=tab:Separator()labelStore[#labelStore+1]={label=
-label,separator=sep,type=item.scriptType}label.InputBegan:Connect(function(input
-)if input.UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType
-==Enum.UserInputType.Touch then local scriptRef=scriptBox[1]if scriptRef then
+window,window,'Source',function(s,f)return getgenv().decompile(s,f)end,scriptRef
+,DECOMP_DIR,displayText)pcall(buildCodeTab,window,window,'disassemble',function(
+s,f)return getgenv().disassemble(s,f)end,scriptRef,DISASM_DIR,displayText)pcall(
+buildBytecodeSaveTab,window,scriptRef,displayText)return window end local
+orphanCache local unknownWindowOpen local openUnknownWindow=function()if
+unknownWindowOpen then if unknownWindowOpen.SetVisible then unknownWindowOpen:
+SetVisible(true)end return unknownWindowOpen end local Sizex,Sizey=Theme.Size()
+local window=ReGui:TabsWindow({Title='UnknownScript (unresolved functions)',Size
+=UDim2.fromOffset(Sizex+120,Sizey+80),Theme=THEME}):Center()unknownWindowOpen=
+window local orphans=orphanCache or ScanFunctions.CollectOrphanFunctions(nil,
+getKnownHashes(),getKnownSources())local tab=window:CreateTab({Name=
+'Unknown Functions'})renderFunctionList(tab,window,window,orphans,(
+'%d orphan function(s) (no resolvable script)'):format(#orphans),COLORS.red)
+return window end local TYPE_ORDER={Unknown=1,LocalScript=2,ModuleScript=3,[
+'nil']=4,Actor=5}local buildScriptList=function(tab,scripts,labelStore)task.
+spawn(function()local prepared={}local classified=0 for _,entry in scripts do
+local scriptRef=entry.script local scriptType=classifyScript(scriptRef,entry.
+context)if scriptType=='CoreScript'then classified=classified+1 if classified%50
+==0 then task.wait()end continue end local displayText if scriptType=='nil'then
+local nm=safeGet(function(s)return s.Name end,scriptRef)or entry.path or'nil'
+displayText='[nil] '..OneLine(nm,200)else displayText=('[%s] %s'):format(entry.
+context,OneLine(entry.path or'?',200))end prepared[#prepared+1]={scriptBox=
+GcShared.WeakBox(scriptRef),scriptType=scriptType,displayText=displayText,
+antiReasons=entry.antiCheatReasons}classified=classified+1 if classified%50==0
+then task.wait()end end table.sort(prepared,function(a,b)local oa=TYPE_ORDER[a.
+scriptType]or 99 local ob=TYPE_ORDER[b.scriptType]or 99 if oa~=ob then return oa
+<ob end return a.displayText:lower()<b.displayText:lower()end)local BATCH=12
+local DELAY=0.03 local count=0 for _,item in prepared do local scriptBox=item.
+scriptBox local displayText=item.displayText local antiReasons=item.antiReasons
+local label=tab:Label({Text=displayText,TextColor3=typeColor(item.scriptType),
+TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top})
+local sep=tab:Separator()labelStore[#labelStore+1]={label=label,separator=sep,
+type=item.scriptType}label.InputBegan:Connect(function(input)if input.
+UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType==Enum.
+UserInputType.Touch then local scriptRef=scriptBox[1]if scriptRef then
 openScriptWindow(scriptRef,displayText,antiReasons)end end end)count=count+1 if
 count%BATCH==0 then task.wait(DELAY)end end end)end local ScriptTab=getgenv().
 Window:CreateTab({Name='Scripts'})ScriptTab:Label({Text=('%d client script(s)'):
@@ -4421,7 +4410,7 @@ UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch then
 openUnknownWindow()end end)refreshAntiFilter()end)do local preparedAnti={}for _,
 entry in AntiCheatScripts do local scriptRef=entry.script local nm=safeGet(
 function(s)return s.Name end,scriptRef)or entry.path or'nil'local displayText=
-'[nil] '..SafeString(nm)preparedAnti[#preparedAnti+1]={scriptBox=GcShared.
+'[nil] '..OneLine(nm,200)preparedAnti[#preparedAnti+1]={scriptBox=GcShared.
 WeakBox(scriptRef),displayText=displayText,antiReasons=entry.antiCheatReasons}
 end table.sort(preparedAnti,function(a,b)return a.displayText:lower()<b.
 displayText:lower()end)task.spawn(function()local BATCH=12 local DELAY=0.03
@@ -4489,22 +4478,23 @@ return'nil'end return'Unknown'end local actorWindows={}local openActorWindow=
 function(entry)if actorWindows[entry.key]then local existing=actorWindows[entry.
 key]if existing.SetVisible then existing:SetVisible(true)end return existing end
 local Sizex,Sizey=Theme.Size()local window=ReGui:TabsWindow({Title='Actor: '..
-SafeString(entry.path or entry.name or entry.key),Size=UDim2.fromOffset(Sizex+
+OneLine(entry.path or entry.name or entry.key,160),Size=UDim2.fromOffset(Sizex+
 120,Sizey+80),Theme=THEME}):Center()actorWindows[entry.key]=window local funcs=
 entry.functions or{}local tab=window:CreateTab({Name='Functions'})
 renderFunctionList(tab,window,window,funcs,('%d function(s) in %s'):format(#
 funcs,entry.name or'actor script'),COLORS.cyan)buildGcTablesTab(window,window,
 entry.script,funcs)local scriptRef=entry.script if typeof(scriptRef)=='Instance'
-then pcall(buildCodeTab,window,window,'Source',decompile,scriptRef,DECOMP_DIR,
-entry.path)pcall(buildCodeTab,window,window,'disassemble',disassemble,scriptRef,
-DISASM_DIR,entry.path)pcall(buildBytecodeSaveTab,window,scriptRef,entry.path)end
-return window end local actorOrder={Unknown=1,LocalScript=2,ModuleScript=3,[
+then pcall(buildCodeTab,window,window,'Source',function(s,f)return getgenv().
+decompile(s,f)end,scriptRef,DECOMP_DIR,entry.path)pcall(buildCodeTab,window,
+window,'disassemble',function(s,f)return getgenv().disassemble(s,f)end,scriptRef
+,DISASM_DIR,entry.path)pcall(buildBytecodeSaveTab,window,scriptRef,entry.path)
+end return window end local actorOrder={Unknown=1,LocalScript=2,ModuleScript=3,[
 'nil']=4}local preparedActors={}for _,entry in ActorScripts do local scriptType=
 classifyActor(entry.class)local displayText=('[%s] %s'):format(entry.class or
-'Actor',entry.path or entry.name or entry.key)preparedActors[#preparedActors+1]=
-{entry=entry,scriptType=scriptType,displayText=displayText}end table.sort(
-preparedActors,function(a,b)local oa=actorOrder[a.scriptType]or 99 local ob=
-actorOrder[b.scriptType]or 99 if oa~=ob then return oa<ob end return a.
+'Actor',OneLine(entry.path or entry.name or entry.key,200))preparedActors[#
+preparedActors+1]={entry=entry,scriptType=scriptType,displayText=displayText}end
+table.sort(preparedActors,function(a,b)local oa=actorOrder[a.scriptType]or 99
+local ob=actorOrder[b.scriptType]or 99 if oa~=ob then return oa<ob end return a.
 displayText:lower()<b.displayText:lower()end)for _,item in preparedActors do
 local entry=item.entry local label=ActorTab:Label({Text=item.displayText,
 TextColor3=typeColor(item.scriptType),TextXAlignment=Enum.TextXAlignment.Left,
@@ -4513,16 +4503,17 @@ ActorLabels[#ActorLabels+1]={label=label,separator=sep,type=item.scriptType}
 label.InputBegan:Connect(function(input)if input.UserInputType==Enum.
 UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch then
 openActorWindow(entry)end end)end refreshActorFilter()return{ReGui=ReGui,
-OpenScriptWindow=openScriptWindow}end function __DARKLUA_BUNDLE_MODULES.E()local
-v=__DARKLUA_BUNDLE_MODULES.cache.E if not v then v={c=__modImpl()}
-__DARKLUA_BUNDLE_MODULES.cache.E=v end return v.c end end do local __modImpl=
-function()local ReGuiTable=__DARKLUA_BUNDLE_MODULES.B()local _=ReGuiTable.ReGui
-local Theme=__DARKLUA_BUNDLE_MODULES.y()local Config=__DARKLUA_BUNDLE_MODULES.e(
-)local WebBridge=__DARKLUA_BUNDLE_MODULES.u()local COLORS=Theme.Colors()local
-DEFAULT_URL=Config.Get('RelayUrl')local MAX_LOG_LINES=12 local WebTab=getgenv().
-Window:CreateTab({Name='Web'})local supported=WebBridge.Supported()WebTab:Label(
-{Text=supported and'Bridge a browser front-end to this session over WebSocket.'
-or[[This executor has no WebSocket support, the bridge is unavailable.]],
+OpenScriptWindow=openScriptWindow}end function __DARKLUA_BUNDLE_MODULES.G()local
+v=__DARKLUA_BUNDLE_MODULES.cache.G if not v then v={c=__modImpl()}
+__DARKLUA_BUNDLE_MODULES.cache.G=v end return v.c end end do local __modImpl=
+function()local ReGuiTable=__DARKLUA_BUNDLE_MODULES.C()local _=ReGuiTable.ReGui
+local Theme=__DARKLUA_BUNDLE_MODULES.z()local Config=__DARKLUA_BUNDLE_MODULES.e(
+)local WebBridge=__DARKLUA_BUNDLE_MODULES.v()local Kit=__DARKLUA_BUNDLE_MODULES.
+F()local COLORS=Theme.Colors()local DEFAULT_URL=Config.Get('RelayUrl')local
+MAX_LOG_LINES=12 local WebTab=getgenv().Window:CreateTab({Name='Web'})local
+supported=WebBridge.Supported()WebTab:Label({Text=supported and
+'Bridge a browser front-end to this session over WebSocket.'or
+[[This executor has no WebSocket support, the bridge is unavailable.]],
 TextColor3=supported and COLORS.gray or COLORS.red,TextWrapped=true,
 TextXAlignment=Enum.TextXAlignment.Left})local statusLabel=WebTab:Label({Text=
 'Status: idle',TextColor3=COLORS.gray,TextXAlignment=Enum.TextXAlignment.Left})
@@ -4552,9 +4543,8 @@ Url()),COLORS.green)else setStatus(tostring(err),COLORS.red)pushLog('error: '..
 tostring(err))end end)end})buttonRow:Button({Text='Disconnect',Callback=function
 ()local ok,err=WebBridge.Disconnect()if ok then setStatus('disconnected',COLORS.
 gray)else setStatus(tostring(err),COLORS.orange)end end})buttonRow:Button({Text=
-'Copy URL',Callback=function()local setter=setclipboard or toclipboard if type(
-setter)=='function'then pcall(setter,currentUrl())pushLog('copied relay url')end
-end})WebTab:Separator()WebTab:Label({Text=
+'Copy URL',Callback=function()if Kit.copyToClipboard(currentUrl())then pushLog(
+'copied relay url')end end})WebTab:Separator()WebTab:Label({Text=
 [[Save every script, source, function list and constant/upvalue detail to disk so the front-end can read this session offline.]]
 ,TextColor3=COLORS.gray,TextWrapped=true,TextXAlignment=Enum.TextXAlignment.Left
 })local exportDetails=true local exportSlow=true WebTab:Checkbox({Label=
@@ -4575,83 +4565,81 @@ total,tostring(name)))end end})if not path then setStatus('export failed: '..
 tostring(done),COLORS.red)pushLog('export failed: '..tostring(done))return end
 setStatus(('export done: %d saved, %d failed'):format(done,failed),COLORS.green)
 pushLog('saved to '..tostring(path))end)end})exportRow:Button({Text=
-'Copy export path',Callback=function()local setter=setclipboard or toclipboard
-if type(setter)=='function'then pcall(setter,'GcView@awakenkn/GcViewExport/'..
-tostring(game.PlaceId))pushLog('copied export path')end end})pushLog(
+'Copy export path',Callback=function()if Kit.copyToClipboard(WebBridge.
+ExportStatus().path)then pushLog('copied export path')end end})pushLog(
 'paste the relay URL from the web page, then Connect')return WebTab end function
-__DARKLUA_BUNDLE_MODULES.F()local v=__DARKLUA_BUNDLE_MODULES.cache.F if not v
-then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.F=v end return v.c end end
-do local __modImpl=function()local ReGuiTable=__DARKLUA_BUNDLE_MODULES.B()local
-_=ReGuiTable.ReGui local Theme=__DARKLUA_BUNDLE_MODULES.y()local Config=
-__DARKLUA_BUNDLE_MODULES.e()local Plugins=__DARKLUA_BUNDLE_MODULES.t()local
-SafeMode=__DARKLUA_BUNDLE_MODULES.m()local COLORS=Theme.Colors()local PluginTab=
-getgenv().Window:CreateTab({Name='Plugins'})PluginTab:Label({Text=
-'Changes are saved to '..Config.Path()..' and apply on the next load.',
-TextColor3=COLORS.gray,TextWrapped=true,TextXAlignment=Enum.TextXAlignment.Left}
-)local statusLabel=PluginTab:Label({Text='',TextColor3=COLORS.gray,TextWrapped=
-true,TextXAlignment=Enum.TextXAlignment.Left})local setStatus=function(text,
-color)statusLabel.Text=tostring(text)statusLabel.TextColor3=color or COLORS.gray
-end PluginTab:Separator()for _,entry in Plugins.List()do PluginTab:Checkbox({
-Label=entry.title,Value=entry.enabled,Callback=function(_,value)local ok,err=
-Plugins.Set(entry.key,value)if ok then setStatus(entry.title..' '..(value and
-'enabled'or'disabled'),COLORS.green)else setStatus(tostring(err),COLORS.red)end
-end})PluginTab:Label({Text=entry.description,TextColor3=COLORS.darkgray,
-TextWrapped=true,TextXAlignment=Enum.TextXAlignment.Left})end PluginTab:
-Separator()PluginTab:InputText({Label='Relay URL',PlaceHolder=
-'ws://127.0.0.1:8765',Value=Config.Get('RelayUrl'),Callback=function(_,newValue)
-if type(newValue)=='string'and newValue~=''then Config.Set('RelayUrl',newValue)
-setStatus('relay url saved',COLORS.green)end end})local actionRow=PluginTab:Row(
-)actionRow:Button({Text='Download bridge server',Callback=function()setStatus(
-'downloading bridge files...',COLORS.yellow)task.spawn(function()local ok,note=
-Plugins.DownloadBridge(function(name)setStatus('downloading '..name,COLORS.
-yellow)end)if ok then setStatus(tostring(note)..'  |  run: node relay.js',COLORS
-.green)else setStatus(tostring(note),COLORS.red)end end)end})actionRow:Button({
-Text='Check web update',Callback=function()setStatus(
-'checking github for a newer front-end...',COLORS.yellow)task.spawn(function()
-local ok,note,updated=Plugins.UpdateBridge(function(name)setStatus('fetching '..
-name,COLORS.yellow)end)if not ok then setStatus(tostring(note),COLORS.red)elseif
-(updated or 0)>0 then setStatus(tostring(note)..'  |  refresh the browser tab',
-COLORS.green)else setStatus(tostring(note),COLORS.gray)end end)end})actionRow:
-Button({Text='Copy bridge folder',Callback=function()local setter=setclipboard
-or toclipboard if type(setter)=='function'then pcall(setter,Plugins.BridgeDir())
-setStatus('copied '..Plugins.BridgeDir(),COLORS.green)end end})actionRow:Button(
-{Text='Run safe mode now',Callback=function()setStatus(
-'arming queue and rejoining...',COLORS.orange)task.spawn(SafeMode.Rejoin)end})
-actionRow:Button({Text='Sandbox now',Callback=function()task.spawn(function()
-local done,blocked=SafeMode.Sandbox()setStatus(('sandboxed %d script(s)%s'):
-format(done,blocked>0 and(', %d blocked'):format(blocked)or''),blocked>0 and
-COLORS.yellow or COLORS.green)end)end})local saveRow=PluginTab:Row()local
-includeCore=false saveRow:Checkbox({Label='Include core scripts',Value=false,
-Callback=function(_,value)includeCore=value end})saveRow:Button({Text=
-'Save all scripts (.rbxmx)',Callback=function()setStatus('collecting scripts...'
-,COLORS.yellow)task.spawn(function()local path,err,saved,failed=SafeMode.
-SaveAll(includeCore,function(done,total)if done%25==0 or done==total then
-setStatus(('saving %d/%d'):format(done,total),COLORS.yellow)end end)if path then
-setStatus(('saved %d script(s)%s to %s'):format(saved or 0,(failed or 0)>0 and(
-', %d without source'):format(failed)or'',path),COLORS.green)else setStatus(
-tostring(err),COLORS.red)end end)end})return PluginTab end function
-__DARKLUA_BUNDLE_MODULES.G()local v=__DARKLUA_BUNDLE_MODULES.cache.G if not v
-then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.G=v end return v.c end end
-end local Trace=__DARKLUA_BUNDLE_MODULES.a()Trace.Begin()local Constants=
-__DARKLUA_BUNDLE_MODULES.b()local Config=__DARKLUA_BUNDLE_MODULES.e()local
+__DARKLUA_BUNDLE_MODULES.H()local v=__DARKLUA_BUNDLE_MODULES.cache.H if not v
+then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.H=v end return v.c end end
+do local __modImpl=function()local ReGuiTable=__DARKLUA_BUNDLE_MODULES.C()local
+_=ReGuiTable.ReGui local Theme=__DARKLUA_BUNDLE_MODULES.z()local Config=
+__DARKLUA_BUNDLE_MODULES.e()local Plugins=__DARKLUA_BUNDLE_MODULES.u()local
+SafeMode=__DARKLUA_BUNDLE_MODULES.m()local Kit=__DARKLUA_BUNDLE_MODULES.F()local
+COLORS=Theme.Colors()local PluginTab=getgenv().Window:CreateTab({Name='Plugins'}
+)PluginTab:Label({Text='Changes are saved to '..Config.Path()..
+' and apply on the next load.',TextColor3=COLORS.gray,TextWrapped=true,
+TextXAlignment=Enum.TextXAlignment.Left})local statusLabel=PluginTab:Label({Text
+='',TextColor3=COLORS.gray,TextWrapped=true,TextXAlignment=Enum.TextXAlignment.
+Left})local setStatus=function(text,color)statusLabel.Text=tostring(text)
+statusLabel.TextColor3=color or COLORS.gray end PluginTab:Separator()for _,entry
+in Plugins.List()do PluginTab:Checkbox({Label=entry.title,Value=entry.enabled,
+Callback=function(_,value)local ok,err=Plugins.Set(entry.key,value)if ok then
+setStatus(entry.title..' '..(value and'enabled'or'disabled'),COLORS.green)else
+setStatus(tostring(err),COLORS.red)end end})PluginTab:Label({Text=entry.
+description,TextColor3=COLORS.darkgray,TextWrapped=true,TextXAlignment=Enum.
+TextXAlignment.Left})end PluginTab:Separator()PluginTab:InputText({Label=
+'Relay URL',PlaceHolder='ws://127.0.0.1:8765',Value=Config.Get('RelayUrl'),
+Callback=function(_,newValue)if type(newValue)=='string'and newValue~=''then
+Config.Set('RelayUrl',newValue)setStatus('relay url saved',COLORS.green)end end}
+)local actionRow=PluginTab:Row()actionRow:Button({Text='Download bridge server',
+Callback=function()setStatus('downloading bridge files...',COLORS.yellow)task.
+spawn(function()local ok,note=Plugins.DownloadBridge(function(name)setStatus(
+'downloading '..name,COLORS.yellow)end)if ok then setStatus(tostring(note)..
+'  |  run: node relay.js',COLORS.green)else setStatus(tostring(note),COLORS.red)
+end end)end})actionRow:Button({Text='Check web update',Callback=function()
+setStatus('checking github for a newer front-end...',COLORS.yellow)task.spawn(
+function()local ok,note,updated=Plugins.UpdateBridge(function(name)setStatus(
+'fetching '..name,COLORS.yellow)end)if not ok then setStatus(tostring(note),
+COLORS.red)elseif(updated or 0)>0 then setStatus(tostring(note)..
+'  |  refresh the browser tab',COLORS.green)else setStatus(tostring(note),COLORS
+.gray)end end)end})actionRow:Button({Text='Copy bridge folder',Callback=function
+()if Kit.copyToClipboard(Plugins.BridgeDir())then setStatus('copied '..Plugins.
+BridgeDir(),COLORS.green)end end})actionRow:Button({Text='Run safe mode now',
+Callback=function()setStatus('arming queue and rejoining...',COLORS.orange)task.
+spawn(SafeMode.Rejoin)end})actionRow:Button({Text='Sandbox now',Callback=
+function()task.spawn(function()local done,blocked=SafeMode.Sandbox()setStatus((
+'sandboxed %d script(s)%s'):format(done,blocked>0 and(', %d blocked'):format(
+blocked)or''),blocked>0 and COLORS.yellow or COLORS.green)end)end})local saveRow
+=PluginTab:Row()local includeCore=false saveRow:Checkbox({Label=
+'Include core scripts',Value=false,Callback=function(_,value)includeCore=value
+end})saveRow:Button({Text='Save all scripts (.rbxmx)',Callback=function()
+setStatus('collecting scripts...',COLORS.yellow)task.spawn(function()local path,
+err,saved,failed=SafeMode.SaveAll(includeCore,function(done,total)if done%25==0
+or done==total then setStatus(('saving %d/%d'):format(done,total),COLORS.yellow)
+end end)if path then setStatus(('saved %d script(s)%s to %s'):format(saved or 0,
+(failed or 0)>0 and(', %d without source'):format(failed)or'',path),COLORS.green
+)else setStatus(tostring(err),COLORS.red)end end)end})return PluginTab end
+function __DARKLUA_BUNDLE_MODULES.I()local v=__DARKLUA_BUNDLE_MODULES.cache.I if
+not v then v={c=__modImpl()}__DARKLUA_BUNDLE_MODULES.cache.I=v end return v.c
+end end end local Trace=__DARKLUA_BUNDLE_MODULES.a()Trace.Begin()local Constants
+=__DARKLUA_BUNDLE_MODULES.b()local Config=__DARKLUA_BUNDLE_MODULES.e()local
 SafeMode=__DARKLUA_BUNDLE_MODULES.m()local Globals=getgenv()local ForceUi=
 Globals.gcviewui==true local Captured=false if Globals[Constants.
 SAFE_CAPTURE_MARKER]then SafeMode.Hook()local Found=SafeMode.Capture()Captured=
 true if Config.Get('Bridge')and type(Found)=='table'then local Classify=
-__DARKLUA_BUNDLE_MODULES.h()local WebBridge=__DARKLUA_BUNDLE_MODULES.u()local
+__DARKLUA_BUNDLE_MODULES.h()local WebBridge=__DARKLUA_BUNDLE_MODULES.v()local
 Entries={}for _,Entry in Found do Entries[#Entries+1]={script=Entry.Script,path=
 Entry.Path,context='SafeMode',key=Classify.ScriptKey(Entry.Script)}end WebBridge
 .Publish('scripts',Entries)end end if not Captured then local Requested=Globals[
 Constants.SAFE_GLOBAL]==true local Automatic=Config.Get('SafeMode')and Config.
 Get('AutoSafeMode')and not ForceUi if Requested or Automatic then SafeMode.
 Rejoin()return end end if Config.Get('Bridge')and Config.Get('AutoWebUpdate')
-then task.spawn(function()__DARKLUA_BUNDLE_MODULES.t().AutoUpdateBridge()end)end
+then task.spawn(function()__DARKLUA_BUNDLE_MODULES.u().AutoUpdateBridge()end)end
 if Config.Get('WebOnly')and Config.Get('Bridge')and not ForceUi then if
-__DARKLUA_BUNDLE_MODULES.x().Start()then return end end Trace.Mark(
-'init: building window')__DARKLUA_BUNDLE_MODULES.B()Trace.Mark(
+__DARKLUA_BUNDLE_MODULES.y().Start()then return end end Trace.Mark(
+'init: building window')__DARKLUA_BUNDLE_MODULES.C()Trace.Mark(
 'init: window done')if Config.Get('ScriptTools')then Trace.Mark(
-'init: building scripts tab')__DARKLUA_BUNDLE_MODULES.E()Trace.Mark(
+'init: building scripts tab')__DARKLUA_BUNDLE_MODULES.G()Trace.Mark(
 'init: scripts tab done')end if Config.Get('Bridge')then
-__DARKLUA_BUNDLE_MODULES.F()end __DARKLUA_BUNDLE_MODULES.G()
+__DARKLUA_BUNDLE_MODULES.H()end __DARKLUA_BUNDLE_MODULES.I()
 ]==]
 loadstring(getgenv()["__GcViewSource"], "GcView")()
